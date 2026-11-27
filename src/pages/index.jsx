@@ -84,22 +84,25 @@ export default function Home() {
     <div className="bg-white text-[#202124]">
       <MailFirstHeader />
       <main id="main-content">
-        <section className="px-4 pb-16 pt-16 sm:px-6 sm:pt-20 md:pb-24 md:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
+        <section className="overflow-hidden bg-[#fffaf6] px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:pb-20 lg:pt-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+          <div className="min-w-0">
+            <p className="mb-4 text-sm font-semibold text-orange-800">Email for your business</p>
             <h1 className="text-[40px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[50px] md:text-[60px]">
               <span className="block">Business email.</span>
               <span className="block text-orange-700">Built for the inbox.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-3xl text-lg leading-[1.65] text-[#5f6368]">Professional email at yourname@<wbr />yourbusinessdomain.com. Reach customer inboxes, see how many times an email was opened, and get a practical follow-up suggestion when the conversation needs one.</p>
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <p className="mt-6 max-w-xl text-lg leading-[1.65] text-[#5f6368]">Professional email at yourname@<wbr />yourbusinessdomain.com. Reach customer inboxes, see how many times an email was opened, and get a practical follow-up suggestion when the conversation needs one.</p>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <a href={businessSignupUrl("standard")} onClick={() => trackCTAClick('homepage_hero', 'mail_first', 'homepage_mail_first')} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white transition-colors hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Create your account <ArrowIcon /></a>
               <a href="#pricing" className="inline-flex h-12 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-6 text-base font-medium text-[#202124] transition-colors hover:bg-[#f8f9fa] focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Compare plans</a>
             </div>
             <p className="mt-6 text-sm leading-6 text-[#5f6368]">From $0.20 per inbox/month. Standard costs $1/month total for 5 inboxes. Each additional inbox costs $1/month.</p>
-            <p className="mx-auto max-w-2xl text-sm leading-6 text-[#5f6368]">No payment required to create an account. Mailbox activation requires a verified domain and a paid plan.</p>
+            <p className="mt-1 max-w-xl text-sm leading-6 text-[#5f6368]">No payment required to create an account. Mailbox activation requires a verified domain and a paid plan.</p>
+            <p className="mt-5 text-sm text-[#5f6368]">Personal email with AI assistance? <a href="https://m.venmail.io/register?type=assistant" className="font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-900 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Get Assistant Mail</a></p>
           </div>
-
           <InboxPreviewLightbox />
+          </div>
         </section>
 
         <section aria-labelledby="professional-email-title" className="border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
@@ -123,7 +126,7 @@ export default function Home() {
                 <span className="block text-orange-700">@yourbusinessdomain.com</span>
               </p>
               <div className="mt-8 border-y border-[#e2cfc1] text-base font-medium text-[#202124]">
-                <p className="py-4">Up to 100 email accounts included</p>
+                <p className="py-4">Up to 40 mailboxes, 25,000 monthly emails included</p>
                 <p className="border-t border-[#e2cfc1] py-4">200 GB pooled storage</p>
                 <div className="border-t border-[#e2cfc1] py-4">
                   <p>Free .com domain</p>
@@ -134,6 +137,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <AiInboxAgentsSection />
 
         <section id="delivery" className="scroll-mt-24 border-t border-[#dadce0] px-4 py-16 sm:px-6 md:py-24">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
@@ -185,7 +190,7 @@ export default function Home() {
               <article className="flex flex-col border-t border-[#dadce0] py-8 lg:border-l lg:border-t-0 lg:px-8">
                 <h3 className="text-xl font-semibold">Business</h3>
                 <p className="mt-6 text-4xl font-semibold tracking-[-0.025em]">$20<span className="ml-1 text-base font-normal text-[#5f6368]">/month</span></p>
-                <ul className="mt-7 space-y-3 text-base leading-7 text-[#5f6368]"><li>Up to 100 email accounts included</li><li>200 GB pooled storage</li><li>Annual Business includes one .com domain free for the first year.</li><li>Storage upgrades available</li></ul>
+                <ul className="mt-7 space-y-3 text-base leading-7 text-[#5f6368]"><li>Up to 40 mailboxes, 25,000 monthly emails included</li><li>200 GB pooled storage</li><li>Annual Business includes one .com domain free for the first year.</li><li>Storage upgrades available</li></ul>
                 <a href={businessSignupUrl("business")} onClick={() => trackCTAClick('homepage_pricing_business', 'mail_first', 'homepage_mail_first')} className="mt-8 inline-flex h-12 items-center justify-center rounded-lg bg-orange-700 px-5 text-base font-semibold text-white transition-colors hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Choose monthly Business</a>
                 <a href={annualBusinessInquiryUrl} onClick={() => trackCTAClick('homepage_pricing_annual_business', 'annual_business', 'homepage_mail_first')} className="mt-4 inline-flex min-h-11 items-center justify-center text-center text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 hover:text-orange-900 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Ask about annual Business</a>
               </article>
@@ -225,7 +230,6 @@ export default function Home() {
         </section>
 
         <AgentApiSection />
-        <AiInboxAgentsSection />
         <VeniaCollaborationSection />
 
         <section className="border-t border-[#dadce0] px-4 py-16 sm:px-6 md:py-20">

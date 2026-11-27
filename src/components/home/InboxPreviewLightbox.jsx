@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { keepPreviewFocus } from './previewDialog.mjs';
 
 export default function InboxPreviewLightbox() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +21,7 @@ export default function InboxPreviewLightbox() {
 
   return (
     <>
-      <div className="mx-auto mt-14 max-w-[1040px] overflow-hidden rounded-xl border border-[#dadce0] md:mt-16">
+      <div className="min-w-0 overflow-hidden rounded-xl border border-[#dadce0] bg-white shadow-sm">
         <button
           ref={triggerRef}
           type="button"
@@ -30,7 +31,7 @@ export default function InboxPreviewLightbox() {
           className="group block w-full text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-orange-700"
         >
           <Image src="/email-dashboard-preview.png" width={1802} height={905} priority sizes="(max-width: 1088px) calc(100vw - 32px), 1040px" alt="Venmail inbox" className="block h-auto w-full" />
-          <span className="block border-t border-[#dadce0] px-4 py-3 text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 group-hover:text-orange-900">Open full-size Venmail inbox image.</span>
+          <span className="block border-t border-[#dadce0] px-4 py-3 text-sm font-semibold text-orange-800 underline decoration-orange-300 underline-offset-4 group-hover:text-orange-900">View inbox</span>
         </button>
       </div>
 
@@ -48,6 +49,7 @@ export default function InboxPreviewLightbox() {
             aria-label="Venmail inbox preview"
             onKeyDown={event => {
               if (event.key === 'Escape') close();
+              keepPreviewFocus(event, closeButtonRef.current);
             }}
             className="relative flex max-h-full max-w-full flex-col items-end gap-3 outline-none"
           >

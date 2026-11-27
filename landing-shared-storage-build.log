@@ -1,0 +1,118 @@
+
+> venmail@0.1.0 prebuild
+> npm run validate:content && npm run generate:feeds
+
+
+> venmail@0.1.0 validate:content
+> node scripts/validate-content.mjs
+
+Content validation passed: 82 article records, 82 published articles, 0 briefs; all 11 seed topics have 5–10 guides.
+
+> venmail@0.1.0 generate:feeds
+> node scripts/generate-content-feeds.mjs
+
+Generated sitemap and RSS for 82 published articles.
+
+> venmail@0.1.0 build
+> next build
+
+ ⚠ Invalid next.config.mjs options detected: 
+ ⚠     Unrecognized key(s) in object: 'swcMinify', 'optimizeFonts', 'incremental'
+ ⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+   ▲ Next.js 15.1.0
+
+   Skipping validation of types
+   Skipping linting
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Collecting page data ...
+   Generating static pages (0/137) ...
+   Generating static pages (34/137) 
+   Generating static pages (68/137) 
+   Generating static pages (102/137) 
+ ✓ Generating static pages (137/137)
+   Finalizing page optimization ...
+   Collecting build traces ...
+ ⚠ Statically exporting a Next.js application via `next export` disables API routes and middleware.
+This command is meant for static-only hosts, and is not necessary to make your application static.
+Pages in your application without server-side data dependencies will be automatically statically exported by `next build`, including pages powered by `getStaticProps`.
+Learn more: https://nextjs.org/docs/messages/api-routes-static-export
+   Exporting (0/44) ...
+   Exporting (11/44) 
+   Exporting (22/44) 
+   Exporting (33/44) 
+
+Route (pages)                                                    Size     First Load JS
+┌ ○ / (771 ms)                                                   13.4 kB         139 kB
+├   /_app                                                        0 B            94.7 kB
+├ ○ /404 (318 ms)                                                569 B          97.4 kB
+├ ○ /about-us                                                    2.52 kB         127 kB
+├ ƒ /api/hello                                                   0 B            94.7 kB
+├ ● /blog                                                        1.98 kB         127 kB
+├ ● /blog/[slug] (28281 ms)                                      3.64 kB         129 kB
+├   ├ /blog/signup-verification-email-template (732 ms)
+├   ├ /blog/google-workspace-alternatives-email-only (730 ms)
+├   ├ /blog/password-reset-email-free-test-plan (728 ms)
+├   ├ /blog/woocommerce-order-email-template-checklist (728 ms)
+├   ├ /blog/verification-email-not-arriving-debug (727 ms)
+├   ├ /blog/resend-verification-email-cooldown (727 ms)
+├   ├ /blog/abandoned-cart-email-examples-small-store (727 ms)
+├   └ [+75 more paths] (avg 309 ms)
+├ ○ /career                                                      3.97 kB         129 kB
+├ ○ /cinematic                                                   5.51 kB         159 kB
+├ ○ /compare/apollo                                              2.17 kB         127 kB
+├ ○ /compare/front                                               2.19 kB         127 kB
+├ ○ /compare/gmail                                               2.25 kB         127 kB
+├ ○ /compare/outlook                                             2.24 kB         127 kB
+├ ○ /compare/superhuman (706 ms)                                 2.19 kB         127 kB
+├ ○ /compare/webmail (771 ms)                                    2.28 kB         127 kB
+├ ○ /compare/zoho                                                2.23 kB         127 kB
+├ ○ /contact-us                                                  1.95 kB         127 kB
+├ ○ /email-automation                                            4.03 kB         138 kB
+├ ○ /enterprise-west-africa (770 ms)                             2.21 kB         127 kB
+├ ○ /healthcare-legal                                            4.95 kB         158 kB
+├ ○ /index-cinematic                                             22.7 kB         176 kB
+├ ○ /integrations (770 ms)                                       3.49 kB         128 kB
+├ ○ /pricing (770 ms)                                            633 B           130 kB
+├ ○ /product/booking (770 ms)                                    3.83 kB         137 kB
+├ ○ /product/calendar (770 ms)                                   3.28 kB         137 kB
+├ ○ /product/contacts                                            2.23 kB         137 kB
+├ ○ /product/email-automation                                    3.96 kB         138 kB
+├ ○ /product/email-to-action                                     3.95 kB         138 kB
+├ ○ /product/mail                                                4.64 kB         139 kB
+├ ○ /product/meeting                                             4.34 kB         138 kB
+├ ○ /product/meeting-vs-google-meet                              3.44 kB         137 kB
+├ ○ /product/meeting-vs-zoom                                     3.71 kB         137 kB
+├ ○ /resources/ai-principles                                     1.65 kB         127 kB
+├ ○ /resources/cookie_ccpa-policy                                1.78 kB         127 kB
+├ ○ /resources/cookie-policy                                     1.92 kB         127 kB
+├ ○ /resources/dpa                                               3.42 kB         128 kB
+├ ○ /resources/faqs                                              1.39 kB         126 kB
+├ ○ /resources/help                                              2.4 kB          127 kB
+├ ○ /resources/partner (703 ms)                                  2.33 kB         132 kB
+├ ○ /resources/privacy-policy                                    2.4 kB          127 kB
+├ ○ /resources/terms-of-service (701 ms)                         2.3 kB          127 kB
+├ ○ /security-whitepaper (702 ms)                                1.95 kB         127 kB
+├ ○ /solutions (702 ms)                                          3.12 kB         129 kB
+├ ● /solutions/[slug] (5115 ms)                                  3.67 kB         129 kB
+├   ├ /solutions/healthcare (574 ms)
+├   ├ /solutions/hr (572 ms)
+├   ├ /solutions/legal (571 ms)
+├   ├ /solutions/finance (570 ms)
+├   ├ /solutions/freelancers (570 ms)
+├   ├ /solutions/education (569 ms)
+├   ├ /solutions/nonprofit (569 ms)
+├   └ [+4 more paths]
+├ ○ /tools/email-header-analyzer (699 ms)                        5.95 kB         131 kB
+├ ○ /venmail-agent (702 ms)                                      5.53 kB         139 kB
+└ ○ /why-venmail (700 ms)                                        4.83 kB         130 kB
++ First Load JS shared by all                                    109 kB
+  ├ chunks/framework-d7b1fd6dc103448d.js                         57.5 kB
+  ├ chunks/main-5616fe0210328bab.js                              31.9 kB
+  ├ css/3ff9381a7aa1298a.css                                     14.3 kB
+  └ other shared chunks (total)                                  5.37 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses getStaticProps)
+ƒ  (Dynamic)  server-rendered on demand
+

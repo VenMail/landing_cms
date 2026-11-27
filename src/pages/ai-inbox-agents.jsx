@@ -22,7 +22,7 @@ export default function AiInboxAgents() {
                 Dedicated inboxes for AI agents
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-[1.65] text-[#5f6368]">
-                Connect a dedicated Venmail inbox to an AI agent. Talk to your AI mail agent over Telegram or WhatsApp.
+                Connect a dedicated Venmail inbox to an AI agent.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -87,7 +87,7 @@ export default function AiInboxAgents() {
             <dl className="border-y border-[#dadce0]">
               <div className="flex items-center justify-between gap-6 py-5">
                 <dt className="text-base font-semibold">Telegram</dt>
-                <dd className="text-sm font-semibold text-emerald-700">Active</dd>
+                <dd className="text-sm font-semibold text-[#5f6368]">Available</dd>
               </div>
               <div className="flex items-center justify-between gap-6 border-t border-[#dadce0] py-5">
                 <dt className="text-base font-semibold">WhatsApp</dt>

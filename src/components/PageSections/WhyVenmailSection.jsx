@@ -22,7 +22,7 @@ const PILLARS = [
   {
     icon: LuMail,
     title: "Should communication costs scale with users or usage?",
-    body: "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 100 email accounts and 200 GB pooled storage.",
+    body: "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 mailboxes and 25,000 monthly emails.",
     stat: "$1–$20",
     statLabel: "monthly plans",
     color: "from-green-500 to-emerald-500"

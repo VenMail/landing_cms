@@ -34,7 +34,7 @@ test('homepage uses the real Venmail inbox asset without recreating product chro
   assert.match(lightbox, /event\.target === event\.currentTarget/);
   assert.match(lightbox, /triggerRef\.current\?\.focus\(\)/);
   assert.match(lightbox, /src="\/email-dashboard-preview\.png"/);
-  assert.match(lightbox, /Open full-size Venmail inbox image\./);
+  assert.match(lightbox, /View inbox/);
   assert.doesNotMatch(homepage, /MailExample|Customer inquiry|Server accepted|simulated|Policy missing|fake|browser-dot/i);
   assert.doesNotMatch(homepage, /mail\.png|screenshot-full\.webp/);
 });
@@ -124,29 +124,29 @@ test('developer code column can shrink without widening the mobile page', async 
   assert.match(agentApi, /<pre className="overflow-x-auto/);
 });
 
-test('AI inbox agents follow the API section with authentic destinations and channel status', async () => {
+test('AI inbox agents precede the API section with authentic destinations and channel status', async () => {
   const [homepage, agents] = await Promise.all([
     readSource('../../src/pages/index.jsx'),
     readSource('../../src/components/PageSections/AiInboxAgentsSection.jsx'),
   ]);
 
   assert.match(homepage, /import AiInboxAgentsSection from/);
-  assert.ok(homepage.indexOf('<AgentApiSection />') < homepage.indexOf('<AiInboxAgentsSection />'));
+  assert.ok(homepage.indexOf('<AiInboxAgentsSection />') < homepage.indexOf('<AgentApiSection />'));
   assert.match(
     agents,
-    /<p className="mt-5 text-lg leading-\[1\.65\] text-\[#5f6368\]">\s*Connect a dedicated Venmail inbox to an AI agent\. Talk to your AI mail agent over Telegram or WhatsApp\.\s*<\/p>/,
+    /<p className="mt-5 text-lg leading-\[1\.65\] text-\[#5f6368\]">\s*Connect a dedicated Venmail inbox to an AI agent\.\s*<\/p>/,
   );
   assert.doesNotMatch(agents, /Telegram is active; WhatsApp support is coming soon\./);
-  assert.match(agents, /src="\/images\/ai-inbox-agents-teaser\.webp"/);
-  assert.match(agents, /width=\{1586\}/);
-  assert.match(agents, /height=\{992\}/);
-  assert.match(agents, /alt="AI assistant managing email and Telegram conversations"/);
+  assert.match(agents, /src="\/images\/telegram-agent-signing-terms\.png"/);
+  assert.match(agents, /width=\{1207\}/);
+  assert.match(agents, /height=\{1303\}/);
+  assert.match(agents, /alt="Example Telegram conversation: an agent collects and confirms terms for e@venmail\.io, then offers a draft for preview and sending for signature"/);
   assert.match(agents, /href="\/ai-inbox-agents"/);
   assert.match(agents, /Explore AI Agents/);
   assert.doesNotMatch(agents, /Explore AI inbox agents/);
   assert.match(agents, /href="https:\/\/m\.venmail\.io\/register"/);
   assert.match(agents, />Telegram</);
-  assert.match(agents, />Active</);
+  assert.match(agents, />Available</);
   assert.match(agents, />WhatsApp</);
   assert.match(agents, />Coming soon</);
   assert.doesNotMatch(agents, /what you(?:'|’)ve created|keep what you create|return to|in one place|this screen|this page|\bhere\b|use this to|you can find/i);
@@ -207,7 +207,8 @@ test('AI inbox agents have a dedicated product page and distinct navigation link
   assert.match(footer, /\['Venmail Agent', '\/ai-inbox-agents'\]/);
 
   assert.match(page, /Dedicated inboxes for AI agents/);
-  assert.match(page, /Connect a dedicated Venmail inbox to an AI agent\. Talk to your AI mail agent over Telegram or WhatsApp\./);
+  assert.match(page, /Connect a dedicated Venmail inbox to an AI agent\./);
+  assert.match(page, />Available</);
   assert.doesNotMatch(page, /WhatsApp support is coming soon|with WhatsApp coming soon/);
   assert.match(page, /Telegram/);
   assert.match(page, /WhatsApp/);
@@ -222,7 +223,7 @@ test('AI inbox agents have a dedicated product page and distinct navigation link
 test('export verification requires the approved AI inbox agents copy', async () => {
   const verifier = await readSource('../../scripts/verify-landing-export.mjs');
 
-  assert.match(verifier, /Connect a dedicated Venmail inbox to an AI agent\. Talk to your AI mail agent over Telegram or WhatsApp\./);
+  assert.match(verifier, /Connect a dedicated Venmail inbox to an AI agent\./);
   assert.match(verifier, /'\/ai-inbox-agents'/);
   assert.match(verifier, /'Explore AI Agents'/);
   assert.doesNotMatch(verifier, /Telegram is active; WhatsApp support is coming soon\./);
