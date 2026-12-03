@@ -127,10 +127,10 @@ export default function WorkspaceExperience() {
             <span className={styles.characterInner}>
               <img className={styles.characterBody} src="/meza-mascot.png" alt="" width="200" height="190" />
               <svg className={styles.characterArm} viewBox="0 0 384 365" aria-hidden="true">
-                <path d="M327 181 Q341 175 350 163" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
-                <g className={styles.forearm}>
-                  <path d="M350 163 Q363 151 372 134" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
-                  <circle cx="372" cy="134" r="10" fill="#222" />
+                <path d="M327 181 Q348 176 360 151" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
+                <ellipse cx="360" cy="144" rx="10" ry="12" fill="#222" />
+                <g className={styles.finger}>
+                  <path d="M356 138 Q353 129 354 119" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
                 </g>
               </svg>
             </span>

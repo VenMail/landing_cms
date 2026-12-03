@@ -25,33 +25,33 @@
 .orbit { position: absolute; width: 215px; height: 215px; top: 20px; left: 50%; border: 1px solid rgba(202, 132, 103, .2); border-radius: 50%; transform: translateX(-50%); transition: transform 700ms ease, border-color 700ms ease; }
 .orbit::after { content: ''; position: absolute; inset: 17px; border: 1px solid rgba(202, 132, 103, .13); border-radius: 50%; }
 .logo { position: absolute; z-index: 2; width: 174px; height: 174px; left: 50%; top: 42px; margin-left: -87px; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(145, 61, 43, .13)); transition: transform 800ms cubic-bezier(.2,.75,.2,1), opacity 500ms ease, filter 800ms ease; }
-.character { position: absolute; z-index: 1; width: 200px; height: 190px; top: 28px; left: 50%; margin-left: -100px; opacity: 0; transform: translateY(38px) scale(.72) rotate(-5deg); transition: transform 850ms cubic-bezier(.2,.8,.2,1), opacity 450ms ease; }
+.character { position: absolute; z-index: 1; width: 200px; height: 190px; top: 28px; left: 50%; margin-left: -100px; opacity: 0; filter: blur(9px); transform: scale(.82, .94); transition: transform 850ms cubic-bezier(.2,.8,.2,1), opacity 650ms ease, filter 750ms ease; }
 .characterInner { display: block; position: relative; width: 100%; height: 100%; transform-origin: 50% 80%; }
 .characterBody, .characterArm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .characterBody { clip-path: polygon(0 0, 100% 0, 100% 30%, 92% 30%, 90% 40%, 85% 48%, 84% 52%, 100% 52%, 100% 100%, 0 100%); }
 .characterArm { overflow: visible; }
-.forearm { transform-box: view-box; transform-origin: 350px 163px; }
+.finger { transform-box: view-box; transform-origin: 356px 138px; }
 .cardCopy { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
 .cardArrow { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #dbb9a9; border-radius: 50%; font-size: 19px; transition: background 300ms ease, color 300ms ease, transform 300ms ease; }
-.invitation:focus-visible .logo, .invitation:active .logo { transform: translateY(85px) scale(.28); filter: drop-shadow(0 5px 6px rgba(145,61,43,.12)); }
-.invitation:focus-visible .character, .invitation:active .character { opacity: 1; transform: translateY(-10px) scale(1) rotate(0); }
-.invitation:focus-visible .forearm, .invitation:active .forearm { animation: beckon 2.8s ease-in-out 850ms infinite; }
+.invitation:focus-visible .logo, .invitation:active .logo { transform: scale(1.12, .9); opacity: 0; filter: blur(10px); }
+.invitation:focus-visible .character, .invitation:active .character { opacity: 1; filter: blur(0); transform: scale(1); }
+.invitation:focus-visible .finger, .invitation:active .finger { animation: beckon 2.8s ease-in-out 850ms infinite; }
 .invitation:focus-visible .characterInner, .invitation:active .characterInner { animation: lean 3.6s ease-in-out 850ms infinite; }
 .invitation:focus-visible .orbit, .invitation:active .orbit { transform: translateX(-50%) scale(1.08); border-color: rgba(202,132,103,.35); }
 .invitation:focus-visible .cardArrow, .invitation:active .cardArrow { background: #a84230; color: white; transform: translate(2px,-2px); }
 @media (hover: hover) {
   .invitation:hover { border-color: #dfb39e; box-shadow: 0 20px 50px -30px rgba(113,55,37,.35); }
-  .invitation:hover .logo { transform: translateY(85px) scale(.28); filter: drop-shadow(0 5px 6px rgba(145,61,43,.12)); }
-  .invitation:hover .character { opacity: 1; transform: translateY(-10px) scale(1) rotate(0); }
-  .invitation:hover .forearm { animation: beckon 2.8s ease-in-out 850ms infinite; }
+  .invitation:hover .logo { transform: scale(1.12, .9); opacity: 0; filter: blur(10px); }
+  .invitation:hover .character { opacity: 1; filter: blur(0); transform: scale(1); }
+  .invitation:hover .finger { animation: beckon 2.8s ease-in-out 850ms infinite; }
   .invitation:hover .characterInner { animation: lean 3.6s ease-in-out 850ms infinite; }
   .invitation:hover .orbit { transform: translateX(-50%) scale(1.08); border-color: rgba(202,132,103,.35); }
   .invitation:hover .cardArrow { background: #a84230; color: white; transform: translate(2px,-2px); }
 }
-@keyframes beckon { 0%, 12%, 100% { transform: rotate(0); } 25% { transform: rotate(-48deg); } 36% { transform: rotate(-8deg); } 47% { transform: rotate(-48deg); } 60%, 80% { transform: rotate(-8deg); } }
+@keyframes beckon { 0%, 12%, 100% { transform: rotate(0); } 26% { transform: rotate(-65deg); } 36% { transform: rotate(-5deg); } 48% { transform: rotate(-65deg); } 62%, 80% { transform: rotate(0); } }
 @keyframes lean { 0%, 100% { transform: rotate(0); } 45% { transform: rotate(-4deg) translateY(-3px); } 70% { transform: rotate(1deg); } }
 @media (prefers-reduced-motion: reduce) {
   .invitation, .logo, .character, .orbit, .cardArrow { transition: none; }
-  .invitation:focus-visible .forearm, .invitation:active .forearm, .invitation:hover .forearm,
+  .invitation:focus-visible .finger, .invitation:active .finger, .invitation:hover .finger,
   .invitation:focus-visible .characterInner, .invitation:active .characterInner, .invitation:hover .characterInner { animation: none; }
 }
