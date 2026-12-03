@@ -12,6 +12,16 @@ const shownKey = 'venmail_workspace_feedback_shown';
 
 export default function WorkspaceExperience() {
   const frame = useRef(null);
+  const revealTimer = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  const revealMeza = useCallback(() => {
+    clearTimeout(revealTimer.current);
+    setRevealed(true);
+    revealTimer.current = setTimeout(() => setRevealed(false), 5000);
+  }, []);
+
+  useEffect(() => () => clearTimeout(revealTimer.current), []);
   const workspaceDialog = useRef(null);
   const launchOpener = useRef(null);
   const dialog = useRef(null);
@@ -114,12 +124,12 @@ export default function WorkspaceExperience() {
 
   return <section id="workspace-preview" aria-labelledby="workspace-heading" className="overflow-hidden border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
-      <div><p className="text-sm font-semibold text-orange-800">A better way to work awaits</p>
+      <div><p className="text-sm font-semibold text-orange-800">A better way to work</p>
         <h2 id="workspace-heading" className="mt-3 max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Curious what your inbox can do?</h2>
         <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">Take Meza for a spin. Open a mail, reply a few and see how your team wins.</p>
         <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">See it in action <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>
-      <button type="button" onClick={launchWorkspace} aria-label="See Venmail in action" className={styles.invitation}>
+      <button type="button" onClick={launchWorkspace} aria-label="See Venmail in action" onMouseEnter={revealMeza} onFocus={revealMeza} className={`${styles.invitation} ${revealed ? styles.revealed : ''}`}>
         <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> Meet Meza</span>
         <span className={styles.stage} aria-hidden="true">
           <span className={styles.orbit} />
