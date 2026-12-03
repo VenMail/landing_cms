@@ -116,11 +116,11 @@ export default function WorkspaceExperience() {
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
       <div><p className="text-sm font-semibold text-orange-800">A better way to work awaits</p>
         <h2 id="workspace-heading" className="mt-3 max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Curious what your inbox can do?</h2>
-        <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">Take Meza for a spin. Open a message, try a reply, and see how your team can save time and make every conversation a win.</p>
+        <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">Take Meza for a spin. Open a mail, reply a few and see how your team wins.</p>
         <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">See it in action <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>
       <button type="button" onClick={launchWorkspace} aria-label="See Venmail in action" className={styles.invitation}>
-        <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> A little invitation</span>
+        <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> Meet Meza</span>
         <span className={styles.stage} aria-hidden="true">
           <span className={styles.orbit} />
           <span className={styles.character}>
@@ -137,7 +137,7 @@ export default function WorkspaceExperience() {
           </span>
           <img className={styles.logo} src="/manifest-icon-512.maskable.png" alt="" width="174" height="174" />
         </span>
-        <span className={styles.cardCopy} aria-hidden="true"><span>Psst… come on in.</span><span className={styles.cardArrow}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
+        <span className={styles.cardCopy} aria-hidden="true"><span>Psst… take a closer look.</span><span className={styles.cardArrow}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
       </button>
     </div>
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
