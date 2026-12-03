@@ -116,23 +116,29 @@ export default function WorkspaceExperience() {
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
       <div><p className="text-sm font-semibold text-orange-800">Go on. Give it a click.</p>
         <h2 id="workspace-heading" className="mt-3 max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Your inbox has more to show you.</h2>
-        <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">Take Meza for a spin. Open a message, try a reply, and see what catches your eye.</p>
+        <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">Take Meza for a spin. Open a message, try a reply, and let the good work begin.</p>
         <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">See it in action <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>
       <button type="button" onClick={launchWorkspace} aria-label="See Venmail in action" className={`${styles.invitation} relative mx-auto flex min-h-[360px] w-full max-w-md items-center justify-center rounded-3xl bg-[#f5dfd0] p-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700 md:min-h-80`}>
-        <span aria-hidden="true" className="absolute left-7 top-7 -rotate-6 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-orange-800 shadow-sm">Psst… come closer.</span>
+        <span aria-hidden="true" className="absolute left-7 top-7 -rotate-6 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-orange-800 shadow-sm">Psst… come see what’s inside.</span>
         <span className={styles.stage} aria-hidden="true">
           <img className={`${styles.logo} ${styles.logoBase}`} src="/manifest-icon-512.maskable.png" alt="" width="190" height="190" />
           <img className={`${styles.logo} ${styles.logoTop}`} src="/manifest-icon-512.maskable.png" alt="" width="190" height="190" />
           <span className={styles.character}>
             <span className={styles.characterInner}>
               <img className={styles.characterBody} src="/meza-mascot.png" alt="" width="160" height="152" />
-              <img className={styles.characterArm} src="/meza-mascot.png" alt="" width="160" height="152" />
+              <svg className={styles.characterArm} viewBox="0 0 384 365" aria-hidden="true">
+                <path d="M327 181 Q341 175 350 163" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
+                <g className={styles.forearm}>
+                  <path d="M350 163 Q363 151 372 134" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
+                  <circle cx="372" cy="134" r="10" fill="#222" />
+                </g>
+              </svg>
             </span>
           </span>
           <img className={`${styles.logo} ${styles.logoBottom}`} src="/manifest-icon-512.maskable.png" alt="" width="190" height="190" />
         </span>
-        <span aria-hidden="true" className="absolute bottom-5 right-7 z-10 rotate-6 text-sm font-semibold text-orange-900">You know you want to.</span>
+        <span aria-hidden="true" className="absolute bottom-5 right-7 z-10 rotate-6 text-sm font-semibold text-orange-900">Go on, take a peek.</span>
       </button>
     </div>
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
