@@ -38,6 +38,25 @@ export default function WorkspaceExperience() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
+  const [invitationVisible, setInvitationVisible] = useState(false);
+
+  useEffect(() => {
+    if (invitationVisible || workspaceOpen || open) return undefined;
+    let timer;
+    const reset = () => {
+      clearTimeout(timer);
+      if (document.visibilityState === 'visible') timer = setTimeout(() => setInvitationVisible(true), 3000);
+    };
+    const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    events.forEach(event => window.addEventListener(event, reset, { passive: true }));
+    document.addEventListener('visibilitychange', reset);
+    reset();
+    return () => {
+      clearTimeout(timer);
+      events.forEach(event => window.removeEventListener(event, reset));
+      document.removeEventListener('visibilitychange', reset);
+    };
+  }, [invitationVisible, workspaceOpen, open]);
 
   const show = useCallback((trigger) => {
     const requested = trigger === 'manual' || trigger === 'workspace';
@@ -123,7 +142,8 @@ export default function WorkspaceExperience() {
     finally { setSending(false); }
   };
 
-  return <section id="workspace-preview" aria-labelledby="workspace-heading" className="overflow-hidden border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
+  return <>
+    {invitationVisible && <section id="workspace-preview" aria-labelledby="workspace-heading" className="overflow-hidden border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
       <div><p className="text-sm font-semibold text-orange-800">A better way to work</p>
         <h2 id="workspace-heading" className="mt-3 max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Curious what your inbox can do?</h2>
@@ -158,6 +178,7 @@ export default function WorkspaceExperience() {
         <span className={styles.cardCopy} aria-hidden="true"><span>Psst… take a closer look.</span><span className={styles.cardArrow}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
       </button>
     </div>
+    </section>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
       <div className="flex h-full min-h-0 flex-col">
         {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src="https://m.venmail.io/try-meza" sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
@@ -179,5 +200,5 @@ export default function WorkspaceExperience() {
         </form>}
       </div>
     </dialog>
-  </section>;
+  </>;
 }
