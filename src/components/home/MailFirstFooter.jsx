@@ -33,7 +33,6 @@ const footerGroups = [
     ['Integrations', '/integrations'],
     ['Why Venmail', '/why-venmail'],
     ['AI inbox agents', '/ai-inbox-agents'],
-    ['Venmail Agent', '/ai-inbox-agents'],
     ['About us', '/about-us'],
     ['Careers', '/career'],
     ['Partners', '/resources/partner'],

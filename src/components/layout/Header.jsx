@@ -29,7 +29,6 @@ import {
   CogIcon,
   ShareIcon,
   SparklesIcon,
-  ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import {
   ChevronDownIcon,
@@ -63,12 +62,6 @@ const products = [
     description: "View and manage potential contacts",
     href: "/product/contacts",
     icon: UsersIcon,
-  },
-  {
-    name: "Venmail Agent",
-    description: "Dedicated inboxes controlled through natural-language conversations",
-    href: "/ai-inbox-agents",
-    icon: ShieldCheckIcon,
   },
   {
     name: "AI inbox agents",

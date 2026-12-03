@@ -187,8 +187,8 @@ test('AI inbox agents have a dedicated product page and distinct navigation link
   assert.match(header, /name: "AI inbox agents",[\s\S]*?href: "\/ai-inbox-agents"/);
   assert.match(mailFirstHeader, /\{ label: 'AI Agents', href: '\/#ai-inbox-agents' \}/);
   assert.match(footer, /\['AI inbox agents', '\/ai-inbox-agents'\]/);
-  assert.match(header, /name: "Venmail Agent",[\s\S]*?href: "\/ai-inbox-agents"/);
-  assert.match(footer, /\['Venmail Agent', '\/ai-inbox-agents'\]/);
+  assert.doesNotMatch(header, /name: "Venmail Agent"/);
+  assert.doesNotMatch(footer, /\['Venmail Agent', '\/ai-inbox-agents'\]/);
 
   assert.match(page, /Dedicated inboxes for AI agents/);
   assert.match(page, /Connect a dedicated Venmail inbox to an AI agent\. Talk to your AI mail agent over Telegram or WhatsApp\./);
