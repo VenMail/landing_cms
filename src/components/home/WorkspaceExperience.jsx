@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Mail, Video, Newspaper, Building2, FileSignature } from 'lucide-react';
 import { trackConversion } from '@/utils/trackConversion';
 import { workspaceEvent } from '@/utils/workspaceEvents.mjs';
 import { PRICING_PREVIEW } from '@/config/pricing.mjs';
-import styles from './WorkspaceExperience.module.css';
 
 const choices = [
   { value: 'interested_later', label: 'I’m interested, but not ready yet' },
@@ -14,16 +12,8 @@ const shownKey = 'venmail_workspace_feedback_shown';
 
 export default function WorkspaceExperience() {
   const frame = useRef(null);
-  const revealTimer = useRef(null);
-  const [revealed, setRevealed] = useState(false);
-
-  const revealMeza = useCallback(() => {
-    clearTimeout(revealTimer.current);
-    setRevealed(true);
-    revealTimer.current = setTimeout(() => setRevealed(false), 5000);
-  }, []);
-
-  useEffect(() => () => clearTimeout(revealTimer.current), []);
+  const lastPointer = useRef(null);
+  const invitationDismissed = useRef(false);
   const workspaceDialog = useRef(null);
   const launchOpener = useRef(null);
   const dialog = useRef(null);
@@ -39,14 +29,35 @@ export default function WorkspaceExperience() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
+  const [workspaceReady, setWorkspaceReady] = useState(false);
   const [invitationVisible, setInvitationVisible] = useState(false);
 
+  const [invitationPosition, setInvitationPosition] = useState(null);
+
   useEffect(() => {
-    if (invitationVisible || workspaceOpen || open) return undefined;
     let timer;
-    const reset = () => {
+    const reset = (event) => {
       clearTimeout(timer);
-      if (document.visibilityState === 'visible') timer = setTimeout(() => setInvitationVisible(true), 3000);
+      if (event?.type === 'pointermove' && event.pointerType === 'mouse') {
+        lastPointer.current = { x: event.clientX, y: event.clientY };
+      } else if (event?.type === 'keydown' || event?.type === 'touchstart') {
+        lastPointer.current = null;
+      }
+      if (document.visibilityState !== 'visible') {
+        setInvitationVisible(false);
+        return;
+      }
+      if (invitationDismissed.current || invitationVisible || workspaceOpen || open) return;
+      timer = setTimeout(() => {
+        const pointer = lastPointer.current;
+        if (pointer) {
+          const width = Math.min(220, window.innerWidth - 24);
+          const left = Math.max(12, pointer.x + 18 + width <= window.innerWidth - 12 ? pointer.x + 18 : pointer.x - width - 18);
+          const top = Math.max(12, pointer.y + 18 + 56 <= window.innerHeight - 12 ? pointer.y + 18 : pointer.y - 56 - 18);
+          setInvitationPosition({ left, top });
+        } else setInvitationPosition(null);
+        setInvitationVisible(true);
+      }, 3000);
     };
     const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
     events.forEach(event => window.addEventListener(event, reset, { passive: true }));
@@ -83,6 +94,7 @@ export default function WorkspaceExperience() {
 
   const launchWorkspace = useCallback(() => {
     launchOpener.current = document.activeElement;
+    setWorkspaceReady(false);
     setWorkspaceOpen(true);
     trackConversion('workspace_launch');
   }, []);
@@ -99,6 +111,7 @@ export default function WorkspaceExperience() {
     const onMessage = (event) => {
       const action = workspaceEvent(event, frame.current?.contentWindow, PRICING_PREVIEW ? 'https://beta.venmail.io' : undefined);
       if (!action) return;
+      if (action === 'ready') setWorkspaceReady(true);
       if (action === 'workspace_exit_requested') { exitWorkspace(); return; }
       if (action === 'followup_requested') show('workspace');
       if (action !== 'ready') {
@@ -148,47 +161,19 @@ export default function WorkspaceExperience() {
   };
 
   return <>
-    {invitationVisible && <section id="workspace-preview" aria-labelledby="workspace-heading" className="overflow-hidden border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
-    <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
-      <div><h2 id="workspace-heading" className="max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Try Meza</h2>
-        
-        <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Try Meza <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-      </div>
-      <button type="button" onClick={launchWorkspace} aria-label="Try Meza" onMouseEnter={revealMeza} onFocus={revealMeza} className={`${styles.invitation} ${revealed ? styles.revealed : ''}`}>
-        <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> Meet Meza</span>
-        <span className={styles.stage} aria-hidden="true">
-          <span className={styles.orbit} />
-          <span className={styles.featureIcons}>
-            <span className={`${styles.featureIcon} ${styles.mailIcon}`}><Mail /></span>
-            <span className={`${styles.featureIcon} ${styles.meetingIcon}`}><Video /></span>
-            <span className={`${styles.featureIcon} ${styles.newsletterIcon}`}><Newspaper /></span>
-            <span className={`${styles.featureIcon} ${styles.officeIcon}`}><Building2 /></span>
-            <span className={`${styles.featureIcon} ${styles.signingIcon}`}><FileSignature /></span>
-          </span>
-          <span className={styles.character}>
-            <span className={styles.characterInner}>
-              <img className={styles.characterBody} src="/meza-mascot.png" alt="" width="200" height="190" />
-              <svg className={styles.characterArm} viewBox="0 0 384 365" aria-hidden="true">
-                <path d="M327 181 Q348 176 360 151" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
-                <ellipse cx="360" cy="144" rx="10" ry="12" fill="#222" />
-                <g className={styles.finger}>
-                  <path d="M356 138 Q353 129 354 119" fill="none" stroke="#222" strokeWidth="7" strokeLinecap="round" />
-                </g>
-              </svg>
-            </span>
-          </span>
-          <img className={styles.logo} src="/manifest-icon-512.maskable.png" alt="" width="174" height="174" />
-        </span>
-        <span className={styles.cardCopy} aria-hidden="true"><span>Explore Meza</span><span className={styles.cardArrow}><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span></span>
+    {invitationVisible && <div
+      className="fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl"
+      style={invitationPosition || { right: 12, bottom: 12 }}
+    >
+      <button type="button" onClick={launchWorkspace} className="flex min-h-11 flex-1 items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
+        <img src="/manifest-icon-512.maskable.png" alt="" width="28" height="28" /> Try Meza
       </button>
-    </div>
-    </section>}
+      <button type="button" onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 items-center justify-center rounded-lg text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
+    </div>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
-      <div className="flex h-full min-h-0 flex-col">
-        <div className="flex shrink-0 justify-end border-b border-slate-200 bg-white px-3 py-2">
-          <button type="button" onClick={exitWorkspace} aria-label="Close workspace" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Close</button>
-        </div>
-        {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src={PRICING_PREVIEW ? '/try-meza/' : 'https://m.venmail.io/try-meza'} sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
+      <div className="relative h-full min-h-0">
+        {!workspaceReady && <button type="button" onClick={exitWorkspace} aria-label="Close workspace" className="absolute right-2 top-2 z-10 flex min-h-11 h-11 w-11 items-center justify-center rounded-lg bg-white text-2xl text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>}
+        {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src={PRICING_PREVIEW ? '/try-meza/' : 'https://m.venmail.io/try-meza'} sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="h-full w-full border-0 bg-white" />}
       </div>
     </dialog>
     <dialog ref={dialog} aria-labelledby="workspace-feedback-heading" onCancel={(event) => { event.preventDefault(); if (!sending) close(); }} className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[#eadfd7] bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/45">
