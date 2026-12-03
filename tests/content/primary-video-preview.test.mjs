@@ -8,7 +8,7 @@ test('primary sample uses a dedicated video while shared inbox retains its indep
     readFile(new URL('../../src/components/home/InboxPreviewLightbox.jsx', import.meta.url), 'utf8'),
   ]);
   assert.match(primary, /PrimaryInboxVideo/);
-  assert.match(primary, /Sample demonstration/);
+  assert.match(primary, /caption="Primary inbox"/);
   assert.match(shared, /shared-inbox-assignment-desktop\.gif/);
   assert.match(shared, /shared-inbox-assignment-mobile\.gif/);
 });

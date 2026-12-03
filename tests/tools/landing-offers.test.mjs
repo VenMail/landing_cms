@@ -83,7 +83,7 @@ test('the home page labels primary inbox sample data', async () => {
   ]);
 
   assert.match(homepage, /PrimaryInboxPreview/);
-  assert.match(inboxPreview, /Sample demonstration/);
+  assert.match(inboxPreview, /caption="Primary inbox"/);
   assert.doesNotMatch(homepage, /MailExample|WorkspaceHero|HeroFlythrough|<Pricing\s*\/>/);
 });
 

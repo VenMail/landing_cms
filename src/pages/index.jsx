@@ -2,6 +2,7 @@ import Image from 'next/image';
 import MailFirstFooter from '@/components/home/MailFirstFooter';
 import MailFirstHeader from '@/components/home/MailFirstHeader';
 import PrimaryInboxPreview from '@/components/home/PrimaryInboxPreview';
+import InteractiveWorkspace from '@/components/home/InteractiveWorkspace';
 import SharedInboxStory from '@/components/home/SharedInboxStory';
 import AgentApiSection from '@/components/PageSections/AgentApiSection';
 import AiInboxAgentsSection from '@/components/PageSections/AiInboxAgentsSection';
@@ -94,6 +95,7 @@ export default function Home() {
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-[1.65] text-[#5f6368]">Professional email at yourname@<wbr />yourbusinessdomain.com. AI assistance and meetings.</p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a href={businessSignupUrl("standard")} onClick={() => trackCTAClick('homepage_hero', 'mail_first', 'homepage_mail_first')} className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white transition-colors hover:bg-orange-800 focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Create your account <ArrowIcon /></a>
+              <a href="#workspace-preview" onClick={() => trackCTAClick('homepage_try_workspace', 'mail_first', 'homepage_mail_first')} className="inline-flex h-12 items-center justify-center rounded-lg border border-orange-700 bg-white px-6 text-base font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Try the workspace</a>
               <a href="#pricing" className="inline-flex h-12 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-6 text-base font-medium text-[#202124] transition-colors hover:bg-[#f8f9fa] focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2">Compare plans</a>
             </div>
             <p className="mt-6 text-sm leading-6 text-[#5f6368]">Standard: $1/month total for 5 inboxes, then $1/month per additional inbox.</p>
@@ -109,6 +111,8 @@ export default function Home() {
           </nav>
 
         </section>
+
+        <InteractiveWorkspace />
 
         <SharedInboxStory />
 
