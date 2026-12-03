@@ -145,12 +145,11 @@ export default function WorkspaceExperience() {
   return <>
     {invitationVisible && <section id="workspace-preview" aria-labelledby="workspace-heading" className="overflow-hidden border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 md:gap-16">
-      <div><p className="text-sm font-semibold text-orange-800">A better way to work</p>
-        <h2 id="workspace-heading" className="mt-3 max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Curious what your inbox can do?</h2>
+      <div><h2 id="workspace-heading" className="max-w-lg text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Try Meza</h2>
         
-        <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">See it in action <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+        <button type="button" onClick={launchWorkspace} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Try Meza <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>
-      <button type="button" onClick={launchWorkspace} aria-label="See Venmail in action" onMouseEnter={revealMeza} onFocus={revealMeza} className={`${styles.invitation} ${revealed ? styles.revealed : ''}`}>
+      <button type="button" onClick={launchWorkspace} aria-label="Try Meza" onMouseEnter={revealMeza} onFocus={revealMeza} className={`${styles.invitation} ${revealed ? styles.revealed : ''}`}>
         <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> Meet Meza</span>
         <span className={styles.stage} aria-hidden="true">
           <span className={styles.orbit} />
@@ -181,14 +180,17 @@ export default function WorkspaceExperience() {
     </section>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
       <div className="flex h-full min-h-0 flex-col">
+        <div className="flex shrink-0 justify-end border-b border-slate-200 bg-white px-3 py-2">
+          <button type="button" onClick={exitWorkspace} aria-label="Close workspace" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Close</button>
+        </div>
         {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src="https://m.venmail.io/try-meza" sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
       </div>
     </dialog>
     <dialog ref={dialog} aria-labelledby="workspace-feedback-heading" onCancel={(event) => { event.preventDefault(); if (!sending) close(); }} className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[#eadfd7] bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/45">
       <div className="p-6 sm:p-8">
-        <div className="flex items-start justify-between gap-4"><div><h2 id="workspace-feedback-heading" className="text-2xl font-semibold tracking-tight">How can we help?</h2><p className="mt-2 text-sm leading-6 text-slate-600">What best describes where you are?</p></div><button type="button" onClick={close} disabled={sending} aria-label="Close feedback" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 disabled:opacity-50">×</button></div>
+        <div className="flex items-start justify-between gap-4"><div><h2 id="workspace-feedback-heading" className="text-2xl font-semibold tracking-tight">How can we help?</h2></div><button type="button" onClick={close} disabled={sending} aria-label="Close feedback" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 disabled:opacity-50">×</button></div>
         {!choice ? <div className="mt-6 grid gap-2">{choices.map(item => <button key={item.value} type="button" onClick={() => selectChoice(item.value)} className="min-h-12 rounded-lg border border-slate-200 px-4 py-3 text-left text-sm font-semibold hover:border-orange-500 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">{item.label}</button>)}<button type="button" onClick={close} className="mt-1 min-h-10 text-sm text-slate-600 underline underline-offset-2">Not now</button></div> : sent ? <div className="mt-6"><p role="status" className="text-sm font-medium">Request received.</p><button type="button" onClick={close} className="mt-5 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold">Done</button></div> : <form onSubmit={submit} className="mt-6">
-          <div className="flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-sm font-medium text-slate-800">Thanks for letting us know.</p><button type="button" onClick={() => setChoice('')} className="min-h-9 text-sm font-semibold text-orange-800 underline underline-offset-2">Change answer</button></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><button type="button" onClick={() => setChoice('')} className="min-h-9 text-sm font-semibold text-orange-800 underline underline-offset-2">Change answer</button></div>
           <p className="mt-2 text-sm leading-6 text-slate-600">{choice === 'speak_to_us' ? 'Leave your email and we’ll be glad to talk.' : 'Leave your email if you’d like us to follow up.'}</p>
           <label htmlFor="workspace-feedback-details" className="mt-4 block text-sm font-medium">Anything else? <span className="font-normal text-slate-500">Optional</span></label>
           <textarea id="workspace-feedback-details" value={details} onChange={event => setDetails(event.target.value)} rows={3} maxLength={2000} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
