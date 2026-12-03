@@ -15,5 +15,5 @@ export default Object.freeze([
     { title: "Measure sustained results", text: "A single seed-list score is not proof. Compare representative traffic and business outcomes over time." },
   ] },
   { type: "callout", tone: "warning", title: "Red flags", text: "Avoid guaranteed inbox claims, instant reputation resets, unexplained domain rotation, purchased-list tolerance, or a proposal that starts with new IPs before examining consent and message evidence." },
-  { type: "paragraph", text: "Venmail can help with domain setup, mailbox migration and infrastructure choices, but it cannot guarantee inbox placement. Choose a dedicated deliverability specialist or agency when the problem spans consent, reputation, large marketing programs or receiver-specific remediation beyond the platform." },
+  { type: "paragraph", text: "Venmail can help with domain setup, mailbox migration and infrastructure choices, but it cannot guarantee inbox placement. Complex consent, reputation and receiver-specific issues may require additional expertise." },
 ]);

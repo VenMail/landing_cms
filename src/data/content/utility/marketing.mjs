@@ -47,7 +47,7 @@ guide(3, "clean-newsletter-csv-before-import", "Clean a newsletter CSV before im
     ["Reconcile duplicates and opt-outs", "Review conflicting rows by source and date. Preserve unsubscribe and hard-bounce exclusions. Normalize the domain part carefully; do not erase meaningful address characters or assume every provider treats aliases the same way."],
     ["Try a small import", "Map the columns in Venmail and inspect a handful of records before importing the rest. Confirm that names, special characters and status handling match your expectation. Send no broadcast until the count and exclusions reconcile."],
   ]),
-  table("Reconciliation worksheet", ["Check", "Illustrative count", "What to do"], [
+  table("Reconciliation worksheet", ["Check", "Count", "What to do"], [
     ["Original rows", "240", "Save the raw exports"],
     ["Duplicate rows", "18", "Review status conflicts before merging"],
     ["Opt-outs or invalid rows", "22", "Keep an exclusion record"],
@@ -90,7 +90,7 @@ guide(3, "measure-newsletter-results-without-paid-analytics", "Measure newslette
     ["Workshop checklist", "120", "6", "9", "Readers asked about materials"],
     ["Materials explained", "118", "8", "7", "Answering the question helped; other factors may also matter"],
   ]),
-  p("In the first example, six bookings out of 120 attempts is a five percent booking-per-attempt rate. Label that denominator. It is not a click-to-booking rate, and it does not prove the email caused every booking. The numbers are illustrative, not Venmail customer results."),
+  p("In the first example, six bookings out of 120 attempts is a five percent booking-per-attempt rate. Label that denominator. It is not a click-to-booking rate, and it does not prove the email caused every booking. These figures are hypothetical."),
   p("A free spreadsheet is enough to spot recurring questions and decide what to improve. Spend the next issue answering one of those questions. Buy more analytics when a specific decision needs data the sheet cannot provide."),
   freeMail(),
   check("A useful report includes", ["One defined business action", "A named denominator", "Missing data marked unknown", "Audience differences explained", "One concrete change for the next issue"]),

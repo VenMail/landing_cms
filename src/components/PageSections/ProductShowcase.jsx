@@ -9,7 +9,7 @@ const ProductShowcase = () => {
         </svg>
       ),
       title: "SMTP / IMAP Core",
-      description: "Full standards-compliant email infrastructure — receive, send, store"
+      description: "Send and receive email through IMAP and SMTP."
     },
     {
       icon: (
@@ -18,7 +18,7 @@ const ProductShowcase = () => {
         </svg>
       ),
       title: "Bring Your Own Storage",
-      description: "S3, Azure, Google Cloud, self-hosted or sovereign DC — you pick, you own"
+      description: "Customer-provided mailbox storage is subject to setup; application and AI processing remain separate."
     },
     {
       icon: (
@@ -26,8 +26,8 @@ const ProductShowcase = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
       ),
-      title: "Data Sovereignty",
-      description: "Choose storage placement and review processing, access, and contractual requirements for your organization"
+      title: "Storage and processing",
+      description: "Review storage placement, application processing and contractual requirements for your organization"
     },
     {
       icon: (
@@ -45,7 +45,7 @@ const ProductShowcase = () => {
         </svg>
       ),
       title: "White-Label Ready",
-      description: "Hosting companies resell Venmail under their own brand — zero setup cost"
+      description: "Discuss reseller and white-label requirements with Venmail"
     },
     {
       icon: (
@@ -54,7 +54,7 @@ const ProductShowcase = () => {
         </svg>
       ),
       title: "Plans for every team size",
-      description: "Standard is $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts included."
+      description: "Standard is $5/month for up to 5 users. Standard includes 25 GB pooled storage for up to 5 users."
     },
     {
       icon: (
@@ -145,7 +145,7 @@ const ProductShowcase = () => {
               </svg>
             </a>
           </div>
-          <p className="text-sm text-white/60">Standard $1/month total for 5 inboxes · Business $20/month for up to 40 email accounts</p>
+          <p className="text-sm text-white/60">Standard $5/month for up to 5 users · 25 GB pooled storage for up to 5 users</p>
         </div>
       </div>
     </section>

@@ -47,6 +47,8 @@ export default function RequestQuote() {
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">Build the right email service.</h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">Share the deployment, migration, storage, or branding requirements. A Venmail specialist will follow up with the right path and pricing.</p>
 
+          <a href="/trust" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-700 underline underline-offset-4">Security &amp; trust</a>
+
           <form onSubmit={submit} className="mt-10 space-y-6 border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="block text-sm font-medium text-slate-900">Name<input required name="name" value={form.name} onChange={updateField} autoComplete="name" className="mt-2 w-full border border-slate-300 px-3 py-2.5 text-slate-950" /></label>

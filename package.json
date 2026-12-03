@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack --port 3001",
-    "prebuild": "npm run validate:content && npm run generate:feeds",
+    "prebuild": "node scripts/verify-pricing-catalog.mjs && npm run validate:content && npm run generate:feeds",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

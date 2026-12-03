@@ -1,11 +1,11 @@
-import Header from "./Header";
+import MailFirstHeader from "@/components/home/MailFirstHeader";
 import Footer from "./Footer";
 
 export default function CustomLayout({ children, logoVariant, headerColor, textColor, hideFooterJumbo }) {
   return (
     <>
-      <Header logoVariant={logoVariant} bgColor={headerColor} textColor={textColor} />
-      <main className="flex-grow">{children}</main>
+      <MailFirstHeader />
+      <main id="main-content" className="flex-grow">{children}</main>
       <Footer hideFooterJumbo={hideFooterJumbo} />
     </>
   );

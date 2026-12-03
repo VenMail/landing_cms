@@ -1,3 +1,4 @@
+import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 import React from 'react';
 import ProductLayout from '@/components/layout/ProductLayout';
 import ProductHero from '@/components/PageSections/ProductHero';
@@ -21,7 +22,7 @@ const EmailAutomationPage = () => {
         <DocumentArrowUpIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
       title: "Document Intelligence",
-      text: "Intelligent document processing with 95% accuracy. Extract structured data from PDFs, Word documents, and Excel spreadsheets using advanced AI pattern recognition.",
+      text: "Extract structured data from PDFs, Word documents, and Excel spreadsheets.",
     },
     {
       icon: (
@@ -161,7 +162,7 @@ const EmailAutomationPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://m.venmail.io/register"
+                href={`${SIGNUP_ORIGIN}/register`}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:ring-primary-300 rounded-lg"
               >

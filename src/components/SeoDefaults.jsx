@@ -1,9 +1,14 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { PRICING_PREVIEW } from '@/config/pricing.mjs';
 
 const TITLES = {
-  '/': 'Venmail — Business Email with Spam Control',
+  '/': 'Venmail — Mail and More',
   '/pricing': 'Business Email Plans and Pricing — Venmail',
+  '/product/mail': 'Business Email and AI Assistance — Venmail',
+  '/ai-inbox-agents': 'AI Email Agents — Venmail',
+  '/resources/partner': 'Email Hosting Partnerships — Venmail',
+  '/trust': 'Security and Trust — Venmail',
   '/resources/privacy-policy': 'Privacy and Data Processing — Venmail',
   '/resources/ai-principles': 'AI Processing and User Controls — Venmail',
 };
@@ -11,13 +16,20 @@ export default function SeoDefaults() {
   const { asPath } = useRouter();
   const path = (asPath || '/').split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   const title = TITLES[path] || `${path.split('/').filter(Boolean).pop()?.replaceAll('-', ' ') || 'Business email'} — Venmail`;
-  const description = path === '/'
-    ? 'Reach customer inboxes, see how many times an email was opened, and get a practical follow-up suggestion when the conversation needs one.'
+  const descriptions = {
+    '/product/mail': 'Business email on your domain with AI-assisted drafting, follow-ups, calendar and contacts.',
+    '/ai-inbox-agents': 'Connect AI agents to business email and workflows with scoped permissions.',
+    '/resources/partner': 'Explore Venmail email hosting partnerships and white-label options.',
+    '/trust': 'Review Venmail security, privacy and data-processing information.',
+  };
+  const description = descriptions[path] || (path === '/'
+    ? 'Business email, AI assistance, meetings, signatures, campaigns and a collaborative office suite.'
     : path === '/pricing'
       ? 'Compare Venmail paid business email plans and shared storage. Review monthly or annual pricing and choose a plan for your team.'
-      : 'Professional email on your business domain, with calendar, contacts and shared storage. Explore Venmail plans and get help moving your team.';
+      : 'Professional email on your business domain, with calendar, contacts and shared storage. Explore Venmail plans and get help moving your team.');
   return <Head>
     <title>{title}</title>
+    {PRICING_PREVIEW && <meta name="robots" content="noindex, nofollow" key="robots" />}
     <meta name="description" content={description} key="description" />
     <link rel="canonical" href={`https://venmail.io${path === '/' ? '' : path}`} key="canonical" />
     <meta property="og:title" content={title} key="og:title" />

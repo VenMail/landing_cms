@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 import { ChristmasSparkleWrapper } from '@/utils/christmasSparkle';
 import { HiOutlineSparkles, HiOutlineTrendingUp, HiOutlineCurrencyDollar, HiOutlineChartBar, HiOutlineCheckCircle, HiOutlineCalendar, HiOutlineMail, HiOutlineUsers, HiOutlineGlobe } from 'react-icons/hi';
-import { useCurrency } from '@/contexts/CurrencyContext';
 
 const ExitIntentPopup = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -12,7 +12,6 @@ const ExitIntentPopup = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [hasTriggered, setHasTriggered] = useState(false);
   const timeoutRef = useRef(null);
-  const { formatPrice, isLoading } = useCurrency();
 
   useEffect(() => {
     const handleMouseLeave = (e) => {
@@ -55,7 +54,7 @@ const ExitIntentPopup = () => {
     
     setIsAnalyzing(true);
     try {
-      const response = await fetch('https://m.venmail.io/analyze-lead', {
+      const response = await fetch(`${SIGNUP_ORIGIN}/analyze-lead`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -64,19 +63,12 @@ const ExitIntentPopup = () => {
       });
 
       const data = await response.json();
+      if (!response.ok || !data || data.success === false) throw new Error('Analysis unavailable');
       setAnalysis(data);
       setCurrentStep(2);
     } catch (error) {
       console.error('Error analyzing domain:', error);
-      // Provide fallback data if API fails
-      setAnalysis({
-        current_mx_records: 'Standard email configuration',
-        growth_opportunity: 'Significant potential for email automation',
-        amount_to_save: isLoading ? '$500+/month' : `${formatPrice(500)}+/month`,
-        total_est_value: isLoading ? '$12,000+' : `${formatPrice(12000)}+`,
-        success: false,
-        error: 'API unavailable'
-      });
+      setAnalysis({ success: false, error: 'Analysis unavailable' });
       setCurrentStep(2);
     } finally {
       setIsAnalyzing(false);
@@ -160,7 +152,16 @@ const ExitIntentPopup = () => {
           </div>
         )}
 
-        {currentStep === 2 && analysis && (
+        {currentStep === 2 && analysis?.error && (
+          <div className="text-center" role="alert">
+            <h2 className="text-2xl font-semibold">Analysis unavailable</h2>
+            <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">Try again.</p>
+            <button type="button" onClick={analyzeDomain} disabled={isAnalyzing} className="mt-5 w-full rounded-xl bg-black px-4 py-3 font-semibold text-white disabled:opacity-50">{isAnalyzing ? 'Analyzing…' : 'Retry analysis'}</button>
+            <button type="button" onClick={closePopup} className="mt-2 w-full px-4 py-3 text-sm text-gray-600 dark:text-gray-300">Close</button>
+          </div>
+        )}
+
+        {currentStep === 2 && analysis && !analysis.error && (
           <div className="text-center">
             <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
               <HiOutlineChartBar className="w-8 h-8 text-white" />
@@ -173,28 +174,28 @@ const ExitIntentPopup = () => {
                     <HiOutlineMail className="w-5 h-5 text-blue-500 mr-2" />
                     <span className="font-semibold text-sm text-gray-900 dark:text-white">Current Setup</span>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">{analysis.current_mx_records || 'Standard email configuration'}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">{analysis.current_mx_records || 'Unavailable'}</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
                   <div className="flex items-center mb-2">
                     <HiOutlineTrendingUp className="w-5 h-5 text-green-500 mr-2" />
                     <span className="font-semibold text-sm text-gray-900 dark:text-white">Growth Opportunity</span>
                   </div>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">{analysis.growth_opportunity || 'Significant potential for email automation'}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300">{analysis.growth_opportunity || 'Unavailable'}</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
                   <div className="flex items-center mb-2">
                     <HiOutlineCurrencyDollar className="w-5 h-5 text-yellow-500 mr-2" />
                     <span className="font-semibold text-sm text-gray-900 dark:text-white">Potential Savings</span>
                   </div>
-                  <p className="text-sm text-green-600 dark:text-green-400 font-bold text-lg">{analysis.amount_to_save || (isLoading ? '$500+/month' : `${formatPrice(500)}+/month`)}</p>
+                  <p className="text-sm text-green-600 dark:text-green-400 font-bold text-lg">{analysis.amount_to_save || 'Unavailable'}</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
                   <div className="flex items-center mb-2">
                     <HiOutlineChartBar className="w-5 h-5 text-purple-500 mr-2" />
                     <span className="font-semibold text-sm text-gray-900 dark:text-white">2-Year Value</span>
                   </div>
-                  <p className="text-sm text-blue-600 dark:text-blue-400 font-bold text-lg">{analysis.total_est_value || (isLoading ? '$12,000+' : `${formatPrice(12000)}+`)}</p>
+                  <p className="text-sm text-blue-600 dark:text-blue-400 font-bold text-lg">{analysis.total_est_value || 'Unavailable'}</p>
                 </div>
               </div>
             </div>
@@ -282,7 +283,7 @@ const ExitIntentPopup = () => {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <span className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">Up to 40 email accounts included</span>
+                  <span className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">Up to 30 employees, 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this</span>
                   <span className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">200 GB pooled storage</span>
                   <span className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg">All features</span>
                 </div>
@@ -290,7 +291,7 @@ const ExitIntentPopup = () => {
             </div>
             <div className="space-y-3">
               <a
-                href="https://m.venmail.io/register"
+                href={`${SIGNUP_ORIGIN}/register`}
                 target="_blank"
                 className="block w-full bg-gradient-to-r from-black to-gray-800 text-white py-4 rounded-2xl hover:from-gray-800 hover:to-black font-semibold text-lg transition-all transform hover:scale-[1.02] shadow-lg"
               >

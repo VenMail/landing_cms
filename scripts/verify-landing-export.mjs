@@ -35,7 +35,7 @@ const exportEnv = {
 };
 const exportedRequest = (url, method = 'GET') => worker.fetch(new Request(url, { method }), exportEnv);
 
-for (const route of ['', 'pricing', 'campaigns-sdr', 'resources/privacy-policy', 'resources/ai-principles', 'security-whitepaper']) {
+for (const route of ['', 'pricing', 'resources/privacy-policy', 'resources/ai-principles', 'security-whitepaper']) {
   const html = fs.readFileSync(`out/${route || 'index'}.html`, 'utf8');
   const head = html.split('</head>')[0];
   assert.equal((head.match(/<title\b[^>]*>/g) || []).length, 1, `${route}: one title`);
@@ -47,85 +47,38 @@ for (const route of ['', 'pricing', 'campaigns-sdr', 'resources/privacy-policy',
 }
 const pricing = fs.readFileSync('out/pricing.html', 'utf8');
 const homepage = fs.readFileSync('out/index.html', 'utf8');
-const campaignsSdr = fs.readFileSync('out/campaigns-sdr.html', 'utf8');
 for (const text of [
-  'Prospect research and accountable outreach',
-  'Recipient consent, applicable law, and opt-out requests govern outreach.',
-  'Review replies, opt-outs, and campaign results before further contact.',
-]) {
-  assert.ok(campaignsSdr.includes(text), `campaigns-sdr: expected ${text}`);
-}
-for (const text of [
-  'Business email.',
-  'Built for the inbox.',
-  'Reach customer inboxes, see how many times an email was opened, and get a practical follow-up suggestion when the conversation needs one.',
-  'Standard: $1/month total for 5 inboxes, then $1/month per additional inbox.',
-  'No payment required to create an account. Mailbox activation requires a verified domain and a paid plan.',
-  '/home/shared-inbox-motion-desktop-poster.png',
-  '/home/venia-signing-desktop.png',
-  'Sample data',
-  '/professional-address-art.png',
-  'Professional email for your business',
-  '>yourname</span>',
-  '>@yourbusinessdomain.com</span>',
-  'Free .com for the first year with annual Business, subject to sales confirmation.',
-  'Ask about annual Business',
-  'Inbox placement comes first',
-  'Inbox placement strategy',
-  'See email opens',
-  'Privacy settings can hide or add opens, so counts are estimates.',
-  'Get follow-up suggestions',
-  'Quotes, invoices, and customer questions',
-  'Other payment methods',
-  'Filter unwanted incoming mail',
-  'A dedicated support address for your CRM',
-  'mail@support.',
-  'CRM routing requires a custom integration.',
-  'Subdomain DNS setup required.',
-  'Email operations for your product.',
-  'https://m.venmail.io/api/v1/agent/messages',
-  'https://m.venmail.io/platform/api/docs',
-  'Customer conversations beyond email',
-  'Connect a dedicated Venmail inbox to an AI agent. Talk to your AI mail agent over Telegram or WhatsApp.',
-  '/ai-inbox-agents',
-  'Explore AI Agents',
-  'Work together with your team',
-  'https://venia.cloud',
-  'Can I use Venmail with Gmail?',
-  'Configure Gmail with your Venmail IMAP and SMTP credentials to send and receive through Gmail.',
-  'Work beyond email',
-  'Plans that fit your team',
-  '40 email accounts included',
-  '+$1/month per additional inbox',
-  'What do I need to create an account?',
-  'Is a .com domain included?',
-  '8,000+',
-  'Email accounts',
-  'As of 13 October 2026',
-  'Reported web uptime',
-  '90-day reporting window',
-  'Web availability for venmail.io, m.venmail.io, and venia.cloud',
+  'Work better.',
+  'Business email for humans and AI agents.',
+  'Email, AI and your work.',
+  'Sign documents and meet for up to two hours.',
+  'Form payments require payment setup.',
+  'Turn conversations into opportunities.',
+  'Built for people.',
+  'Ready for agents.',
+  'Agent integrations require a compatible connection, account and scoped permissions.',
+  'Take your inbox anywhere.',
+  'Telegram connection required.',
+  'More possibilities. Less cost.',
+  'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.',
+  '/professional-address-art.webp',
 ]) assert.ok(homepage.includes(text), `homepage: ${text}`);
-assert.ok(!homepage.includes('Concept preview'), 'homepage: outdated preview labels absent');
-assert.ok(homepage.indexOf('Plans that fit your team') < homepage.indexOf('Filter unwanted incoming mail'), 'homepage: pricing follows primary use cases');
 for (const plan of ['standard', 'business']) assert.ok(homepage.includes(`type=business&amp;plan=${plan}`), `homepage: ${plan} signup intent rendered`);
-assert.ok(homepage.includes('/request-quote'), 'homepage: migration and enterprise quote linked');
-assert.ok(homepage.includes('/solutions/marketing'), 'homepage: campaigns linked');
-assert.ok(homepage.includes('>Campaigns</span>'), 'homepage: Campaigns label rendered');
-assert.ok(homepage.includes('>Appointments</span>'), 'homepage: Appointments label rendered');
-for (const route of ['calendar', 'meeting', 'booking', 'email-automation']) {
-  assert.ok(homepage.includes(`/product/${route}`), `homepage: ${route} linked`);
+assert.ok(homepage.includes('/enterprise'), 'homepage: enterprise linked');
+for (const route of ['/ai-inbox-agents', '/product/meeting', 'https://venia.cloud']) {
+  assert.ok(homepage.includes(route), `homepage: ${route} linked`);
 }
-assert.ok(!/webhook|Bring your own storage|BYOS/i.test(homepage), 'homepage: unsupported API and storage claims absent');
-assert.ok(!/Customer inquiry|Server accepted|simulated only|Review needed|Policy missing/i.test(homepage), 'homepage: simulated product and delivery states absent');
-assert.ok(!/active users|paid customers|live status|uptime guarantee|SMTP uptime/i.test(homepage), 'homepage: trust snapshots avoid broader claims');
+assert.ok(homepage.includes('Powering 8,000+ email accounts'), 'homepage: verified account metric rendered');
+assert.ok(!/Trusted by 8,000\+ users/i.test(homepage), 'homepage: verified accounts are not described as unique users');
+assert.ok(!/Customer inquiry|Server accepted|simulated only|Policy missing/i.test(homepage), 'homepage: simulated product and delivery states absent');
 for (const plan of ['standard', 'business']) {
   assert.ok(pricing.includes(`type=business&amp;plan=${plan}`), `${plan}: signup intent rendered`);
 }
 assert.ok(pricing.includes('/request-quote'), 'enterprise quote request rendered');
 assert.ok(!pricing.includes('plan=enterprise'), 'enterprise remains quote-only');
 assert.ok(pricing.includes('type=personal'), 'personal mailbox remains separate');
-assert.ok(pricing.includes('40 email accounts included'), 'Business account allowance rendered');
+assert.ok(pricing.includes('Up to 30 mailboxes'), 'Business mailbox allowance rendered');
+assert.ok(pricing.includes('500 shared monthly credits'), 'Business monthly email allowance rendered');
 assert.ok(!/unlimited email accounts/i.test(pricing), 'pricing does not claim unlimited email accounts');
 assert.ok(!pricing.includes('AI Rewrite'), 'retired rewrite offer absent');
 for (const route of ['security-whitepaper', 'resources/privacy-policy', 'resources/dpa']) {

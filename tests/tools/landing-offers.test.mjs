@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, getOffer, getRecommendedOffer, formatNgn, PLANS } from '../../src/config/pricing.mjs';
 
 test('published offers use the approved monthly USD and NGN amounts', () => {
-  assert.equal(getOffer('standard', 'monthly').amount, 1);
+  assert.equal(getOffer('standard', 'monthly').amount, 5);
   assert.equal(getOffer('business', 'monthly').amount, 20);
   assert.equal(formatNgn(20 * 1500), '₦30,000');
   assert.throws(() => businessSignupUrl('enterprise'));
@@ -14,7 +14,7 @@ test('Business states the qualified first-year annual domain offer', () => {
   const business = PLANS.find(plan => plan.id === 'business');
 
   assert.ok(business);
-  assert.ok(business.features.includes('Free .com for the first year with annual Business, subject to sales confirmation.'));
+  assert.ok(business.features.includes('One .work domain free for the first year; renewal fees apply'));
 });
 
 test('shared pricing separates monthly checkout from the annual Business inquiry', async () => {
@@ -22,8 +22,8 @@ test('shared pricing separates monthly checkout from the annual Business inquiry
 
   assert.match(pricing, /Choose monthly Business/);
   assert.equal((pricing.match(/Choose monthly Business/g) || []).length, 2);
-  assert.match(pricing, /Annual Business plan and included \.com domain/);
-  assert.match(pricing, /Ask about annual Business/);
+  assert.match(pricing, /Annual Business plan/);
+  assert.match(pricing, /Discuss annual Business/);
 });
 
 test('self-service signup carries the approved plan and blocks quote-only Enterprise', () => {
@@ -48,25 +48,21 @@ test('public pricing keeps Nigerian payment information out of the static defaul
   assert.match(market, /useState\(false\)/);
 });
 test('published amounts match the approved monthly catalog', () => {
-  assert.equal(getOffer('standard', 'monthly').amount, 1);
+  assert.equal(getOffer('standard', 'monthly').amount, 5);
   assert.equal(getOffer('business', 'monthly').amount, 20);
   assert.equal(getOffer('standard', 'monthly').isQuote, false);
   assert.throws(() => getOffer('enterprise', 'monthly'));
   assert.throws(() => getOffer('standard', 'yearly'));
 });
 
-test('recommended monthly pricing uses Standard, bounded Business, then an Enterprise quote', () => {
-  assert.equal(BUSINESS_INCLUDED_ACCOUNTS, 40);
-  assert.deepEqual(getRecommendedOffer(1), { plan: 'standard', accounts: 1, amount: 1 });
-  assert.deepEqual(getRecommendedOffer(5), { plan: 'standard', accounts: 5, amount: 1 });
-  assert.deepEqual(getRecommendedOffer(6), { plan: 'standard', accounts: 6, amount: 2 });
-  assert.deepEqual(getRecommendedOffer(23), { plan: 'standard', accounts: 23, amount: 19 });
-  assert.deepEqual(getRecommendedOffer(24), { plan: 'business', accounts: 24, amount: 20 });
-  assert.deepEqual(getRecommendedOffer(40), { plan: 'business', accounts: 40, amount: 20 });
-  assert.deepEqual(getRecommendedOffer(41), { plan: 'scale', accounts: 41, amount: 20.75 });
-  assert.deepEqual(getRecommendedOffer(100), { plan: 'scale', accounts: 100, amount: 65 });
-  assert.deepEqual(getRecommendedOffer(101), { plan: 'enterprise', accounts: 101, amount: null, isQuote: true });
-  assert.deepEqual(getRecommendedOffer(200), { plan: 'enterprise', accounts: 200, amount: null, isQuote: true });
+test('recommended monthly pricing uses Standard and Business with extra seats', () => {
+  assert.equal(BUSINESS_INCLUDED_ACCOUNTS, 30);
+  assert.deepEqual(getRecommendedOffer(1), { plan: 'standard', accounts: 1, amount: 5 });
+  assert.deepEqual(getRecommendedOffer(9), { plan: 'standard', accounts: 9, amount: 9 });
+  assert.deepEqual(getRecommendedOffer(10), { plan: 'standard', accounts: 10, amount: 10 });
+  assert.deepEqual(getRecommendedOffer(30), { plan: 'business', accounts: 30, amount: 20 });
+  assert.deepEqual(getRecommendedOffer(31), { plan: 'business', accounts: 31, amount: 21 });
+  assert.deepEqual(getRecommendedOffer(200), { plan: 'business', accounts: 200, amount: 190 });
 });
 
 test('localized Naira prices use the approved fixed exchange rate', async () => {
@@ -76,14 +72,9 @@ test('localized Naira prices use the approved fixed exchange rate', async () => 
   assert.doesNotMatch(currencyContext, /NGN:\s*1400/);
 });
 
-test('the home page labels primary inbox sample data', async () => {
-  const [homepage, inboxPreview] = await Promise.all([
-    readFile(new URL('../../src/pages/index.jsx', import.meta.url), 'utf8'),
-    readFile(new URL('../../src/components/home/PrimaryInboxPreview.jsx', import.meta.url), 'utf8'),
-  ]);
-
-  assert.match(homepage, /PrimaryInboxPreview/);
-  assert.match(inboxPreview, /Sample demonstration/);
+test('the home page presents the Mail and More hero without a simulated inbox', async () => {
+  const homepage = await readFile(new URL('../../src/pages/index.jsx', import.meta.url), 'utf8');
+  assert.match(homepage, /MailAndMoreHero/);
   assert.doesNotMatch(homepage, /MailExample|WorkspaceHero|HeroFlythrough|<Pricing\s*\/>/);
 });
 
@@ -93,6 +84,7 @@ test('commercial pricing surfaces use the approved three-plan catalog', async ()
     readFile(new URL('../../src/components/PageSections/CostComparisonSlider.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../../src/components/PageSections/FAQs.jsx', import.meta.url), 'utf8'),
     readFile(new URL('../../scripts/verify-landing-export.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../../src/config/pricing.mjs', import.meta.url), 'utf8'),
   ]);
   const surfaces = files.join('\n');
 
@@ -125,8 +117,21 @@ test('customer-visible pricing copy does not claim zero per-seat cost or unlimit
   const copy = (await Promise.all(paths.map(path => readFile(new URL(path, import.meta.url), 'utf8')))).join('\n');
 
   assert.doesNotMatch(copy, /\$0\s*\/?(?:seat|user)|no per-seat fees|no per-seat pricing|without per-seat fees|unlimited team (?:members|accounts)|pricing scales with storage, not headcount/i);
-  assert.match(copy, /Standard (?:costs|is) \$1\/month total for 5 inboxes/i);
+  assert.match(copy, /Standard[^\n]{0,100}\$5\/month/i);
   assert.match(copy, /Business[^\n]{0,100}\$20\/month/i);
+});
+
+test('Standard states included and additional pooled storage', async () => {
+  const files = await Promise.all([
+    readFile(new URL('../../src/config/pricing.mjs', import.meta.url), 'utf8'),
+    readFile(new URL('../../src/components/PageSections/PricingPlans.jsx', import.meta.url), 'utf8'),
+    readFile(new URL('../../src/pages/pricing.jsx', import.meta.url), 'utf8'),
+  ]);
+  const copy = files.join('\n');
+
+  assert.match(copy, /25 GB pooled storage/);
+  assert.doesNotMatch(copy, /8 GB shared storage per additional account/);
+  assert.match(copy, /5 GB per additional mailbox/);
 });
 
 test('customer-visible pricing states the bounded Business account allowance', async () => {
@@ -156,8 +161,8 @@ test('customer-visible pricing states the bounded Business account allowance', a
 
   assert.doesNotMatch(copy, /unlimited (?:email |student and staff |staff and volunteer |employee |firm-wide )?accounts|unlimited team|unlimited (?:cloud|recording) storage/i);
   assert.doesNotMatch(copy, /storage[- ]based pricing|pay for what you use, not how many people|pay about the same for (?:the )?same storage|per-seat pricing limits email access/i);
-  assert.match(copy, /40 email accounts included/);
-  assert.match(copy, /From \$0\.20 per inbox\/month/);
+  assert.match(copy, /Up to 30 mailboxes/);
+  assert.match(copy, /\$1\/month and 5 GB per additional mailbox/);
 });
 
 test('cost calculators render quote-only recommendations without formatting a missing amount', async () => {
@@ -192,4 +197,10 @@ test('enterprise requests are submitted to the approved quote endpoint', async (
   assert.match(quotePage, /QUOTE_ENDPOINT/);
   assert.match(quotePage, /method:\s*'POST'/);
   assert.match(quotePage, /Enterprise \/ White-label/);
+});
+
+test('shared credits cover eligible campaign and meeting usage', async () => {
+  const pricing = await readFile(new URL('../../src/components/PageSections/PricingPlans.jsx', import.meta.url), 'utf8');
+  assert.match(pricing, /one credit per 50 recipients/);
+  assert.match(pricing, /one credit per 30 room minutes after any included allowance/);
 });

@@ -8,12 +8,13 @@
  * @param {string} [params.testName] - The A/B test name
  */
 export function trackConversion(eventName, params = {}) {
-  if (typeof window === "undefined" || !window.gtag) return;
-
-  window.gtag("event", eventName, {
-    ...params,
-    timestamp: new Date().toISOString(),
-  });
+  if (typeof window === "undefined") return;
+  const eventParams = { ...params, timestamp: new Date().toISOString() };
+  if (typeof window.gtag === 'function') window.gtag('event', eventName, eventParams);
+  else {
+    window.__venmailPendingEvents = window.__venmailPendingEvents || [];
+    window.__venmailPendingEvents.push([eventName, eventParams]);
+  }
 }
 
 /**

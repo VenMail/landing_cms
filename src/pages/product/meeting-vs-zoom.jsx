@@ -272,7 +272,7 @@ export default function MeetingVsZoom() {
               </div>
             </div>
             <a
-              href="https://m.venmail.io/register"
+              href="/pricing"
               target="_blank"
               className="inline-block px-8 py-3 bg-white text-primary-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
             >
@@ -292,7 +292,7 @@ export default function MeetingVsZoom() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://m.venmail.io/register"
+              href="/pricing"
               target="_blank"
               className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
             >

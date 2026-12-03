@@ -29,7 +29,7 @@ const CHAPTERS = [
   {
     year: "2000s",
     headline: "Then came the flood.",
-    sub: "Spam. Mass blasts. CC chains. The average inbox received 100+ emails a day. Inbox zero became a myth.",
+    sub: "Spam, mass blasts and long CC chains make inboxes harder to manage.",
     accent: "#f59e0b",   // amber
   },
   {

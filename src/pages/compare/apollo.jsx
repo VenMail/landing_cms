@@ -3,7 +3,7 @@ import DefaultLayout from "@/components/layout/DefaultLayout";
 
 export default function CompareApollo() {
   const features = [
-    { feature: "B2B Database & Prospecting", venmail: true, apollo: true, notes: "Apollo has 270M+ contacts; VenMail includes prospecting in unified platform" },
+    { feature: "B2B Database & Prospecting", venmail: true, apollo: true, notes: "Apollo offers a B2B database; Venmail includes prospecting" },
     { feature: "Email Sequences & Campaigns", venmail: true, apollo: true, notes: "Advanced sales sequences and automation on both" },
     { feature: "AI-Powered Writing", venmail: true, apollo: true, notes: "AI email assistance on both platforms" },
     { feature: "Built-in Email Inbox", venmail: true, apollo: false, notes: "Native email client on VenMail vs Apollo's integration-only approach" },
@@ -15,7 +15,7 @@ export default function CompareApollo() {
     { feature: "Lead Scoring", venmail: true, apollo: true, notes: "Advanced lead scoring on both platforms" },
     { feature: "Document Intelligence", venmail: true, apollo: false, notes: "AI processes PDFs, Word docs, spreadsheets on VenMail" },
     { feature: "Payment Automation", venmail: true, apollo: false, notes: "Payment processing and webhooks on VenMail" },
-    { feature: "Credit-based System", venmail: false, apollo: true, notes: "Apollo uses credits for exports; VenMail is all-inclusive" },
+    { feature: "Credit-based System", venmail: true, apollo: true, notes: "Both plans use credits; allowances and uses vary" },
   ];
 
   const badgeClass = (text) => {
@@ -88,7 +88,7 @@ export default function CompareApollo() {
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/compare/superhuman" className="px-6 py-3 bg-white border border-gray-300 text-gray-800 text-sm font-medium hover:bg-gray-50">Compare with Superhuman</a>
             <a href="/compare/front" className="px-6 py-3 bg-white border border-gray-300 text-gray-800 text-sm font-medium hover:bg-gray-50">Compare with Front</a>
-            <a href="https://m.venmail.io/register" target="_blank" className="px-6 py-3 bg-black text-white text-sm font-medium">Explore plans</a>
+            <a href="/pricing" target="_blank" className="px-6 py-3 bg-black text-white text-sm font-medium">Explore plans</a>
           </div>
         </div>
       </section>

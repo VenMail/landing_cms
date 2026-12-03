@@ -10,11 +10,11 @@ const stats = [
     description: 'Your email data stays in your storage — BYOS by design (VenMail may temporarily process or cache it)'
   },
   {
-    value: 1,
+    value: 5,
     prefix: '$',
     suffix: '',
     label: 'starting monthly price',
-    description: '5 inboxes included — $0.20 per inbox.'
+    description: '$5/month for up to 5 users.'
   },
   {
     value: 90,
@@ -90,7 +90,7 @@ export default function CountUpStats() {
                   </svg>
                 </div>
               </div>
-              <span className="text-orange-600 font-bold text-lg">→ $1/month to start</span>
+              <span className="text-orange-600 font-bold text-lg">→ $5/month for up to 5 users</span>
             </div>
             
             <div className="space-y-2">
@@ -111,7 +111,7 @@ export default function CountUpStats() {
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-orange-600 rounded-full"></div>
-                <span className="text-gray-700 font-medium">Standard is $1/month total for 5 inboxes; Business is $20/month for up to 40 email accounts</span>
+                <span className="text-gray-700 font-medium">Standard is $5/month for up to 5 users; Business is $20/month for up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-2 h-2 bg-orange-600 rounded-full"></div>

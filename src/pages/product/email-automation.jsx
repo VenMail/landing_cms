@@ -21,7 +21,7 @@ export default function EmailAutomation() {
         <EyeIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
       title: "Advanced Email Tracking",
-      text: "Comprehensive engagement analytics tracking opens, reads, clicks, and response patterns. Privacy-first approach provides actionable insights without compromising deliverability.",
+      text: "Review available open and click signals. Privacy settings and image proxies can affect tracking.",
     },
     {
       icon: (
@@ -69,9 +69,9 @@ export default function EmailAutomation() {
     },
     {
       subheading: "Automated Follow-ups",
-      title: "Never miss a follow-up opportunity",
+      title: "Follow up on opportunities",
       description: "AI automatically identifies emails that haven't received responses and suggests contextual follow-up content to maximize engagement.",
-      image: "/follow_up.png",
+      image: "insights",
     },
     {
       subheading: "Content Validation",
@@ -81,14 +81,14 @@ export default function EmailAutomation() {
     },
     {
       subheading: "Seamless Email Tracking",
-      title: "Know exactly when emails are read",
-      description: "Privacy-first tracking system that provides detailed engagement metrics without compromising recipient privacy or deliverability.",
+      title: "Review email engagement",
+      description: "Open and click signals are estimates affected by recipient privacy settings and image proxies.",
       image: "/seamless_track.png",
     },
     {
       subheading: "Reusable Email Templates",
       title: "Keep recurring emails consistent",
-      description: "Create reusable email templates for recurring client communication and review each message before sending.",
+      description: "Write a template for recurring client updates.",
       image: "/quick-replies-ai.png",
     },
     {
@@ -105,7 +105,7 @@ export default function EmailAutomation() {
         subheading={<CogIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />}
         title={"Professional Email Automation Suite"}
         description={
-          "Enterprise-grade email automation with advanced tracking, intelligent content validation, and contextual follow-up generation. Never miss critical business opportunities again."
+          "Email automation with tracking, content validation, and follow-up drafts."
         }
         image={"/home/section-auto-followups.svg"}
         button1Text={"Start Automating"}

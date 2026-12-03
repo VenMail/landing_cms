@@ -4,7 +4,7 @@ export const solutions = {
     category: "For Agencies & Consultancies",
     headline: "Scale Without the Bill Shock",
     description:
-      "Manage clients, run campaigns, and deliver results with Standard at $1/month total for 5 inboxes or Business at $20/month for up to 40 email accounts.",
+      "Manage clients, run campaigns, and deliver results with Standard at $5/month for up to 5 users or Business at $20/month for 30 users, then $1/month per additional user, with 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     heroImage: "/solutions/agencies/section-1.png",
     accentColor: "blue",
     capabilities: [
@@ -24,7 +24,7 @@ export const solutions = {
         icon: "chart",
         title: "Campaign Analytics",
         description:
-          "Detailed reporting on open rates, clicks, and conversions to demonstrate ROI.",
+          "Campaign reporting includes open and click estimates; privacy settings and automated activity affect results.",
       },
       {
         icon: "shield",
@@ -38,8 +38,8 @@ export const solutions = {
       "VenMail gives agencies the tools to manage multiple clients efficiently while maintaining healthy margins with flat, predictable pricing.",
     featureImage: "/solutions/agencies/content-image-1.png",
     benefits: [
-      "Up to 40 email accounts on Business",
-      "Business is $20/month for up to 40 email accounts",
+      "30 users included on Business; $1/month per additional user",
+      "Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this",
       "Separate client workspaces",
       "Shared templates and assets",
       "Campaign automation tools",
@@ -48,7 +48,7 @@ export const solutions = {
     pricingImage: "/solutions/agencies/content-image-2.png",
     pricingTitle: "Flat Pricing That Protects Margins",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts.",
+      "Standard costs $5/month for up to 5 users. Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 650,
   },
   founders: {
@@ -103,7 +103,7 @@ export const solutions = {
     pricingImageAlt: "Venmail personal booking page",
     pricingTitle: "Choose a Plan for Your Team",
     pricingDescription:
-      "Business domain email requires a paid plan. Standard costs $1/month total for 5 inboxes; Business costs $20/month for up to 40 email accounts. Managed plans currently use shared storage.",
+      "Business domain email requires a paid plan. Standard costs $5/month for up to 5 users; Business costs $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this. Managed plans currently use shared storage.",
     perSeatComparison: 360,
   },
   marketing: {
@@ -123,7 +123,7 @@ export const solutions = {
       {
         icon: "chart",
         title: "Advanced Analytics",
-        description: "Track delivery, opens, clicks, and conversions with detailed reporting.",
+        description: "Review delivery signals and open and click estimates. Privacy settings and automated activity affect results.",
       },
       {
         icon: "users",
@@ -133,12 +133,12 @@ export const solutions = {
       {
         icon: "shield",
         title: "Deliverability Tools",
-        description: "SPF, DKIM, DMARC configuration to ensure your emails reach the inbox.",
+        description: "SPF, DKIM and DMARC support domain authentication. Recipient filtering and sender reputation affect inbox placement.",
       },
     ],
     featureSectionTitle: "One Platform for All Your Email",
     featureSectionSubtitle:
-      "Stop juggling between your inbox, campaign tool, CRM, and analytics dashboard. VenMail puts it all in one place.",
+      "Email campaigns, contacts and follow-up tools.",
     featureImage: "/campaign_composer.png",
     featureImageAlt: "Venmail campaign composer",
     benefits: [
@@ -151,15 +151,15 @@ export const solutions = {
     ],
     pricingImage: "/sent_metrics.png",
     pricingImageAlt: "Venmail sent email analytics",
-    pricingTitle: "Business is $20/month for up to 40 email accounts",
+    pricingTitle: "Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts.",
+      "Standard costs $5/month for up to 5 users. Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 800,
   },
   healthcare: {
     slug: "healthcare",
     category: "For Healthcare Organizations",
-    headline: "Patient Data Stays In Your Hands",
+    headline: "Email for healthcare teams",
     description:
       "Review mailbox storage, access controls, and service processing requirements before using email for patient communications.",
     heroImage: "/email-dashboard-preview.png",
@@ -168,18 +168,18 @@ export const solutions = {
     capabilities: [
       {
         icon: "shield",
-        title: "Data Sovereignty",
+        title: "Storage and processing",
         description: "Business storage upgrades or customer-provided storage are arranged with Venmail. Review application processing and access requirements with our team.",
       },
       {
         icon: "lock",
-        title: "Compliance Ready",
+        title: "Deployment review",
         description: "Discuss the controls and contractual requirements for your healthcare deployment.",
       },
       {
         icon: "users",
         title: "Team Management",
-        description: "Business includes up to 40 email accounts with role-based access for departments and facilities.",
+        description: "Business includes 30 users; additional users cost $1/month each. Review roles and access requirements with Venmail.",
       },
       {
         icon: "mail",
@@ -187,30 +187,30 @@ export const solutions = {
         description: "Server-processed email with storage options; review the access and audit requirements for your workflow.",
       },
     ],
-    featureSectionTitle: "Why Healthcare Trusts Venmail",
+    featureSectionTitle: "Healthcare communications",
     featureSectionSubtitle:
-      "When patient data is involved, you need infrastructure you control. Venmail gives you that control without the enterprise price tag.",
+      "Review storage, processing, access and contractual requirements before handling sensitive patient data.",
     featureImage: "/screenshot-full.webp",
     featureImageAlt: "Venmail mail workspace on a laptop",
     benefits: [
       "Bring Your Own Storage (BYOS)",
       "Discuss data residency requirements",
-      "Up to 40 staff accounts on Business",
-      "Audit trail for communications",
+      "30 users included on Business; $1/month per additional user",
+      "Review audit requirements with Venmail",
       "Custom domain with full DNS control",
-      "Priority support with SLA",
+      "Discuss support terms with Venmail",
     ],
     pricingImage: "/sent_metrics.png",
     pricingImageAlt: "Venmail sent email analytics",
-    pricingTitle: "Enterprise Security Without Enterprise Pricing",
+    pricingTitle: "Email for healthcare organizations",
     pricingDescription:
-      "Healthcare organizations need compliant email but shouldn't pay enterprise prices for every doctor, nurse, and admin.",
+      "Review deployment requirements and plan pricing with Venmail.",
     perSeatComparison: 1200,
   },
   legal: {
     slug: "legal",
     category: "For Law Firms & Legal Teams",
-    headline: "Privileged Communications, Your Servers",
+    headline: "Email for legal teams",
     description:
       "Review storage, application processing, and access requirements for privileged communications. Managed plans use shared storage; Business storage upgrades or customer-provided storage are arranged with Venmail.",
     heroImage: "/docs-editor.png",
@@ -219,12 +219,12 @@ export const solutions = {
     capabilities: [
       {
         icon: "shield",
-        title: "Data Sovereignty",
+        title: "Storage and processing",
         description: "Discuss Business storage upgrades or customer-provided storage with Venmail. Confirm processing locations and access before handling privileged content.",
       },
       {
         icon: "lock",
-        title: "Privilege Protection",
+        title: "Processing requirements",
         description: "Review where privileged communications are stored, processed, and accessed before choosing your deployment.",
       },
       {
@@ -235,86 +235,86 @@ export const solutions = {
       {
         icon: "users",
         title: "Firm-Wide Access",
-        description: "Business includes up to 40 email accounts for partners, associates, and support staff.",
+        description: "Business includes 30 users; additional users cost $1/month each.",
       },
     ],
     featureSectionTitle: "Built for Legal Workflows",
     featureSectionSubtitle:
-      "When every email could be discoverable, you need infrastructure that protects privilege and gives you full control.",
+      "Review storage, processing, access and contractual requirements before handling privileged communications.",
     featureImage: "/new_docs.png",
     featureImageAlt: "Venmail document workspace",
     benefits: [
       "Bring Your Own Storage (BYOS)",
       "Review storage and processing jurisdiction",
-      "Up to 40 firm-wide accounts on Business",
+      "30 users included on Business; $1/month per additional user",
       "Document approval workflows",
       "Electronic signature support",
-      "Dedicated account management",
+      "Discuss support arrangements",
     ],
     pricingImage: "/email-dashboard-preview.png",
     pricingImageAlt: "Venmail inbox",
     pricingTitle: "Predictable Costs for Growing Firms",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts.",
+      "Standard costs $5/month for up to 5 users. Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 900,
   },
   finance: {
     slug: "finance",
     category: "For Financial Services",
-    headline: "Compliant Communication Infrastructure",
+    headline: "Email for financial services",
     description:
-      "Financial data requires strict controls. Venmail gives you email infrastructure that meets regulatory requirements without the enterprise complexity.",
+      "Review deployment controls, processing locations and contractual requirements for financial data.",
     heroImage: "/sent_metrics.png",
     heroImageAlt: "Venmail sent email analytics",
     accentColor: "emerald",
     capabilities: [
       {
         icon: "shield",
-        title: "Regulatory Compliance",
+        title: "Regulatory requirements",
         description: "Review your financial data requirements and the controls available for your deployment.",
       },
       {
         icon: "lock",
-        title: "Data Sovereignty",
+        title: "Storage and processing",
         description: "Business storage upgrades or customer-provided storage are arranged with Venmail. Confirm all processing locations for your financial data requirements.",
       },
       {
         icon: "chart",
-        title: "Audit Trails",
-        description: "Comprehensive logging and tracking for regulatory audits.",
+        title: "Audit requirements",
+        description: "Discuss available audit capabilities and retention requirements with Venmail.",
       },
       {
         icon: "users",
         title: "Team Controls",
-        description: "Role-based access for compliance officers, analysts, and advisors.",
+        description: "Review roles and access requirements for your organization.",
       },
     ],
-    featureSectionTitle: "Why Finance Chooses Venmail",
+    featureSectionTitle: "Financial services communications",
     featureSectionSubtitle:
-      "Financial institutions need communication infrastructure that meets strict regulatory standards while remaining affordable.",
+      "Review your organization’s controls and contractual requirements before handling financial data.",
     featureImage: "/email-dashboard-preview.png",
     featureImageAlt: "Venmail inbox",
     benefits: [
       "Bring Your Own Storage (BYOS)",
       "Review storage and processing locations",
-      "Up to 40 email accounts on Business",
-      "Compliance-ready audit trails",
+      "30 users included on Business; $1/month per additional user",
+      "Discuss audit requirements",
       "Custom domain configuration",
-      "Enterprise SLA available",
+      "Discuss support and service terms",
     ],
     pricingImage: "/screenshot-full.webp",
     pricingImageAlt: "Venmail mail workspace on a laptop",
     pricingTitle: "Enterprise Requirements, Business Pricing",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts and 200 GB pooled storage.",
+      "Standard costs $5/month for up to 5 users. Business is $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 1000,
   },
   education: {
     slug: "education",
     category: "For Schools & Universities",
-    headline: "Sovereign Student Data",
+    headline: "Email for education teams",
     description:
-      "Student email data should stay under institutional control. Business includes up to 40 email accounts for $20/month.",
+      "Review storage, processing and access requirements before handling student data.",
     heroImage: "/email-dashboard-preview.png",
     heroImageAlt: "Venmail inbox",
     accentColor: "amber",
@@ -326,8 +326,8 @@ export const solutions = {
       },
       {
         icon: "users",
-        title: "Up to 40 Accounts",
-        description: "Business includes up to 40 email accounts for students, faculty, and staff.",
+        title: "Team accounts",
+        description: "Business includes 30 users; additional users cost $1/month each.",
       },
       {
         icon: "mail",
@@ -336,28 +336,28 @@ export const solutions = {
       },
       {
         icon: "lock",
-        title: "FERPA Ready",
-        description: "Built to support student data privacy requirements.",
+        title: "Student data requirements",
+        description: "Discuss applicable student privacy requirements and deployment controls.",
       },
     ],
     featureSectionTitle: "Why Schools Choose Venmail",
     featureSectionSubtitle:
-      "Business includes up to 40 email accounts for $20/month, with 200 GB pooled storage included.",
+      "Business includes 30 users for $20/month, then $1/month per additional user, with 200 GB pooled storage included.",
     featureImage: "/new_docs.png",
     featureImageAlt: "Venmail document workspace",
     benefits: [
-      "Up to 40 student and staff accounts",
-      "Business: up to 40 email accounts",
+      "30 users included on Business; $1/month per additional user",
+      "Business: 30 users included; $1/month per additional user",
       "Bring Your Own Storage",
       "Custom domain with full DNS",
-      "Student data sovereignty",
+      "Review student data processing requirements",
       "Personal accounts use venia.cloud",
     ],
     pricingImage: "/screenshot-full.webp",
     pricingImageAlt: "Venmail mail workspace on a laptop",
     pricingTitle: "Email for Every Student Without Breaking the Budget",
     pricingDescription:
-      "A 5,000-student school and a 500-student school use similar infrastructure. They should pay similarly.",
+      "Discuss institutional email and deployment requirements with Venmail.",
     perSeatComparison: 3000,
   },
   hr: {
@@ -365,7 +365,7 @@ export const solutions = {
     category: "For HR Departments",
     headline: "Recruitment & Team Communication",
     description:
-      "Manage candidate outreach, onboarding emails, and internal communication with Business, which includes up to 40 email accounts for $20/month.",
+      "Manage candidate outreach, onboarding emails, and internal communication with Business, which includes 30 users for $20/month, then $1/month per additional user.",
     heroImage: "/personal_booking.png",
     heroImageAlt: "Venmail personal booking page",
     accentColor: "rose",
@@ -393,22 +393,22 @@ export const solutions = {
     ],
     featureSectionTitle: "Streamline HR Communications",
     featureSectionSubtitle:
-      "Business includes up to 40 email accounts for recruitment, onboarding, and daily operations at $20/month.",
+      "Business includes 30 users for $20/month, then $1/month per additional user.",
     featureImage: "/campaign_composer.png",
     featureImageAlt: "Venmail campaign composer",
     benefits: [
-      "Up to 40 employee accounts on Business",
+      "30 users included on Business; $1/month per additional user",
       "Automated onboarding sequences",
       "Candidate outreach campaigns",
       "Interview scheduling built in",
       "Template library for HR comms",
-      "Business remains $20/month for up to 40 email accounts",
+      "Business: $20/month for 30 users, then $1/month per additional user",
     ],
     pricingImage: "/email-dashboard-preview.png",
     pricingImageAlt: "Venmail inbox",
     pricingTitle: "Growing Teams Shouldn't Mean Growing Email Bills",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes. Business costs $20/month for up to 40 email accounts.",
+      "Standard costs $5/month for up to 5 users. Business costs $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 600,
   },
   nonprofit: {
@@ -416,15 +416,15 @@ export const solutions = {
     category: "For Nonprofits & NGOs",
     headline: "Mission-First Email Infrastructure",
     description:
-      "Standard costs $1/month total for 5 inboxes. Business gives nonprofits up to 40 email accounts for $20/month.",
+      "Standard costs $5/month for up to 5 users. Business includes 30 users for $20/month, then $1/month per additional user, with 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     heroImage: "/campaign_composer.png",
     heroImageAlt: "Venmail campaign composer",
     accentColor: "lime",
     capabilities: [
       {
         icon: "users",
-        title: "Up to 40 Accounts",
-        description: "Business includes up to 40 email accounts for staff, volunteers, and board members.",
+        title: "Team accounts",
+        description: "Business includes 30 users; additional users cost $1/month each.",
       },
       {
         icon: "mail",
@@ -434,7 +434,7 @@ export const solutions = {
       {
         icon: "shield",
         title: "Data Stewardship",
-        description: "Keep donor and beneficiary data under your control with BYOS.",
+        description: "Review storage, processing and access requirements for donor and beneficiary data.",
       },
       {
         icon: "chart",
@@ -449,17 +449,17 @@ export const solutions = {
     featureImageAlt: "Venmail sent email analytics",
     benefits: [
       "Personal accounts use venia.cloud",
-      "Up to 40 staff and volunteer accounts",
+      "30 users included on Business; $1/month per additional user",
       "Donor communication campaigns",
       "Template library included",
-      "Business: up to 40 email accounts",
-      "Data sovereignty for sensitive info",
+      "Business: 30 users included; $1/month per additional user",
+      "Review processing requirements for sensitive information",
     ],
     pricingImage: "/email-dashboard-preview.png",
     pricingImageAlt: "Venmail inbox",
     pricingTitle: "Professional Email at Nonprofit-Friendly Pricing",
     pricingDescription:
-      "Standard costs $1/month total for 5 inboxes; Business costs $20/month for up to 40 email accounts.",
+      "Standard costs $5/month for up to 5 users; Business costs $20/month for 30 users, then $1/month per additional user, and includes 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     perSeatComparison: 300,
   },
   deliverability: {
@@ -467,7 +467,7 @@ export const solutions = {
     category: "Email Deliverability",
     headline: "Every Email Deserves to Arrive",
     description:
-      "SPF, DKIM, DMARC configured in minutes. Spam detection, threat filtering, and deliverability monitoring built into the infrastructure.",
+      "Domain authentication, incoming filtering and tools for diagnosing email delivery.",
     heroImage: "/validator.png",
     heroImageAlt: "Venmail email content validator",
     accentColor: "teal",
@@ -475,17 +475,17 @@ export const solutions = {
       {
         icon: "shield",
         title: "DNS Authentication",
-        description: "SPF, DKIM, and DMARC setup with guided configuration and monitoring.",
+        description: "Configure SPF, DKIM and DMARC for your sending domain.",
       },
       {
         icon: "mail",
         title: "Inbox Placement",
-        description: "AI-powered tools to improve deliverability and avoid spam folders.",
+        description: "Sending checks can identify common risks. Recipient systems and sender reputation determine inbox placement.",
       },
       {
         icon: "chart",
         title: "Deliverability Analytics",
-        description: "Track bounce rates, spam complaints, and inbox placement metrics.",
+        description: "Review delivery signals and bounce information where available.",
       },
       {
         icon: "lock",
@@ -499,12 +499,12 @@ export const solutions = {
     featureImage: "/sent_metrics.png",
     featureImageAlt: "Venmail sent email analytics",
     benefits: [
-      "SPF/DKIM/DMARC in minutes",
+      "SPF, DKIM and DMARC guidance",
       "AI spam detection",
       "Phishing protection",
       "Bounce rate monitoring",
-      "Deliverability analytics",
-      "Reputation monitoring",
+      "Delivery signals",
+      "Review sender reputation",
     ],
     pricingImage: "/email-dashboard-preview.png",
     pricingImageAlt: "Venmail inbox",
@@ -540,7 +540,7 @@ export const solutions = {
       {
         icon: "chart",
         title: "Email Tracking",
-        description: "Know when clients read your proposals and follow up at the right time.",
+        description: "Review estimated opens and prepare follow-ups. Privacy settings and automated activity can affect the count.",
       },
     ],
     featureSectionTitle: "Your Professional Email Hub",

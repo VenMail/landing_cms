@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CustomLayout from "@/components/layout/CustomLayout";
+import { SIGNUP_ORIGIN } from "@/config/pricing.mjs";
 import { FiUpload, FiUsers, FiUserCheck, FiDollarSign, FiGlobe, FiBriefcase } from "react-icons/fi";
 import { HiArrowRight } from "react-icons/hi2";
 
@@ -9,13 +10,13 @@ export default function Partner() {
       icon: <FiGlobe className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />,
       title: "Hosting Companies",
       text: "Add Venmail to your hosting portfolio. Offer enterprise email with AI features to your existing customers and increase ARPU.",
-      benefits: ["80% commission with whitelabeling", "Seamless integration", "Dedicated support"]
+      benefits: ["White-label partnership terms", "Seamless integration", "Dedicated support"]
     },
     {
       icon: <FiBriefcase className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />,
-      title: "Resellers & Agencies", 
+      title: "Resellers & Agencies",
       text: "Resell Venmail to your clients or manage their email infrastructure. Perfect for IT consultants and digital agencies.",
-      benefits: ["Up to 80% commissions", "White-label options", "Client management tools"]
+      benefits: ["Partner commission terms", "White-label options", "Client management tools"]
     },
     {
       icon: <FiUsers className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />,
@@ -28,8 +29,8 @@ export default function Partner() {
   const benefits = [
     {
       icon: <FiDollarSign className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />,
-      title: "Earn Up to 80% Commission",
-      text: "Start from 15% commissions instantly. Earn up to 80% commission with whitelabeling options."
+      title: "Partner commissions",
+      text: "Commission terms depend on the partnership agreement."
     },
     {
       icon: <FiUserCheck className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />,
@@ -49,20 +50,20 @@ export default function Partner() {
           <div className="mr-auto place-self-center md:col-span-6 text-center md:text-start">
             <p className="uppercase text-white mb-3">partner program</p>
             <h1 className="max-w-3xl mb-4 text-4xl md:text-6xl font-medium tracking-tight md:leading-[72px] text-white">
-              Partner with Venmail - Earn Up to 80% Commission
+              Partner with Venmail
             </h1>
             <p className="max-w-lg mb-5 text-white">
               Perfect for hosting companies, resellers, and agencies. Add enterprise email with AI to your portfolio and increase revenue.
             </p>
             <a
-              href="https://m.venmail.io/partner/signup"
+              href={`${SIGNUP_ORIGIN}/partner/signup`}
               className="md:inline-flex block cursor-pointer items-center justify-center px-5 py-3 text-base font-medium text-center text-white bg-primary-600 focus:ring-4 focus:ring-primary-300 "
             >
               Start earning today
             </a>
           </div>
           <div className="mt-5 lg:col-span-6 lg:flex">
-            <img src="/partner/partner.png" alt="mockup" />
+            <img src="/venmail-mascot.png" alt="" className="mx-auto h-auto w-40 object-contain md:w-56" />
           </div>
         </div>
       </section>
@@ -98,17 +99,17 @@ export default function Partner() {
           <div className="md:col-span-6">
             <div className="max-w-md">
               <h2 className="text-4xl font-medium md:text-5xl text-black md:leading-[56px]">
-                Earn Up to 80% Commission
+                Partner commissions
               </h2>
               <p className="text-[#637074] text-base my-5">
-                Start with 15% commission instantly and scale up to 80% with whitelabeling options. No caps, no limits.
+                Commission and white-label terms depend on the partnership agreement.
               </p>
-              <a href="https://m.venmail.io/partner/signup" target="_blank" className="text-primary-600 cursor-pointer font-bold flex items-center">Become a partner <HiArrowRight className="ml-2" /></a>
+              <a href={`${SIGNUP_ORIGIN}/partner/signup`} target="_blank" className="text-primary-600 cursor-pointer font-bold flex items-center">Become a partner <HiArrowRight className="ml-2" /></a>
             </div>
           </div>
           <div className="lg:mt-0 md:col-span-6 flex justify-end ">
-            <img src="/partner/partner-1.png" alt="Partner dashboard showing commissions and earnings" className="mt-10 md:mt-0"/> 
-          </div> 
+            <img src="/partner/partner-1.png" alt="" className="mt-10 md:mt-0"/>
+          </div>
         </div>
       </section>
 
@@ -141,7 +142,7 @@ export default function Partner() {
             Join hundreds of hosting companies, resellers, and agencies already earning with Venmail
           </p>
           <a
-            href="https://m.venmail.io/partner/signup"
+            href={`${SIGNUP_ORIGIN}/partner/signup`}
             className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium text-white bg-black hover:bg-gray-900 transition-colors"
           >
             Start Your Partnership Journey

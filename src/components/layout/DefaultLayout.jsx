@@ -1,12 +1,12 @@
-import Header from "./Header";
-import Footer from "./Footer";
+import MailFirstHeader from '@/components/home/MailFirstHeader';
+import MailFirstFooter from '@/components/home/MailFirstFooter';
 
 export default function DefaultLayout({ children }) {
   return (
     <>
-      <Header logoVariant="dark" />
-      <main className="flex-grow py-5">{children}</main>
-      <Footer />
+      <MailFirstHeader />
+      <main id="main-content" className="flex-grow">{children}</main>
+      <MailFirstFooter />
     </>
   );
 }

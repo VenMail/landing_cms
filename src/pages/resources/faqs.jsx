@@ -7,7 +7,7 @@ export default function Faqs() {
     <CustomLayout logoVariant="dark" headerColor="#FFEFEB" textColor="black">
       <Head>
         <title>Business email questions | Venmail</title>
-        <meta name="description" content="Answers about business email, domain setup, migration and email delivery." />
+        <meta name="description" content="Answers about business email, domain setup, migration and email delivery." key="description" />
       </Head>
       <section className="bg-[#FFEFEB] px-4 py-16 md:py-20">
         <div className="mx-auto max-w-screen-xl">

@@ -430,8 +430,8 @@ export default function WhyVenmail() {
               </p>
 
               <p style={{ marginBottom: "22px" }}>
-                Standard costs $1/month total for 5 inboxes. Each additional inbox costs $1/month.
-                Business includes up to 40 email accounts and 200 GB pooled storage for $20/month.
+                Standard costs $5/month for up to 5 users.
+                Business is $20/month for up to 30 employees and 500 shared credits. Up to 25,000 email recipients if all credits are used for email; meeting use reduces this.
               </p>
 
               <p style={{ marginBottom: "22px" }}>

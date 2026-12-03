@@ -3,8 +3,12 @@ import { useState, useRef } from "react";
 import { HiOutlineBolt } from "react-icons/hi2";
 import { LuFileMinus } from "react-icons/lu";
 import { BsListUl } from "react-icons/bs";
+import ProductVisual from "@/components/PageSections/ProductVisual";
+import WorkflowReplay from "@/components/home/WorkflowReplay";
+import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 
-export default function ProductHero({subheading, title, description, button1Text, button1Icon, button2Text, image}) {
+export default function ProductHero({subheading, title, description, button1Text, button1Icon, button2Text, image, visual, button1Href = `${SIGNUP_ORIGIN}/register`, button2Href = '/pricing'}) {
+  const showsMailbox = image === '/product/mail.png';
   return (
     <section className="bg-white ">
       <div className="grid max-w-screen-xl px-4 py-16 mx-auto md:gap-8 xl:gap-0 md:py-16 md:grid-cols-12">
@@ -17,22 +21,23 @@ export default function ProductHero({subheading, title, description, button1Text
             {description}
           </p>
           <a
-            href="https://m.venmail.io/register"
+            href={button1Href}
             target="_blank"
+            rel="noopener noreferrer"
             className="md:inline-flex cursor-pointer block items-center justify-center px-5 py-3 mb-4 md:mr-3 text-base font-medium text-center text-white bg-primary-600 focus:ring-4 focus:ring-primary-30"
           >
             {button1Text}
           </a>
           <a
-            href="/pricing"
+            href={button2Href}
             className="md:inline-flex cursor-pointer block items-center justify-center px-5 py-3 text-base font-medium text-center text-black border border-black focus:ring-4 focus:ring-gray-100  "
           >
             {button2Text}
           </a>
         </div>
-        <div className="lg:mt-0 lg:col-span-6 lg:flex">
+        <div className={`lg:mt-0 lg:col-span-6 lg:flex ${showsMailbox ? 'min-w-0 md:col-span-6' : ''}`}>
           <div className="bg-[#f9f1ef] p-6 sm:p-8 md:p-10 rounded-lg w-full">
-            <img src={image} alt="mockup" className="w-full rounded-lg shadow-sm" />
+            {showsMailbox ? <WorkflowReplay /> : visual ? <ProductVisual image={visual} title={title} /> : <img src={image} alt="" className="w-full rounded-lg shadow-sm" />}
           </div>
         </div>
       </div>

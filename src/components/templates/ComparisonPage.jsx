@@ -1,0 +1,14 @@
+import Head from 'next/head';
+import DefaultLayout from '@/components/layout/DefaultLayout';
+
+const rows = [
+  ['Business email', 'Custom-domain mailboxes require domain verification and paid activation.'],
+  ['AI assistance', 'Summaries and draft suggestions depend on the account and feature; the AI overview is a limited preview.'],
+  ['Team collaboration', 'Shared inbox access may be limited.'],
+  ['Meetings', 'Meetings require a configured LiveKit project; plan allowances apply.'],
+  ['Storage and processing', 'Review mailbox storage, application processing and AI provider boundaries separately.'],
+  ['Migration', 'Discuss the source provider, domain setup and migration requirements with Venmail.'],
+];
+export default function ComparisonPage({ name }) {
+  return <DefaultLayout><Head><title>Venmail and {name} | Business email</title><meta name="description" key="description" content={`Review Venmail business email, migration and deployment considerations alongside ${name}.`} /></Head><main className="bg-white text-[#241b18]"><section className="border-b border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 lg:py-24"><div className="mx-auto max-w-6xl"><p className="text-xs font-bold uppercase tracking-[.16em] text-orange-800">Business email</p><h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-[-.045em] sm:text-6xl">Venmail and {name}.</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-[#66564d]">Review email, migration, storage and support requirements for your team.</p><div className="mt-8 flex flex-wrap gap-3"><a href="/pricing" className="inline-flex min-h-12 items-center rounded-full bg-[#b9441f] px-6 text-sm font-semibold text-white hover:bg-[#923011] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Compare Venmail plans</a><a href="/contact-us" className="inline-flex min-h-12 items-center rounded-full border border-[#e2cfc1] bg-white px-6 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Discuss migration</a></div></div></section><section className="px-4 py-16 sm:px-6"><div className="mx-auto max-w-5xl"><h2 className="text-3xl font-semibold tracking-[-.035em]">Venmail considerations</h2><p className="mt-4 max-w-3xl text-sm leading-7 text-[#66564d]">Check current terms and feature availability with each provider before choosing a service.</p><dl className="mt-8">{rows.map(([title, text]) => <div key={title} className="grid gap-2 border-t border-[#e8d8cc] py-5 sm:grid-cols-[14rem_1fr]"><dt className="font-semibold">{title}</dt><dd className="text-sm leading-7 text-[#66564d]">{text}</dd></div>)}</dl><a href="/trust" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Security &amp; trust ↗</a></div></section></main></DefaultLayout>;
+}

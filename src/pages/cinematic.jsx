@@ -1,3 +1,4 @@
+import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 import { useState, useRef, useEffect } from "react";
 import { useInView } from "react-intersection-observer";
 import { gsap } from "gsap";
@@ -81,7 +82,7 @@ const CinematicHero = () => {
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
             </div>
-            <span className="text-white/80 text-sm font-medium">Join 7,100+ users who've reclaimed their email</span>
+            <span className="text-white/80 text-sm font-medium">Business email for growing teams</span>
           </div>
           
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
@@ -102,7 +103,7 @@ const CinematicHero = () => {
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
             <a
-              href="https://m.venmail.io/register"
+              href={`${SIGNUP_ORIGIN}/register`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-full transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-purple-500/25"
@@ -186,15 +187,15 @@ const TheProblemSection = () => {
         
         <div ref={statsRef} className="grid md:grid-cols-3 gap-8 mb-16">
           <div className="stat-item text-center p-8 bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl border border-red-100">
-            <div className="text-5xl font-bold text-red-600 mb-4">$25+</div>
-            <div className="text-lg font-semibold text-gray-900 mb-2">Per User Per Month</div>
-            <div className="text-gray-600">The industry standard that's killing small teams</div>
+            <div className="text-5xl font-bold text-red-600 mb-4">Costs</div>
+            <div className="text-lg font-semibold text-gray-900 mb-2">Multiple subscriptions</div>
+            <div className="text-gray-600">Email and collaboration budgets add up</div>
           </div>
           
           <div className="stat-item text-center p-8 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl border border-orange-100">
-            <div className="text-5xl font-bold text-orange-600 mb-4">73%</div>
-            <div className="text-lg font-semibold text-gray-900 mb-2">Ration Email</div>
-            <div className="text-gray-600">Companies limit professional emails to save costs</div>
+            <div className="text-5xl font-bold text-orange-600 mb-4">Limited</div>
+            <div className="text-lg font-semibold text-gray-900 mb-2">Email access</div>
+            <div className="text-gray-600">Professional email for your team</div>
           </div>
           
           <div className="stat-item text-center p-8 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl border border-purple-100">
@@ -275,8 +276,8 @@ const TheSolutionSection = () => {
             </div>
             <h3 className="text-2xl font-bold text-gray-900 mb-4">Clear monthly pricing</h3>
             <p className="text-gray-600 mb-4">
-              Standard costs $1/month total for 5 inboxes; each additional inbox costs $1/month.
-              Business costs $20/month with up to 40 email accounts and 200 GB pooled storage.
+              Standard costs $5/month for up to 5 users.
+              Business costs $20/month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.
             </p>
             <div className="text-blue-600 font-semibold">Fair and predictable →</div>
           </div>
@@ -348,7 +349,7 @@ const TheMissionSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://m.venmail.io/register"
+                href={`${SIGNUP_ORIGIN}/register`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-6 py-3 text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-full transition-all"
@@ -416,7 +417,7 @@ export default function CinematicHome() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <a
-              href="https://m.venmail.io/register"
+              href={`${SIGNUP_ORIGIN}/register`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-full transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-green-500/25"
@@ -433,7 +434,7 @@ export default function CinematicHome() {
             </a>
           </div>
           <div className="mt-8 text-gray-400">
-            ⚡ 7,100+ users have already made the switch
+            Business email for growing teams
           </div>
         </div>
       </section>

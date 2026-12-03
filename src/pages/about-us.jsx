@@ -59,7 +59,7 @@ export default function AboutUs() {
               Professional email for every organization.
             </h2>
             <p className="text-lg text-gray-600 mb-6">
-              Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts and 200 GB pooled storage.
+              Standard costs $5/month for up to 5 users. Business is $20/month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.
             </p>
             <p className="text-lg text-gray-600">
               Our mission: email infrastructure that respects budgets, privacy, and control.
@@ -130,8 +130,8 @@ export default function AboutUs() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold mb-3 text-gray-900">Pay for Storage, Not Users</h3>
-              <p className="text-gray-600">Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts.</p>
+              <h3 className="text-xl font-semibold mb-3 text-gray-900">Plans with pooled storage</h3>
+              <p className="text-gray-600">Standard costs $5/month for up to 5 users. Business is $20/month with up to 30 employees.</p>
             </div>
 
             <div className="text-center">

@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   // Enable static export for deployment to object storage (e.g., Cloudflare R2)
-  output: 'export',
+  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
   // Disable Next/Image optimization so no server is required
   images: { 
     unoptimized: true,

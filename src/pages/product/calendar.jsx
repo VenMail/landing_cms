@@ -23,7 +23,7 @@ export default function Calendar() {
         <CloudIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
       title: "Import Google Calendar",
-      text: "Seamlessly sync your existing Google Calendar events. All appointments and meetings in one place.",
+      text: "Connect Google Calendar and import events. Account authorization is required.",
     },
     {
       icon: (
@@ -63,7 +63,7 @@ export default function Calendar() {
       subheading: "Quick Scheduling",
       title: "Dates in emails become meetings",
       description: "Any date mentioned in an email automatically becomes clickable. Schedule meetings instantly without switching between apps.",
-      image: "/quick-meeting-scheduler.png",
+      image: "calendar",
     },
     {
       subheading: "Personal Booking",
@@ -74,7 +74,7 @@ export default function Calendar() {
     {
       subheading: "Organize meetings",
       title: "Meeting request in your inbox?",
-      description: "Calendar checks availability and schedules instantly. No more back-and-forth",
+      description: "Review meeting details and schedule a time.",
       image: "/product/calendar/feature-1.png",
     },
     {
@@ -86,7 +86,7 @@ export default function Calendar() {
     {
       subheading: "create events",
       title: "Calendar that prevents problems",
-      description: "Spots scheduling conflicts. Warns about tight timing. Shows team availability. Blocks focus time automatically ",
+      description: "Review events and manage your availability.",
       image: "/product/calendar/feature-2.png",
     },
   ];
@@ -97,7 +97,7 @@ export default function Calendar() {
         subheading={<CalendarIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />}
         title={"Your calendar works with your inbox now"}
         description={
-          "Emails turn into events automatically. Dates become clickable. Import Google Calendar and share your booking page."
+          "Schedule from email, import Google Calendar events, and share your booking page."
         }
         image={"/product/calendar.png"}
         button1Text={"Schedule Event"}

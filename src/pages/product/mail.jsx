@@ -15,8 +15,8 @@ export default function Mail() {
       icon: (
         <HiOutlineBolt className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
-      title: "Write perfect emails instantly",
-      text: 'Type "Schedule meeting next week" and watch as your email gets written, calendar gets checked.',
+      title: "Draft with AI",
+      text: "Draft an email from a short instruction.",
     },
     {
       icon: (
@@ -44,7 +44,7 @@ export default function Mail() {
         <EyeIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
       title: "Seamless email tracking",
-      text: "Know when emails are opened, read, and clicked. Track engagement without pixel issues.",
+      text: "Review delivery and open signals. Privacy settings and image proxies can affect tracking.",
     },
     {
       icon: (
@@ -72,7 +72,7 @@ export default function Mail() {
       subheading: "Quick Meeting Scheduling",
       title: "Dates in emails become clickable",
       description: "Any date mentioned in an email automatically becomes a clickable meeting scheduler. Schedule meetings instantly without leaving your inbox.",
-      image: "/quick-meeting-scheduler.png",
+      image: "calendar",
     },
     {
       subheading: "Instant Task Creation",
@@ -94,9 +94,9 @@ export default function Mail() {
     },
     {
       subheading: "Follow-up Automation",
-      title: "Never miss a follow-up",
+      title: "Keep follow-ups moving",
       description: "Automatically detect emails that need responses. Generate follow-up content and track opportunities for better engagement.",
-      image: "/follow_up.png",
+      image: "insights",
     },
     {
       subheading: "Email Validation",
@@ -106,21 +106,21 @@ export default function Mail() {
     },
     {
       subheading: "Seamless Tracking",
-      title: "Know when emails are read",
-      description: "Track opens, reads, and clicks without complex setup. Get detailed engagement metrics for every email sent.",
+      title: "Review email engagement",
+      description: "Review available open and click signals. Privacy settings and image proxies can affect tracking.",
       image: "/seamless_track.png",
     },
     {
       subheading: "Fast Sort & Organization",
-      title: "Sort through 75 emails in 5 minutes",
-      description: "Power mode lets you process emails at lightning speed. Smart sorting and AI-powered organization help you tackle your inbox efficiently.",
+      title: "Sort your inbox",
+      description: "Review messages and organize your inbox with sorting and AI assistance.",
       image: "/fast_sort.png",
     },
     {
       subheading: "Advanced Date Scheduling",
       title: "Smart date detection and scheduling",
-      description: "Automatically detect dates in emails and convert them to schedulable events. Advanced AI ensures no meeting opportunity is missed.",
-      image: "/date-scheduler.png",
+      description: "Detect dates in email and prepare a meeting for review.",
+      image: "calendar",
     },
     {
       subheading: "Professional Dark Mode",

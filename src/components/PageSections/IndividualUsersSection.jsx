@@ -19,7 +19,7 @@ const CORE_FEATURES = [
   }
 ];
 const ADDITIONAL_FEATURES = [
-  "Never miss meetings and tasks",
+  "Stay on top of meetings and tasks",
   "Advanced spam protection",
   "Set calendar availability and share booking links",
   "Insights mode for important emails",

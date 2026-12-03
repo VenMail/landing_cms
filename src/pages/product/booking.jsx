@@ -3,10 +3,10 @@ import { useState, useRef } from "react";
 import ProductHero from "@/components/PageSections/ProductHero";
 import CompactFeatureCard from "@/components/PageSections/CompactFeatureCard";
 import ProductLayout from "@/components/layout/ProductLayout";
-import { 
-  ShareIcon, 
-  ClockIcon, 
-  CalendarIcon, 
+import {
+  ShareIcon,
+  ClockIcon,
+  CalendarIcon,
   UserGroupIcon,
   CloudIcon,
   BellIcon,
@@ -34,8 +34,8 @@ export default function Booking() {
       icon: (
         <CloudIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />
       ),
-      title: "Google Calendar Sync",
-      text: "Two-way sync with Google Calendar. All meetings automatically appear in your existing calendar workflow.",
+      title: "Google Calendar",
+      text: "Connect Google Calendar to import events and sync supported meeting changes.",
     },
     {
       icon: (
@@ -71,19 +71,19 @@ export default function Booking() {
       subheading: "Smart Date Detection",
       title: "AI-powered meeting scheduling",
       description: "Automatically detect dates mentioned in emails and convert them to schedulable events. One-click booking from any email conversation.",
-      image: "/date-scheduler.png",
+      image: "calendar",
     },
     {
       subheading: "Calendar Integration",
-      title: "Import and sync with Google Calendar",
-      description: "Seamlessly connect with your existing Google Calendar. All events sync automatically, preventing double bookings and maintaining your current workflow.",
+      title: "Import Google Calendar events",
+      description: "Connect Google Calendar and import your events. Account authorization is required.",
       image: "/scheduling-setup.png",
     },
     {
       subheading: "Meeting Management",
       title: "Streamlined meeting coordination",
       description: "Schedule meetings directly from email requests. Automatic calendar checking prevents conflicts and ensures optimal meeting times.",
-      image: "/quick-meeting-scheduler.png",
+      image: "calendar",
     },
   ];
 
@@ -93,9 +93,9 @@ export default function Booking() {
         subheading={<CalendarIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />}
         title={"Share your availability, not your calendar"}
         description={
-          "Create beautiful booking pages, sync with Google Calendar, and let others schedule meetings automatically. No more email tennis."
+          "Share a booking page, manage availability, and connect Google Calendar."
         }
-        image={"/personal_booking.png"}
+        visual="calendar"
         button1Text={"Create Booking Page"}
         button2Text={"See Demo"}
       />
@@ -161,7 +161,7 @@ export default function Booking() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://m.venmail.io/register"
+                href="/pricing"
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:ring-primary-300 rounded-lg"
               >
@@ -179,4 +179,4 @@ export default function Booking() {
       </section>
     </ProductLayout>
   );
-} 
+}

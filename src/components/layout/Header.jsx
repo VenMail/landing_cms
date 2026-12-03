@@ -38,6 +38,7 @@ import {
 } from "@heroicons/react/20/solid";
 import NavMenu from "./NavMenu";
 import Link from "next/link";
+import { SIGNUP_ORIGIN } from "@/config/pricing.mjs";
 
 const products = [
   {
@@ -449,12 +450,12 @@ export default function Header({
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
           <Link
             target="_blank"
-            href="https://m.venmail.io/login"
+            href={`${SIGNUP_ORIGIN}/login`}
             className={`border-[1px] border-${textColor} flex items-center text-${textColor} rounded-none px-3 py-1 mr-3`}
           >
             Login
           </Link>
-          <Link href="https://m.venmail.io/register" target="_blank" className="bg-primary-600 text-white fw-bold rounded-none px-3 py-2">
+          <Link href={`${SIGNUP_ORIGIN}/register`} target="_blank" className="bg-primary-600 text-white fw-bold rounded-none px-3 py-2">
             Get started
           </Link>
         </div>
@@ -598,14 +599,14 @@ export default function Header({
               </div>
               <div className="py-6 flex flex-col">
                 <Link
-                  href="https://m.venmail.io/login"
+                  href={`${SIGNUP_ORIGIN}/login`}
                   target="_blank"
                   className="w-full border-[1px] border-black px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50 mb-3"
                 >
                   Login
                 </Link>
                 <Link
-                  href="https://m.venmail.io/register"
+                  href={`${SIGNUP_ORIGIN}/register`}
                   target="_blank"
                   className="w-full bg-primary-600 text-white px-3 py-2.5 text-base/7 font-semibold"
                 >

@@ -186,7 +186,7 @@ function IllustCard({ subheading, title, description, illustration }) {
         <p style={{ fontSize: "15px", color: "#6b7280", lineHeight: 1.7, marginBottom: "20px" }}>
           {description}
         </p>
-        <a href="https://m.venmail.io/register" target="_blank" rel="noopener noreferrer"
+        <a href="/pricing"
           style={{ fontSize: "14px", fontWeight: 600, color: "#FF5C39", textDecoration: "none" }}>
           Explore plans →
         </a>
@@ -226,8 +226,8 @@ const VenmailAgentPage = () => {
   const boxes = [
     {
       subheading: "Popup",
-      title: "Instant lookup from any tab",
-      description: "Open the extension, type an email or name, and get verified contact data in under a second. No copy-pasting, no tab-switching.",
+      title: "Contact lookup",
+      description: "Search for contact information by name or email address.",
       illustration: <IllustrationPopup />,
     },
     {
@@ -255,11 +255,15 @@ const VenmailAgentPage = () => {
       <ProductHero
         subheading={<ShieldCheckIcon className="h-8 w-8 md:h-12 md:w-12 text-primary-600" />}
         title="Contact Intelligence for Every Email"
-        description="Know who you're dealing with before you reply. Venmail Agent surfaces verified contact data, reputation signals, and enriched profiles — directly in your browser."
-        image={"/venmail-agent-full.png"}
-        button1Text={"Install Extension"}
-        button2Text={"View Documentation"}
+        description="Review contact information, reputation signals, and enriched profiles."
+        visual="contacts"
+        button1Text={"Ask about access"}
+        button1Href={"mailto:hello@venmail.io?subject=Venmail%20Agent%20access"}
+        button2Text={"Explore integrations"}
+        button2Href={"/integrations"}
       />
+
+      <p className="mx-auto max-w-screen-xl px-4 pb-8 text-sm text-gray-600">Agent extension access and availability require confirmation.</p>
 
       {/* Features */}
       <section className="bg-white">
@@ -295,7 +299,7 @@ const VenmailAgentPage = () => {
               Quick lookups in the popup, deep dives in the dashboard. History and exports keep your team aligned.
             </p>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(460px, 1fr))", gap: "24px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))", gap: "24px" }}>
             {boxes.map((box, index) => (
               <IllustCard
                 key={index}
@@ -317,16 +321,16 @@ const VenmailAgentPage = () => {
               Stop guessing. Start knowing.
             </h2>
             <p className="text-gray-500 mb-8">
-              Install Venmail Agent and turn every inbox into an intelligence layer.
+              Contact us about Venmail Agent access.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://chrome.google.com/webstore/detail/venmail-agent"
+                href="mailto:hello@venmail.io?subject=Venmail%20Agent%20access"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 rounded-lg"
               >
-                Install Extension
+                Ask about access
               </a>
               <a
                 href="/pricing"

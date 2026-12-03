@@ -3,10 +3,10 @@ import { useState, useRef } from "react";
 import ProductHero from "@/components/PageSections/ProductHero";
 import CompactFeatureCard from "@/components/PageSections/CompactFeatureCard";
 import ProductLayout from "@/components/layout/ProductLayout";
-import { 
-  CursorArrowRaysIcon, 
-  CalendarDaysIcon, 
-  TagIcon, 
+import {
+  CursorArrowRaysIcon,
+  CalendarDaysIcon,
+  TagIcon,
   BoltIcon,
   ClockIcon,
   CheckCircleIcon,
@@ -65,7 +65,7 @@ export default function EmailToAction() {
       subheading: "Quick Meeting Scheduling",
       title: "Turn dates into meetings instantly",
       description: "AI recognizes dates mentioned in emails and makes them clickable. One click schedules the meeting, checks availability, and sends invitations.",
-      image: "/date-scheduler.png",
+      image: "calendar",
     },
     {
       subheading: "Effortless Task Creation",
@@ -95,7 +95,7 @@ export default function EmailToAction() {
         description={
           "Dates become clickable meetings. Text becomes tasks. Emails get smart labels. Transform your inbox into a productivity powerhouse."
         }
-        image={"/quick_tasks.png"}
+        visual="tasks"
         button1Text={"Start Automating"}
         button2Text={"See Demo"}
       />
@@ -161,7 +161,7 @@ export default function EmailToAction() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="https://m.venmail.io/register"
+                href="/pricing"
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:ring-primary-300 rounded-lg"
               >
@@ -180,4 +180,4 @@ export default function EmailToAction() {
       </section>
     </ProductLayout>
   );
-} 
+}

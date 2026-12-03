@@ -3,15 +3,15 @@ import { useInView } from "react-intersection-observer";
 import CountUp from "react-countup";
 import { useCurrency } from "@/contexts/CurrencyContext";
 import { trackSectionView } from "@/utils/trackConversion";
-import { getRecommendedOffer } from "@/config/pricing.mjs";
+import { getPlanEstimates, getRecommendedOffer } from "@/config/pricing.mjs";
 
 const STATS = [
   {
-    value: 1,
+    value: 5,
     prefix: "$",
     suffix: "",
     label: "Starting monthly price",
-    description: "5 inboxes included — $0.20 per inbox",
+    description: "$5/month for up to 5 users",
   },
 ];
 
@@ -33,6 +33,7 @@ export default function BusinessCase() {
   }, [inView]);
 
   const recommendation = getRecommendedOffer(users);
+  const estimates = getPlanEstimates(users);
 
   function fmt(n) {
     return isLoading ? `$${n.toFixed(2)}` : formatPrice(n);
@@ -43,10 +44,10 @@ export default function BusinessCase() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-4">
-            Compare illustrative email costs
+            Compare estimated email costs
           </h2>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Standard costs $1/month total for 5 inboxes. Business is $20/month with 200 GB pooled storage and up to 40 email accounts included.
+            Standard costs $5/month for up to 5 users. Standard includes 25 GB pooled storage for up to 5 users. Business is $20/month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.
           </p>
         </div>
 
@@ -121,13 +122,14 @@ export default function BusinessCase() {
                   </div>
                   <div className="text-xs text-gray-500">
                     {recommendation.plan === "standard"
-                      ? "Standard · 5 inboxes included, then $1/month per additional inbox"
+                      ? "Standard · $5/month for up to 5 users"
                       : recommendation.plan === "business"
-                        ? "Business · 40 email accounts and 200 GB pooled storage"
-                        : recommendation.plan === "scale"
-                          ? "Scale · 41–100 email accounts and 200 GB pooled storage"
-                          : `${recommendation.accounts} email accounts require a custom quote.`}
+                        ? "Business · up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this"
+                        : `${recommendation.accounts} email accounts require a custom quote.`}
                   </div>
+                  <p className="mt-2 text-xs text-gray-600">Standard: {fmt(estimates.standard.amount)}/month · {estimates.standard.storageGb} GB pooled</p>
+                  <p className="text-xs text-gray-600">Business: {fmt(estimates.business.amount)}/month · {estimates.business.storageGb} GB pooled</p>
+                  <p className="text-xs text-gray-500">Larger deployments require capacity confirmation; taxes may apply.</p>
                 </div>
                 {recommendation.isQuote ? (
                   <a href="/request-quote" className="text-lg font-bold text-green-700 underline underline-offset-4">Request a custom quote</a>

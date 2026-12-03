@@ -162,19 +162,11 @@ Best regards`;
                 <ul className="space-y-3">
                   <li className="flex items-start">
                     <span className="text-green-500 mr-3 mt-1">✓</span>
-                    <span className="text-gray-700">Helping businesses save 60-90% on email tools</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-3 mt-1">✓</span>
-                    <span className="text-gray-700">Automating millions of email workflows monthly</span>
+                    <span className="text-gray-700">Automating email workflows for teams</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-green-500 mr-3 mt-1">✓</span>
                     <span className="text-gray-700">Service reliability and deliverability</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-3 mt-1">✓</span>
-                    <span className="text-gray-700">Growing 20% month-over-month</span>
                   </li>
                 </ul>
               </div>

@@ -113,7 +113,7 @@ function ResetRevealScene() {
         </div>
       </div>
       <div style={{ opacity: interpolate(frame, [100, 130], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), fontSize: 18, color: "rgba(255,255,255,0.5)", marginTop: 24, textAlign: "center", maxWidth: 500, fontFamily: "Inter, system-ui, sans-serif", lineHeight: 1.6 }}>
-        Your storage. Your domain. Your data. Standard is $1/month total for 5 inboxes. Business is $20/month for up to 40 email accounts.
+        Your storage. Your domain. Your data. Standard is $5/month for up to 5 users. Business is $20/month for up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.
       </div>
     </AbsoluteFill>
   );

@@ -257,7 +257,7 @@ export default function MeetingVsGoogleMeet() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://m.venmail.io/register"
+              href="/pricing"
               target="_blank"
               className="px-8 py-3 bg-primary-600 text-white rounded-lg font-semibold hover:bg-primary-700 transition-colors"
             >

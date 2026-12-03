@@ -27,7 +27,7 @@ const AUDIENCES = [
   {
     title: "Growing Organizations",
     story:
-      "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts and 200 GB pooled storage.",
+      "Standard costs $5/month for up to 5 users. Business is $20/month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
     bestFor: ["Startups", "SMEs", "Schools", "Nonprofits"],
     image: "/campaign_composer.png",
     imageAlt: "Venmail campaign composer",
@@ -72,7 +72,7 @@ export default function BusinessesSection() {
             One Platform, Three Use Cases
           </h2>
           <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            For sovereignty, reselling, or cost efficiency.
+            For deployment, reselling, or cost planning.
           </p>
         </div>
 

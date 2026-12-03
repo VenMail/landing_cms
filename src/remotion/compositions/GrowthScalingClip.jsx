@@ -28,7 +28,7 @@ export default function GrowthScalingClip() {
     <AbsoluteFill style={{ background: "#020617", fontFamily: "Inter, system-ui, sans-serif" }}>
       {/* Title */}
       <div style={{ position: "absolute", top: 24, left: 32, opacity: interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
-        <div style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>Illustrative Monthly Costs</div>
+        <div style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>Estimated Monthly Costs</div>
       </div>
 
       {/* User counter */}
@@ -81,7 +81,7 @@ export default function GrowthScalingClip() {
 
       {/* Savings highlight */}
       <div style={{ position: "absolute", bottom: 12, left: 32, fontSize: 9, color: "rgba(255,255,255,0.5)", maxWidth: 220 }}>
-        Business includes 200 GB pooled storage. Storage upgrades are available.
+        Standard includes 25 GB pooled storage for up to 5 users.
       </div>
       <div style={{ position: "absolute", bottom: 20, right: 32, opacity: savingsOpacity }}>
         <div style={{ fontSize: 20, fontWeight: 800, color: "#22c55e" }}>

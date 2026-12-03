@@ -1,6 +1,5 @@
 import CustomLayout from "@/components/layout/CustomLayout";
-import Testimonial from "@/components/PageSections/Testimonial";
-import { useCurrency } from "@/contexts/CurrencyContext";
+import { PLANS } from "@/config/pricing.mjs";
 
 const ICON_MAP = {
   users: (
@@ -60,7 +59,8 @@ const ACCENT_COLORS = {
 };
 
 export default function SolutionPage({ solution }) {
-  const { formatPrice, isLoading } = useCurrency();
+  const standard = PLANS.find(plan => plan.id === "standard");
+  const business = PLANS.find(plan => plan.id === "business");
   const colors = ACCENT_COLORS[solution.accentColor] || ACCENT_COLORS.blue;
 
   return (
@@ -196,27 +196,9 @@ export default function SolutionPage({ solution }) {
               <p className="text-lg text-gray-600 mb-8">
                 {solution.pricingDescription}
               </p>
-              <div className="space-y-4 mb-8">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <span className="text-gray-600">Per-seat tools (10 users)</span>
-                  <span className="text-gray-400 line-through">
-                    {isLoading ? (
-                      <span className="inline-block w-20 h-6 bg-gray-200 animate-pulse rounded" />
-                    ) : (
-                      formatPrice(solution.perSeatComparison)
-                    )}
-                  </span>
-                </div>
-                <div className={`flex items-center justify-between p-4 rounded-lg border ${colors.highlight}`}>
-                  <span className="text-gray-900 font-medium">VenMail Business</span>
-                  <span className={`font-bold ${colors.link.split(" ")[0]}`}>
-                    {isLoading ? (
-                      <span className="inline-block w-16 h-6 bg-gray-200 animate-pulse rounded" />
-                    ) : (
-                      formatPrice(23.2)
-                    )}
-                  </span>
-                </div>
+              <div className="mb-8 space-y-3 text-sm text-gray-700">
+                <p>Standard · ${standard.monthly}/month · 5 users included · 25 GB pooled storage</p>
+                <p>Business · ${business.monthly}/month · 30 users included · $1/month per additional user</p>
               </div>
               <a href="/pricing" className={`inline-flex items-center font-medium ${colors.link}`}>
                 Compare pricing plans &rarr;
@@ -246,7 +228,6 @@ export default function SolutionPage({ solution }) {
         </div>
       </section>
 
-      <Testimonial />
     </CustomLayout>
   );
 }

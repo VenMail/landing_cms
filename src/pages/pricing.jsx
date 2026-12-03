@@ -1,6 +1,8 @@
 import DefaultLayout from '@/components/layout/DefaultLayout';
 import FAQs from '@/components/PageSections/FAQs';
 import PricingPlans from '@/components/PageSections/PricingPlans';
+import PricingExitOffer from '@/components/PricingExitOffer';
+import PlanCalculator from '@/components/PlanCalculator';
 
 export default function Pricing() {
   return <DefaultLayout>
@@ -9,13 +11,13 @@ export default function Pricing() {
         <div className="text-center">
           <p className="uppercase text-sm text-black tracking-[0.3em]">pricing</p>
           <h1 className="mt-2 max-w-4xl mx-auto text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-7xl">Pricing that grows with your business.</h1>
-          <p className="mt-4 text-base text-gray-600 max-w-3xl mx-auto">
-            From $0.20 per inbox/month. Standard costs $1/month total for 5 inboxes. Business includes 40 email accounts and 200 GB pooled storage for $20/month. Accounts 41–100 cost $0.75/month each.
-          </p>
+          <p className="mt-4 text-base text-gray-600 max-w-3xl mx-auto">Professional email for your team, with pooled storage and shared credits.</p>
         </div>
+        <PlanCalculator />
         <PricingPlans comparison />
       </div>
     </section>
     <FAQs />
+    <PricingExitOffer />
   </DefaultLayout>;
 }

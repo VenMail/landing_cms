@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest-Variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --background: #FAFAFA;
   --foreground: #171717;
@@ -10,7 +18,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  font-family: 'Onest', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -106,4 +114,30 @@ header {
 /* Deep dark for premium sections */
 .bg-deep-dark {
   background-color: #020617;
+}
+
+/* Match the square action controls used across the marketing site. */
+.marketing-home :is(button, a[class*="rounded-"], summary[class*="rounded-"]),
+.product-workflow-demo :is(button, textarea, input),
+[data-showcase-action] {
+  border-radius: 0;
+}
+
+.workflow-replay { container: mailbox-example / inline-size; }
+.replay-compose { margin-inline-start: .25rem; background: linear-gradient(135deg, #F05A28, #FF7849); }
+.replay-compose:hover { opacity: .9; }
+.replay-mail-panes { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.replay-mail-panel { min-width: 0; border-left: 1px solid #e9e0d9; }
+.replay-back { display: none; }
+
+@container mailbox-example (max-width: 27.5rem) {
+  .replay-account { display: none; }
+  .replay-compose { margin-inline-start: auto; background: #b84018; }
+  .replay-compose:hover { background: #963412; opacity: 1; }
+  .replay-mail-panes { display: flex; flex-direction: column; }
+  .replay-mail-panel { order: -1; border-left: 0; border-bottom: 1px solid #e9e0d9; }
+  .replay-back { display: inline-flex; }
+  .product-workflow-demo[data-detail-open] .replay-mail-list,
+  .product-workflow-demo[data-detail-open] .replay-mailbox-heading,
+  .product-workflow-demo:not([data-detail-open]):not([data-view="Inbox"]) .replay-mail-panel { display: none; }
 }

@@ -40,7 +40,7 @@ export default function Mail() {
     },
     {
       subheading: "schedule",
-      title: "Never lose track of relationships",
+      title: "Keep track of relationships",
       description: "Let the technology do the heavy lifting so you can focus on what truly matters. ",
       image: "/product/contact/feature-2.png",
     },
@@ -59,7 +59,7 @@ export default function Mail() {
         subheading={<LuUserPlus className="w-8 h-8 md:w-16 md:h-16 text-primary-600" />}
         title={"Your contacts become a sales engine"}
         description={
-          " See prospect data alongside every email. Track engagement. Never miss follow-up opportunities."
+          " Track prospect engagement and follow-ups."
         }
         image={"/product/contacts.png"}
         button1Text={"Generate Prospects"}

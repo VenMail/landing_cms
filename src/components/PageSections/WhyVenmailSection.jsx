@@ -6,24 +6,24 @@ const PILLARS = [
   {
     icon: LuShield,
     title: "Who controls your email data?",
-    body: "Provider-controlled storage limits data control. BYOS (Bring Your Own Storage) lets you keep email data in your own S3, Azure, or self-hosted environment while VenMail runs the infrastructure layer.",
-    stat: "100%",
-    statLabel: "data control",
+    body: "Customer-provided mailbox storage is subject to setup. Review application and AI processing separately.",
+    stat: "BYOS",
+    statLabel: "subject to setup",
     color: "from-blue-500 to-cyan-500"
   },
   {
     icon: LuLayers,
-    title: "Data sovereignty requirements",
-    body: "Choose where mailbox data is stored. Review application processing, subprocessors, and contractual requirements separately for your organization.",
+    title: "Storage and processing requirements",
+    body: "Managed region selections are preferences, not current residency guarantees. Review processing, subprocessors and contractual requirements.",
     stat: "BYOS",
-    statLabel: "compliance-ready",
+    statLabel: "deployment review",
     color: "from-orange-500 to-red-500"
   },
   {
     icon: LuMail,
     title: "Should communication costs scale with users or usage?",
-    body: "Standard costs $1/month total for 5 inboxes. Business is $20/month with up to 40 email accounts and 200 GB pooled storage.",
-    stat: "$1–$20",
+    body: "Standard costs $5/month for up to 5 users. Business is $20/month for 30 users, then $1/month per additional user, with 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.",
+    stat: "$5–$20/month",
     statLabel: "monthly plans",
     color: "from-green-500 to-emerald-500"
   },
@@ -129,30 +129,30 @@ export default function WhyVenmailSection() {
             <div>
               <div className="flex items-center justify-center gap-2 mb-2">
                 <LuShield className="w-5 h-5 text-blue-600" />
-                <span className="text-3xl font-bold text-gray-900">100%</span>
+                <span className="text-3xl font-bold text-gray-900">BYOS</span>
               </div>
-              <p className="text-sm text-gray-600">Data ownership — your email data stays in your storage (VenMail may temporarily process/cache it)</p>
+              <p className="text-sm text-gray-600">Customer-provided mailbox storage; application and AI processing remain separate.</p>
             </div>
             <div>
               <div className="flex items-center justify-center gap-2 mb-2">
                 <LuDollarSign className="w-5 h-5 text-green-600" />
-                <span className="text-3xl font-bold text-gray-900">$1+</span>
+                <span className="text-3xl font-bold text-gray-900">$5–$20/month</span>
               </div>
               <p className="text-sm text-gray-600">Standard to Business monthly pricing.</p>
             </div>
             <div>
               <div className="flex items-center justify-center gap-2 mb-2">
                 <LuUsers className="w-5 h-5 text-purple-600" />
-                <span className="text-3xl font-bold text-gray-900">40</span>
+                <span className="text-3xl font-bold text-gray-900">30</span>
               </div>
-              <p className="text-sm text-gray-600">Email accounts included on Business</p>
+              <p className="text-sm text-gray-600">Users included on Business; $1/month per additional user</p>
             </div>
             <div>
               <div className="flex items-center justify-center gap-2 mb-2">
                 <LuMail className="w-5 h-5 text-orange-600" />
-                <span className="text-3xl font-bold text-gray-900">5+</span>
+                <span className="text-3xl font-bold text-gray-900">Review</span>
               </div>
-              <p className="text-sm text-gray-600">Storage providers supported (BYOS)</p>
+              <p className="text-sm text-gray-600">Storage and processing requirements</p>
             </div>
           </div>
         </div>

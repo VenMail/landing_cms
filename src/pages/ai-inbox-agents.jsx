@@ -1,6 +1,4 @@
-import TelegramSimulation from '@/components/agents/TelegramSimulation';
-import AgentConnectionStory from '@/components/agents/AgentConnectionStory';
-import AgentSignupLinks from '@/components/agents/AgentSignupLinks';
+import Image from 'next/image';
 import MailFirstFooter from '@/components/home/MailFirstFooter';
 import MailFirstHeader from '@/components/home/MailFirstHeader';
 import { trackCTAClick } from '@/utils/trackConversion';
@@ -24,7 +22,7 @@ export default function AiInboxAgents() {
                 Dedicated inboxes for AI agents
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-[1.65] text-[#5f6368]">
-                Connect a dedicated Venmail inbox to an AI agent. Talk to your AI mail agent over Telegram or WhatsApp.
+                Connect a dedicated Venmail inbox to an AI agent.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
@@ -49,20 +47,17 @@ export default function AiInboxAgents() {
               <p className="mt-4 text-sm leading-6 text-[#5f6368]">Administrator access is required to manage agents.</p>
             </div>
 
-            <TelegramSimulation />
-          </div>
-        </section>
-
-        <section aria-labelledby="connected-agent-title" className="border-t border-[#dadce0] bg-[#f8f9fa] px-4 py-16 sm:px-6 md:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-sm font-semibold text-orange-800">Connected AI</p>
-              <h2 id="connected-agent-title" className="mt-3 text-4xl font-semibold leading-[1.15] tracking-[-0.025em]">Remember every conversation.</h2>
-              <p className="mt-5 text-lg leading-[1.65] text-[#5f6368]">Find a customer’s message, catch up on the details and draft a thoughtful reply.</p>
-              <a href="https://m.venmail.io/register" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-lg bg-orange-700 px-6 text-base font-semibold text-white hover:bg-orange-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Create your account</a>
-              <AgentSignupLinks />
+            <div className="overflow-hidden rounded-xl border border-[#dadce0] bg-[#f8f9fa]">
+              <Image
+                src="/images/ai-inbox-agents-teaser.webp"
+                width={1586}
+                height={992}
+                priority
+                sizes="(max-width: 1023px) calc(100vw - 32px), 650px"
+                alt=""
+                className="block h-auto w-full"
+              />
             </div>
-            <AgentConnectionStory />
           </div>
         </section>
 
@@ -92,7 +87,7 @@ export default function AiInboxAgents() {
             <dl className="border-y border-[#dadce0]">
               <div className="flex items-center justify-between gap-6 py-5">
                 <dt className="text-base font-semibold">Telegram</dt>
-                <dd className="text-sm font-semibold text-emerald-700">Active</dd>
+                <dd className="text-sm font-semibold text-[#5f6368]">Available</dd>
               </div>
               <div className="flex items-center justify-between gap-6 border-t border-[#dadce0] py-5">
                 <dt className="text-base font-semibold">WhatsApp</dt>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useCurrency } from "@/contexts/CurrencyContext";
-import { getRecommendedOffer } from "@/config/pricing.mjs";
+import { getPlanEstimates, getRecommendedOffer } from "@/config/pricing.mjs";
 
 const providers = [
   { key: "google", name: "$6/seat example", perUser: 6 },
@@ -13,6 +13,7 @@ export default function CostComparisonSlider({ hasButton = false }) {
   const { formatPrice, isLoading } = useCurrency();
 
   const recommendation = getRecommendedOffer(users);
+  const estimates = getPlanEstimates(users);
 
   function formatCurrency(n) {
     return isLoading ? `$${n.toFixed(2)}` : formatPrice(n);
@@ -29,7 +30,7 @@ export default function CostComparisonSlider({ hasButton = false }) {
           What would it cost elsewhere?
         </h2>
         <p className="text-center text-gray-600 mb-8">
-          Standard costs $1/month total for 5 inboxes. Business is $20/month with 200 GB pooled storage and up to 40 email accounts included. Competitor rates are illustrative, not current quotes.
+          Standard costs $5/month for up to 5 users. Standard includes 25 GB pooled storage for up to 5 users. Business is $20/month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this. Competitor rates are estimates and may differ from current quotes.
         </p>
         <div className="w-full flex flex-col items-center gap-6 sm:gap-8">
           <div className="text-lg sm:text-xl text-black">Team size: {users} {users === 1 ? "user" : "users"}</div>
@@ -82,7 +83,10 @@ export default function CostComparisonSlider({ hasButton = false }) {
               ) : (
                 <div className="text-2xl font-bold text-black mb-1">{formatCurrency(recommendation.amount)}/mo</div>
               )}
-              <div className="text-xs text-gray-600">{recommendation.plan === 'standard' ? 'Standard: 5 inboxes included, then $1/month per additional inbox.' : recommendation.plan === 'business' ? 'Business: 40 email accounts and 200 GB pooled storage.' : recommendation.plan === 'scale' ? 'Scale: 41–100 email accounts and 200 GB pooled storage.' : `${recommendation.accounts} email accounts require a custom quote.`}</div>
+              <div className="text-xs text-gray-600">{recommendation.plan === 'standard' ? 'Standard: $5/month for up to 5 users.' : recommendation.plan === 'business' ? 'Business: up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this.' : `${recommendation.accounts} email accounts require a custom quote.`}</div>
+              <p className="mt-3 text-xs text-gray-600">Standard: {formatCurrency(estimates.standard.amount)}/month · {estimates.standard.storageGb} GB pooled</p>
+              <p className="text-xs text-gray-600">Business: {formatCurrency(estimates.business.amount)}/month · {estimates.business.storageGb} GB pooled</p>
+              <p className="mt-1 text-xs text-gray-600">Larger deployments require capacity confirmation; taxes may apply.</p>
             </div>
 
             {providers.map((p) => {
@@ -91,7 +95,7 @@ export default function CostComparisonSlider({ hasButton = false }) {
                 <div key={p.key} className="glass-card p-6 rounded-md border bg-white/60 backdrop-blur-sm">
                   <div className="text-sm uppercase tracking-wide text-gray-700 mb-1">{p.name}</div>
                   <div className="text-2xl font-bold text-black mb-1">{formatCurrency(total)}/mo</div>
-                  <div className="text-xs text-gray-600">Illustrative rate: {formatCurrency(p.perUser)}/user</div>
+                  <div className="text-xs text-gray-600">Estimated rate: {formatCurrency(p.perUser)}/user</div>
                 </div>
               );
             })}

@@ -6,11 +6,11 @@ function FAQs() {
   const faqs = [
     {
       question: "How many email accounts does Business include?",
-      answer: "Business is $20/month for 40 accounts and 200 GB pooled storage. Accounts 41–100 cost $0.75/month each. More than 100 accounts require a quote.",
+      answer: "Business is $20 per month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this. Additional users cost $1/month each.",
     },
     {
       question: "What's the catch with the pricing?",
-      answer: "Standard costs $1 per month total for 5 inboxes, then $1 per additional inbox each month. Business is $20/month for 40 accounts and 200 GB pooled storage. Accounts 41–100 cost $0.75/month each. Enterprise and white-label deployments are quoted after requirements review.",
+      answer: "Standard costs $5/month for up to 5 users and includes 200 meeting minutes per user/month separately from credits. One credit covers 30 meeting minutes or 50 emails. Standard includes 25 GB pooled storage for up to 5 users. Business is $20 per month with up to 30 employees and 500 shared credits/month: up to 25,000 email recipients if used only for email; meeting use reduces this. Enterprise and white-label deployments are quoted after requirements review.",
     },
     {
       question: "Will my team need training?",

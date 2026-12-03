@@ -3,7 +3,8 @@ import { useState, useRef } from "react";
 import { HiOutlineBolt } from "react-icons/hi2";
 import { LuFileMinus } from "react-icons/lu";
 import { BsListUl } from "react-icons/bs";
-import ProductHero from "@/components/PageSections/ProductHero";
+import ProductVisual from "@/components/PageSections/ProductVisual";
+import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 
 export default function FeatureCard({
   index,
@@ -34,19 +35,13 @@ export default function FeatureCard({
             {title}
           </h3>
           <p className="mb-6 text-gray-500  leading-[24px]">{description}</p>
-          <a href="https://m.venmail.io/register" target="_blank" className="text-base font-semibold cursor-pointer text-primary-600">
+          <a href={`${SIGNUP_ORIGIN}/register`} target="_blank" rel="noopener noreferrer" className="text-base font-semibold cursor-pointer text-primary-600">
             Get started
           </a>
         </div>
         <div className="cinematic-frame bg-[#f9f1ef] p-6 sm:p-8 md:p-10">
           <div className="cinematic-vignette rounded-lg overflow-hidden">
-            <img
-              className={`${
-                count === 3 && index === 2 ? "w-full rounded-lg shadow-sm" : "w-full rounded-lg shadow-sm"
-              }`}
-              src={image}
-              alt={title}
-            />
+            <ProductVisual image={image} title={title} />
           </div>
         </div>
       </div>
