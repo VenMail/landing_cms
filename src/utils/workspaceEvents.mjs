@@ -3,7 +3,7 @@ export const WORKSPACE_ACTIONS = new Set([
   'ready', 'message_opened', 'message_search', 'code_revealed', 'reply_suggested',
   'message_saved', 'snippet_saved', 'campaign_draft', 'campaign_reviewed',
   'campaign_saved', 'contact_list_created', 'assistant_requested', 'signup_clicked',
-  'language_changed', 'signing_requested', 'agent_access_requested', 'followup_requested',
+  'language_changed', 'signing_requested', 'agent_access_requested', 'followup_requested', 'workspace_exit_requested',
 ]);
 
 // The embed is untrusted input: accept only the known frame, origin, and an
