@@ -25,7 +25,7 @@ The action values are `message_opened`, `message_search`, `code_revealed`,
 `reply_suggested`, `message_saved`, `snippet_saved`, `campaign_draft`,
 `campaign_reviewed`, `campaign_saved`, `contact_list_created`,
 `assistant_requested`, `signing_requested`, `agent_access_requested`,
-`signup_clicked`, `language_changed`, `country_changed` and
+`signup_clicked`, `language_changed` and
 `followup_requested`. Request events
 for signing and agent access indicate interest, not completion. Campaign and
 message saves are confined to the workspace.
