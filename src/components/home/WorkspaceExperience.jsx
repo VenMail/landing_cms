@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mail, Video, Newspaper, Building2, FileSignature } from 'lucide-react';
 import { trackConversion } from '@/utils/trackConversion';
 import { workspaceEvent } from '@/utils/workspaceEvents.mjs';
 import styles from './WorkspaceExperience.module.css';
@@ -133,6 +134,13 @@ export default function WorkspaceExperience() {
         <span className={styles.cardLabel} aria-hidden="true"><span className={styles.labelDot} /> Meet Meza</span>
         <span className={styles.stage} aria-hidden="true">
           <span className={styles.orbit} />
+          <span className={styles.featureIcons}>
+            <span className={`${styles.featureIcon} ${styles.mailIcon}`}><Mail /></span>
+            <span className={`${styles.featureIcon} ${styles.meetingIcon}`}><Video /></span>
+            <span className={`${styles.featureIcon} ${styles.newsletterIcon}`}><Newspaper /></span>
+            <span className={`${styles.featureIcon} ${styles.officeIcon}`}><Building2 /></span>
+            <span className={`${styles.featureIcon} ${styles.signingIcon}`}><FileSignature /></span>
+          </span>
           <span className={styles.character}>
             <span className={styles.characterInner}>
               <img className={styles.characterBody} src="/meza-mascot.png" alt="" width="200" height="190" />
@@ -151,7 +159,7 @@ export default function WorkspaceExperience() {
       </button>
     </div>
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
-      <div className="flex h-full min-h-0 flex-col"><div className="flex min-h-12 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4"><span className="text-sm font-semibold text-slate-700">Venmail workspace</span><button type="button" onClick={exitWorkspace} aria-label="Close workspace" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700"><span>Close</span><span aria-hidden="true" className="text-lg">×</span></button></div>
+      <div className="flex h-full min-h-0 flex-col">
         {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src="https://m.venmail.io/try-meza" sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
       </div>
     </dialog>

@@ -26,6 +26,14 @@
 .orbit::after { content: ''; position: absolute; inset: 17px; border: 1px solid rgba(202, 132, 103, .13); border-radius: 50%; }
 .logo { position: absolute; z-index: 2; width: 174px; height: 174px; left: 50%; top: 42px; margin-left: -87px; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(145, 61, 43, .13)); transition: transform 2s cubic-bezier(.2,.75,.2,1), opacity 2s ease, filter 2s ease; }
 .character { position: absolute; z-index: 1; width: 200px; height: 190px; top: 28px; left: 50%; margin-left: -100px; opacity: 0; filter: blur(3px); transform: scale(.94); transition: transform 2s cubic-bezier(.2,.75,.2,1), opacity 2s ease, filter 2s ease; }
+.featureIcons { position: absolute; inset: 0; z-index: 3; }
+.featureIcon { position: absolute; left: 50%; top: 50%; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #eed5c7; border-radius: 12px; background: #fffaf6; color: #a84230; box-shadow: 0 5px 14px rgba(118, 57, 39, .1); opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+.featureIcon svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.mailIcon { --x: -110px; --y: -57px; --delay: 2s; }
+.meetingIcon { --x: 108px; --y: -60px; --delay: 2.2s; }
+.newsletterIcon { --x: -115px; --y: 25px; --delay: 2.4s; }
+.officeIcon { --x: 115px; --y: 25px; --delay: 2.6s; }
+.signingIcon { --x: 0px; --y: -103px; --delay: 2.8s; }
 .characterInner { display: block; position: relative; width: 100%; height: 100%; transform-origin: 50% 80%; }
 .characterBody, .characterArm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .characterBody { clip-path: polygon(0 0, 100% 0, 100% 30%, 92% 30%, 90% 40%, 85% 48%, 84% 52%, 100% 52%, 100% 100%, 0 100%); }
@@ -35,6 +43,7 @@
 .cardArrow { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #dbb9a9; border-radius: 50%; font-size: 19px; transition: background 300ms ease, color 300ms ease, transform 300ms ease; }
 .revealed .logo { transform: scale(1.04); opacity: 0; filter: blur(3px); }
 .revealed .character { opacity: 1; filter: blur(0); transform: scale(1); }
+.revealed .featureIcon { animation-name: featureArrival; animation-duration: 1.9s; animation-timing-function: cubic-bezier(.2,.7,.2,1); animation-delay: var(--delay); animation-fill-mode: both; }
 .revealed .finger { animation: beckon 800ms ease-in-out 2.15s 1; }
 .revealed .orbit { transform: translateX(-50%) scale(1.04); border-color: rgba(202,132,103,.3); }
 .invitation:focus-visible .cardArrow { background: #a84230; color: white; transform: translate(2px,-2px); }
@@ -42,8 +51,13 @@
   .invitation:hover { border-color: #dfb39e; box-shadow: 0 20px 50px -30px rgba(113,55,37,.35); }
   .invitation:hover .cardArrow { background: #a84230; color: white; transform: translate(2px,-2px); }
 }
+@keyframes featureArrival {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  20%, 65% { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(.9); }
+}
 @keyframes beckon { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-30deg); } }
 @media (prefers-reduced-motion: reduce) {
   .invitation, .logo, .character, .orbit, .cardArrow { transition: none; }
-  .revealed .finger { animation: none; }
+  .revealed .finger, .revealed .featureIcon { animation: none; }
 }
