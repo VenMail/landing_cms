@@ -8,8 +8,8 @@ export const WORKSPACE_ACTIONS = new Set([
 
 // The embed is untrusted input: accept only the known frame, origin, and an
 // exact allowlisted event. Do not forward arbitrary message properties.
-export function workspaceEvent(event, frameWindow) {
-  if (!frameWindow || event.source !== frameWindow || event.origin !== WORKSPACE_ORIGIN) return null;
+export function workspaceEvent(event, frameWindow, expectedOrigin = WORKSPACE_ORIGIN) {
+  if (!frameWindow || event.source !== frameWindow || event.origin !== expectedOrigin) return null;
   const data = event.data;
   if (!data || typeof data !== 'object' || data.type !== 'venmail.workspace.event' || !WORKSPACE_ACTIONS.has(data.action)) return null;
   return data.action;

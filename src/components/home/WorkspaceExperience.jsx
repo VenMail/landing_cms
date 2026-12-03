@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mail, Video, Newspaper, Building2, FileSignature } from 'lucide-react';
 import { trackConversion } from '@/utils/trackConversion';
 import { workspaceEvent } from '@/utils/workspaceEvents.mjs';
+import { PRICING_PREVIEW } from '@/config/pricing.mjs';
 import styles from './WorkspaceExperience.module.css';
 
 const choices = [
@@ -96,7 +97,7 @@ export default function WorkspaceExperience() {
 
   useEffect(() => {
     const onMessage = (event) => {
-      const action = workspaceEvent(event, frame.current?.contentWindow);
+      const action = workspaceEvent(event, frame.current?.contentWindow, PRICING_PREVIEW ? 'https://beta.venmail.io' : undefined);
       if (!action) return;
       if (action === 'workspace_exit_requested') { exitWorkspace(); return; }
       if (action === 'followup_requested') show('workspace');
@@ -130,6 +131,10 @@ export default function WorkspaceExperience() {
     event.preventDefault();
     if (sending || !event.currentTarget.reportValidity()) return;
     setSending(true); setError(false);
+    if (PRICING_PREVIEW) {
+      setSent(true); setEmail(''); setDetails(''); setSending(false);
+      return;
+    }
     try {
       const response = await fetch('https://m.venmail.io/api/public/workspace-followups', {
         method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -183,13 +188,14 @@ export default function WorkspaceExperience() {
         <div className="flex shrink-0 justify-end border-b border-slate-200 bg-white px-3 py-2">
           <button type="button" onClick={exitWorkspace} aria-label="Close workspace" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Close</button>
         </div>
-        {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src="https://m.venmail.io/try-meza" sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
+        {workspaceOpen && <iframe ref={frame} title="Venmail workspace" src={PRICING_PREVIEW ? '/try-meza/' : 'https://m.venmail.io/try-meza'} sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation-by-user-activation" className="min-h-0 w-full flex-1 border-0 bg-white" />}
       </div>
     </dialog>
     <dialog ref={dialog} aria-labelledby="workspace-feedback-heading" onCancel={(event) => { event.preventDefault(); if (!sending) close(); }} className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[#eadfd7] bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-950/45">
       <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4"><div><h2 id="workspace-feedback-heading" className="text-2xl font-semibold tracking-tight">How can we help?</h2></div><button type="button" onClick={close} disabled={sending} aria-label="Close feedback" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl text-slate-600 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 disabled:opacity-50">×</button></div>
-        {!choice ? <div className="mt-6 grid gap-2">{choices.map(item => <button key={item.value} type="button" onClick={() => selectChoice(item.value)} className="min-h-12 rounded-lg border border-slate-200 px-4 py-3 text-left text-sm font-semibold hover:border-orange-500 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">{item.label}</button>)}<button type="button" onClick={close} className="mt-1 min-h-10 text-sm text-slate-600 underline underline-offset-2">Not now</button></div> : sent ? <div className="mt-6"><p role="status" className="text-sm font-medium">Request received.</p><button type="button" onClick={close} className="mt-5 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold">Done</button></div> : <form onSubmit={submit} className="mt-6">
+        {!choice ? <div className="mt-6 grid gap-2">{choices.map(item => <button key={item.value} type="button" onClick={() => selectChoice(item.value)} className="min-h-12 rounded-lg border border-slate-200 px-4 py-3 text-left text-sm font-semibold hover:border-orange-500 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">{item.label}</button>)}<button type="button" onClick={close} className="mt-1 min-h-10 text-sm text-slate-600 underline underline-offset-2">Not now</button></div> : sent ? <div className="mt-6"><p role="status" className="text-sm font-medium">{PRICING_PREVIEW ? "Example only. No request sent." : "Request received."}</p><button type="button" onClick={close} className="mt-5 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold">Done</button></div> : <form onSubmit={submit} className="mt-6">
+          {PRICING_PREVIEW && <p className="mb-3 text-sm text-slate-600">Example only. No request will be sent.</p>}
           <div className="flex flex-wrap items-center justify-between gap-2"><button type="button" onClick={() => setChoice('')} className="min-h-9 text-sm font-semibold text-orange-800 underline underline-offset-2">Change answer</button></div>
           <p className="mt-2 text-sm leading-6 text-slate-600">{choice === 'speak_to_us' ? 'Leave your email and we’ll be glad to talk.' : 'Leave your email if you’d like us to follow up.'}</p>
           <label htmlFor="workspace-feedback-details" className="mt-4 block text-sm font-medium">Anything else? <span className="font-normal text-slate-500">Optional</span></label>
