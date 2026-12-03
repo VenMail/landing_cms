@@ -2,7 +2,7 @@ import Image from 'next/image';
 import MailFirstFooter from '@/components/home/MailFirstFooter';
 import MailFirstHeader from '@/components/home/MailFirstHeader';
 import PrimaryInboxPreview from '@/components/home/PrimaryInboxPreview';
-import WorkspaceFollowUp from '@/components/home/WorkspaceFollowUp';
+import WorkspaceExperience from '@/components/home/WorkspaceExperience';
 import SharedInboxStory from '@/components/home/SharedInboxStory';
 import AgentApiSection from '@/components/PageSections/AgentApiSection';
 import AiInboxAgentsSection from '@/components/PageSections/AiInboxAgentsSection';
@@ -112,14 +112,7 @@ export default function Home() {
 
         </section>
 
-        <section id="workspace-preview" aria-labelledby="workspace-heading" className="scroll-mt-8 border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6">
-          <div className="mx-auto max-w-7xl"><h2 id="workspace-heading" className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Meet your workspace.</h2>
-            <p className="mt-3 text-slate-600">Explore the workspace and try the controls.</p>
-            <iframe title="Venmail workspace" src="https://m.venmail.io/try-meza" sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation" loading="lazy" className="mt-8 h-[1050px] w-full rounded-2xl border border-slate-200 bg-white md:h-[800px]" />
-            <p className="mt-3 text-sm text-slate-600">Having trouble opening the workspace? <a href="https://m.venmail.io/try-meza" target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-800 underline underline-offset-2">Open it in a new tab</a>.</p>
-            <WorkspaceFollowUp />
-          </div>
-        </section>
+        <WorkspaceExperience />
 
         <SharedInboxStory />
 

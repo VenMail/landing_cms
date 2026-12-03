@@ -40,6 +40,8 @@ export default function App({ Component, pageProps }) {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-18DJTP5FYM');
+            (window.__venmailPendingEvents || []).forEach(function(event) { gtag('event', event[0], event[1]); });
+            window.__venmailPendingEvents = [];
           `}
         </Script>
         <MainLayout>
