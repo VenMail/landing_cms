@@ -31,6 +31,7 @@ export default function WorkspaceExperience() {
   const [workspaceOpen, setWorkspaceOpen] = useState(false);
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [invitationVisible, setInvitationVisible] = useState(false);
+  const [invitationFading, setInvitationFading] = useState(false);
 
   const [invitationPosition, setInvitationPosition] = useState(null);
 
@@ -67,6 +68,24 @@ export default function WorkspaceExperience() {
       clearTimeout(timer);
       events.forEach(event => window.removeEventListener(event, reset));
       document.removeEventListener('visibilitychange', reset);
+    };
+  }, [invitationVisible, workspaceOpen, open]);
+
+  useEffect(() => {
+    if (!invitationVisible || workspaceOpen || open) return undefined;
+    let removalTimer;
+    const dismiss = () => {
+      if (invitationDismissed.current) return;
+      invitationDismissed.current = true;
+      setInvitationFading(true);
+      removalTimer = setTimeout(() => setInvitationVisible(false), 300);
+    };
+    const timer = setTimeout(dismiss, 4700);
+    window.addEventListener('scroll', dismiss, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(removalTimer);
+      window.removeEventListener('scroll', dismiss);
     };
   }, [invitationVisible, workspaceOpen, open]);
 
@@ -162,7 +181,7 @@ export default function WorkspaceExperience() {
 
   return <>
     {invitationVisible && <div
-      className="fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl"
+      className={`fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl transition-opacity duration-300 motion-reduce:transition-none ${invitationFading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       style={invitationPosition || { right: 12, bottom: 12 }}
     >
       <button type="button" onClick={launchWorkspace} className="flex min-h-11 flex-1 items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
