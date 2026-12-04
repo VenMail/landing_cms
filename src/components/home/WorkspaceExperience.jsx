@@ -32,6 +32,7 @@ export default function WorkspaceExperience() {
   const [workspaceReady, setWorkspaceReady] = useState(false);
   const [invitationVisible, setInvitationVisible] = useState(false);
   const [invitationFading, setInvitationFading] = useState(false);
+  const [invitationFocused, setInvitationFocused] = useState(false);
 
   const [invitationPosition, setInvitationPosition] = useState(null);
 
@@ -72,7 +73,7 @@ export default function WorkspaceExperience() {
   }, [invitationVisible, workspaceOpen, open]);
 
   useEffect(() => {
-    if (!invitationVisible || workspaceOpen || open) return undefined;
+    if (!invitationVisible || workspaceOpen || open || invitationFocused) return undefined;
     let removalTimer;
     const dismiss = () => {
       if (invitationDismissed.current) return;
@@ -87,7 +88,7 @@ export default function WorkspaceExperience() {
       clearTimeout(removalTimer);
       window.removeEventListener('scroll', dismiss);
     };
-  }, [invitationVisible, workspaceOpen, open]);
+  }, [invitationVisible, workspaceOpen, open, invitationFocused]);
 
   const show = useCallback((trigger) => {
     const requested = trigger === 'manual' || trigger === 'workspace';
@@ -181,6 +182,8 @@ export default function WorkspaceExperience() {
 
   return <>
     {invitationVisible && <div
+      onFocus={() => setInvitationFocused(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInvitationFocused(false); }}
       className={`fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl transition-opacity duration-300 motion-reduce:transition-none ${invitationFading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       style={invitationPosition || { right: 12, bottom: 12 }}
     >
