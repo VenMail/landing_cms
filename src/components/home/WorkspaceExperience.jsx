@@ -188,13 +188,15 @@ export default function WorkspaceExperience() {
     {invitationVisible && <div
       onFocus={() => setInvitationFocused(true)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInvitationFocused(false); }}
-      className={`fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl transition-opacity duration-300 motion-reduce:transition-none ${invitationFading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      className={`fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center gap-1 rounded-2xl border border-[#f0d7c9] bg-[#fffaf6] p-1 shadow-[0_12px_30px_-10px_rgba(122,49,20,0.35)] transition-opacity duration-300 motion-reduce:transition-none ${invitationFading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       style={invitationPosition || { right: 12, bottom: 12 }}
     >
-      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={launchWorkspace} className="flex min-h-11 flex-1 items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
-        <img src="/manifest-icon-512.maskable.png" alt="" width="28" height="28" /> Try Meza
+      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={launchWorkspace} className="group flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl bg-[#c7441c] px-2.5 text-left text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#a93615] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800 motion-reduce:transition-none">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white"><img src="/manifest-icon-512.maskable.png" alt="" width="28" height="28" /></span>
+        <span className="flex-1 whitespace-nowrap">Try Meza</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
-      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 items-center justify-center rounded-lg text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
+      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-xl text-[#8f6a59] hover:bg-orange-100 hover:text-orange-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
     </div>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
       <div className="relative h-full min-h-0">
