@@ -14,6 +14,7 @@ export default function WorkspaceExperience() {
   const frame = useRef(null);
   const lastPointer = useRef(null);
   const invitationDismissed = useRef(false);
+  const invitationRemovalTimer = useRef(null);
   const workspaceDialog = useRef(null);
   const launchOpener = useRef(null);
   const dialog = useRef(null);
@@ -74,21 +75,21 @@ export default function WorkspaceExperience() {
 
   useEffect(() => {
     if (!invitationVisible || workspaceOpen || open || invitationFocused) return undefined;
-    let removalTimer;
     const dismiss = () => {
       if (invitationDismissed.current) return;
       invitationDismissed.current = true;
       setInvitationFading(true);
-      removalTimer = setTimeout(() => setInvitationVisible(false), 300);
+      invitationRemovalTimer.current = setTimeout(() => setInvitationVisible(false), 300);
     };
     const timer = setTimeout(dismiss, 4700);
     window.addEventListener('scroll', dismiss, { passive: true });
     return () => {
       clearTimeout(timer);
-      clearTimeout(removalTimer);
       window.removeEventListener('scroll', dismiss);
     };
   }, [invitationVisible, workspaceOpen, open, invitationFocused]);
+
+  useEffect(() => () => clearTimeout(invitationRemovalTimer.current), []);
 
   const show = useCallback((trigger) => {
     const requested = trigger === 'manual' || trigger === 'workspace';
@@ -187,10 +188,10 @@ export default function WorkspaceExperience() {
       className={`fixed z-50 flex w-[220px] max-w-[calc(100vw-24px)] items-center rounded-xl border border-orange-100 bg-white p-1 shadow-xl transition-opacity duration-300 motion-reduce:transition-none ${invitationFading ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       style={invitationPosition || { right: 12, bottom: 12 }}
     >
-      <button type="button" onClick={launchWorkspace} className="flex min-h-11 flex-1 items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
+      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={launchWorkspace} className="flex min-h-11 flex-1 items-center gap-2 rounded-lg px-3 text-left text-sm font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">
         <img src="/manifest-icon-512.maskable.png" alt="" width="28" height="28" /> Try Meza
       </button>
-      <button type="button" onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 items-center justify-center rounded-lg text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
+      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 items-center justify-center rounded-lg text-xl text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
     </div>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
       <div className="relative h-full min-h-0">
