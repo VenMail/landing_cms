@@ -13,6 +13,7 @@ const shownKey = 'venmail_workspace_feedback_shown';
 export default function WorkspaceExperience() {
   const frame = useRef(null);
   const lastPointer = useRef(null);
+  const nonMouseInput = useRef(false);
   const invitationDismissed = useRef(false);
   const invitationRemovalTimer = useRef(null);
   const workspaceDialog = useRef(null);
@@ -41,10 +42,11 @@ export default function WorkspaceExperience() {
     let timer;
     const reset = (event) => {
       clearTimeout(timer);
-      if (event?.type === 'pointermove' && event.pointerType === 'mouse') {
+      if (event?.type === 'mousemove' || ((event?.type === 'pointermove' || event?.type === 'pointerdown') && event.pointerType === 'mouse')) {
         lastPointer.current = { x: event.clientX, y: event.clientY };
-      } else if (event?.type === 'keydown' || event?.type === 'touchstart') {
-        lastPointer.current = null;
+        nonMouseInput.current = false;
+      } else if (event?.type === 'keydown' || event?.type === 'touchstart' || (event?.type === 'pointerdown' && event.pointerType !== 'mouse')) {
+        nonMouseInput.current = true;
       }
       if (document.visibilityState !== 'visible') {
         setInvitationVisible(false);
@@ -52,7 +54,8 @@ export default function WorkspaceExperience() {
       }
       if (invitationDismissed.current || invitationVisible || workspaceOpen || open) return;
       timer = setTimeout(() => {
-        const pointer = lastPointer.current;
+        const pointer = nonMouseInput.current ? null : lastPointer.current;
+        if (!pointer && !nonMouseInput.current && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         if (pointer) {
           const width = Math.min(220, window.innerWidth - 24);
           const left = Math.max(12, pointer.x + 18 + width <= window.innerWidth - 12 ? pointer.x + 18 : pointer.x - width - 18);
@@ -62,7 +65,7 @@ export default function WorkspaceExperience() {
         setInvitationVisible(true);
       }, 3000);
     };
-    const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    const events = ['pointerdown', 'pointermove', 'mousemove', 'keydown', 'scroll', 'touchstart'];
     events.forEach(event => window.addEventListener(event, reset, { passive: true }));
     document.addEventListener('visibilitychange', reset);
     reset();
