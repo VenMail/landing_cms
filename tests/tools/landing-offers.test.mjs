@@ -37,13 +37,12 @@ test('self-service signup carries the approved plan and blocks quote-only Enterp
   assert.throws(() => businessSignupUrl('startup'));
 });
 
-test('public pricing keeps Nigerian payment information out of the static default markup', async () => {
+test('public pricing retains localized prices without payment callout panels', async () => {
   const pricing = await readFile(new URL('../../src/components/PageSections/PricingPlans.jsx', import.meta.url), 'utf8');
   const market = await readFile(new URL('../../src/hooks/useNigeriaMarket.js', import.meta.url), 'utf8');
 
   assert.match(pricing, /useNigeriaMarket/);
-  assert.match(pricing, /Gigalayer/);
-  assert.match(pricing, /USDC\/USDT/);
+  assert.doesNotMatch(pricing, /Gigalayer|Arrange Naira payment|USDC|USDT/i);
   assert.match(market, /__market/);
   assert.match(market, /useState\(false\)/);
 });
