@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { homeLocale } from '../../src/components/home/homeLocale.mjs';
 
 const readSource = path => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('the homepage follows the agreed experience-led flow', async () => {
   const homepage = await readSource('../../src/pages/index.jsx');
-  const names = ['<MailAndMoreHero />', '<CustomerTrustStrip', '<TrustStrip />', '<MezaExperience />', '<MailAndMoreStory />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />', '<SecurityAndMigration />', 'id="pricing"'];
+  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<MezaExperience ', '<MailAndMoreStory />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />', 'id="migration"', 'id="pricing"'];
   let cursor = -1;
   for (const name of names) {
     const position = homepage.indexOf(name);
@@ -20,12 +21,17 @@ test('the homepage follows the agreed experience-led flow', async () => {
 test('the hero is concise and the Meza demonstration follows trust', async () => {
   const source = await readSource('../../src/components/home/MailAndMoreStory.jsx');
   const hero = source.slice(source.indexOf('export function MailAndMoreHero'), source.indexOf('export function MezaExperience'));
-  assert.match(hero, /Work better\./);
-  assert.match(hero, /Get started/);
-  assert.match(hero, /Explore Venmail/);
+  const localizedHero = await readSource('../../src/components/home/LocalizedHero.jsx');
+  assert.match(hero, /<LocalizedHero/);
+  for (const field of ['headline', 'accent', 'description', 'plans', 'signup']) {
+    assert.match(localizedHero, new RegExp(`copy\\.${field}`));
+    assert.ok(homeLocale.en[field]);
+  }
   assert.doesNotMatch(hero, /<WorkflowReplay/);
   const experience = source.slice(source.indexOf('export function MezaExperience'), source.indexOf('export function MailAndMoreStory'));
-  assert.match(experience, /Email, AI and your work\./);
+  assert.match(experience, /copy\.mezaHeading/);
+  assert.equal(homeLocale.en.mezaHeading, 'Email, AI and your work.');
+  assert.match(await readSource('../../src/pages/index.jsx'), /<MezaExperience copy=\{copy\}/);
   assert.match(experience, /<WorkflowReplay \/>/);
   assert.match(experience, /Example data/);
 });
@@ -50,7 +56,8 @@ test('pricing teaser uses the configured plans and activation condition', async 
   assert.match(homepage, /formatUsd\(plan\.monthly\)/);
   assert.match(homepage, /businessSignupUrl\(plan\.id\)/);
   assert.match(homepage, /href="\/pricing"/);
-  assert.match(homepage, /Account creation is free\. Custom-domain activation requires a verified domain and a paid plan\./);
+  assert.match(homepage, /copy\.planCondition/);
+  assert.equal(homeLocale.en.planCondition, 'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.');
 });
 
 test('trust proof is gated and service links remain available', async () => {

@@ -7,33 +7,26 @@ import { SigningScene, OfficeScene, MeetingAccent } from './FeatureScenes';
 import WorkflowReplay from './WorkflowReplay';
 import BrandHeroArtwork from './BrandHeroArtwork';
 import InboxPreviewLightbox from './InboxPreviewLightbox';
+import LocalizedHero from './LocalizedHero';
 
 const stories = [
   { number: '01', icon: FileSignature, title: 'Sign and meet.', detail: 'Sign documents and meet for up to two hours.', note: 'Video meetings require initial setup.', href: '/product/meeting', action: 'Explore meetings', secondaryHref: 'https://m.venmail.io/signing', secondaryAction: 'Sign a document' },
   { number: '02', icon: Table2, title: 'Documents, spreadsheets & surveys.', detail: 'Draft documents, work together on spreadsheets and create surveys.', note: 'Start a document or survey from Meza when Venia Cloud is connected. Form payments require payment setup.', href: 'https://venia.cloud', action: 'Explore Venia Cloud', external: true },
 ];
 
-export function MailAndMoreHero() {
+export function MailAndMoreHero({ onLocaleChange }) {
   return <section className="overflow-hidden bg-white px-5 pb-8 pt-12 sm:px-6 lg:py-12">
     <div className="mx-auto grid max-w-6xl items-center gap-6 lg:min-h-[510px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-9">
-      <div className="relative z-10 max-w-4xl">
-        <h1 className="text-[clamp(2.4rem,6vw,4.125rem)] font-semibold leading-[1.09] tracking-[-.02em] text-[#212322]">Mail and more.<br /><span className="text-[#bf452b]">Work better.</span></h1>
-        <p className="mt-6 max-w-md text-lg leading-8 text-[#595a59] sm:text-xl">Business email for humans and AI agents.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href={businessSignupUrl('standard')} onClick={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#bf452b] px-6 text-sm font-semibold text-white transition hover:bg-[#802e1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Get started <ArrowUpRight aria-hidden="true" size={16} /></a>
-          <button type="button" onClick={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#dde5ed] bg-white px-6 text-sm font-semibold text-[#212322] transition hover:border-[#a6acb2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Try Meza</button>
-          <a href="#meza-experience" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#dde5ed] bg-white px-6 text-sm font-semibold text-[#212322] transition hover:border-[#a6acb2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700">Explore Venmail</a>
-        </div>
-      </div>
+      <div className="relative z-10"><LocalizedHero signupHref={businessSignupUrl('standard')} onSignup={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} onDemo={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} onLocaleChange={onLocaleChange} /></div>
       <BrandHeroArtwork />
     </div>
   </section>;
 }
 
-export function MezaExperience() {
-  return <section id="meza-experience" className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 md:py-24">
+export function MezaExperience({ copy }) {
+  return <section id="meza-experience" lang={copy.lang} className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 md:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-orange-800">Email and AI</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">Email, AI and your work.</h2><p className="mt-5 max-w-md text-lg font-semibold leading-7 text-[#241b18]">Superhuman meets business work</p><p className="mt-3 text-base leading-7 text-[#66564d]">Read, draft and follow up with Meza.</p><ul className="mt-7 space-y-3 border-t border-[#eadfd7] pt-5 text-sm text-[#66564d]"><li><strong className="text-[#241b18]">Your business. Your domain.</strong> Professional email at your domain.</li><li><strong className="text-[#241b18]">Sending health.</strong> SPF and DKIM setup for your domain.</li><li><strong className="text-[#241b18]">Keep conversations moving.</strong> Follow-up suggestions and conversation insights.</li></ul><a href="/product/mail" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Explore business email ↗</a></div>
+      <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-orange-800">{copy.mezaLabel}</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.mezaHeading}</h2><p className="mt-5 text-base leading-7 text-[#66564d]">{copy.mezaDescription}</p><ul className="mt-7 space-y-3 border-t border-[#eadfd7] pt-5 text-sm text-[#66564d]"><li>{copy.mezaDomain}</li><li>{copy.mezaDelivery}</li><li>{copy.mezaFollowup}</li></ul><a href="/product/mail" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.mezaExplore} ↗</a></div>
       <div><p className="mb-2 text-sm text-[#76665c]">Example data</p><WorkflowReplay /></div>
     </div>
     <div data-classic-inbox-showcase className="mx-auto mt-16 max-w-6xl border-t border-[#eadfd7] pt-10 sm:mt-20 sm:pt-12">
