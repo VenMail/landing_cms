@@ -1,4 +1,5 @@
 import { homeLocale } from './homeLocale.mjs';
+import { PERSONAL_SIGNUP_URL } from '@/config/pricing.mjs';
 
 export default function LocalizedHero({ locale, signupHref, onSignup, onDemo, demoHref, plansHref = '/pricing' }) {
   const copy = homeLocale[locale];
@@ -14,5 +15,6 @@ export default function LocalizedHero({ locale, signupHref, onSignup, onDemo, de
       <a href={plansHref} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-300 bg-white px-6 text-base font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.plans}</a>
       {signupHref && <a href={signupHref} onClick={onSignup} className="inline-flex min-h-12 items-center justify-center rounded-lg px-5 text-base font-semibold text-orange-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.signup}</a>}
     </div>
+    <a href={PERSONAL_SIGNUP_URL} className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.personalSignup}</a>
   </div>;
 }
