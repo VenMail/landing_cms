@@ -38,6 +38,17 @@ const examples = [
   }],
   "current_page": 1,
   "last_page": 1,
+  "open_insights": {
+    "total_opens": 4,
+    "devices": {
+      "mobile":  { "count": 2, "share_percent": 50 },
+      "tablet":  { "count": 0, "share_percent": 0 },
+      "desktop": { "count": 1, "share_percent": 25 },
+      "unknown": { "count": 1, "share_percent": 25 }
+    },
+    "timezone": "UTC",
+    "peak_hours": [{ "start": "09:00", "end": "10:00", "count": 2 }]
+  },
   "note": "Open events may include image proxies and do not prove a person read the message."
 }` },
 ];
@@ -54,9 +65,9 @@ export default function DevelopersPage() {
     </div></section>
     <section className="bg-white px-5 py-20 sm:px-6"><div className="mx-auto max-w-7xl"><p className="text-xs font-semibold uppercase tracking-[.18em] text-orange-800">Build with Venmail</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-.04em] text-slate-950">From first message to follow-up.</h2><div className="mt-10 grid gap-5 md:grid-cols-3">{[
       [Braces,'Email and agents','Send email and work with inbox threads using scoped agent tokens.'],
-      [ChartNoAxesCombined,'Engagement','Review recorded opens and campaign events. Unique open and click rates are available when attribution is complete.'],
+      [ChartNoAxesCombined,'Engagement','Review recorded opens, device shares and peak opening periods. Unique open and click rates are available when attribution is complete.'],
       [ShieldCheck,'Control and context','Set token scopes, review authentication and manage domains and mailboxes.']
-    ].map(([Icon,title,body]) => <article key={title} className="rounded-2xl border border-[#eadfd7] bg-[#fffbf8] p-7"><Icon className="h-6 w-6 text-orange-700" aria-hidden="true"/><h3 className="mt-5 text-xl font-semibold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{body}</p></article>)}</div><p className="mt-5 max-w-3xl text-sm leading-6 text-slate-600">Open tracking depends on images. Privacy features and proxies can affect reported opens and device information.</p></div></section>
+    ].map(([Icon,title,body]) => <article key={title} className="rounded-2xl border border-[#eadfd7] bg-[#fffbf8] p-7"><Icon className="h-6 w-6 text-orange-700" aria-hidden="true"/><h3 className="mt-5 text-xl font-semibold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{body}</p></article>)}</div><p className="mt-5 max-w-3xl text-sm leading-6 text-slate-600">Device shares and peak hours use recorded open events, including repeats. Privacy features and proxies can affect the results.</p></div></section>
     <section className="border-t border-[#eadfd7] bg-[#fff8f2] px-5 py-20 sm:px-6"><div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-orange-800">Integration paths</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.04em] text-slate-950">The right access for the job.</h2></div><div className="grid gap-4 sm:grid-cols-2"><article className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h3 className="text-lg font-semibold">Agent API</h3><p className="mt-3 text-sm leading-6 text-slate-600">Account-scoped email and campaign operations.</p><a href="https://m.venmail.io/docs/agents" className="mt-5 inline-flex min-h-11 items-center font-semibold text-orange-800 underline underline-offset-4">Agent reference ↗</a></article><article className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h3 className="text-lg font-semibold">Platform Email API</h3><p className="mt-3 text-sm leading-6 text-slate-600">Partner provisioning for workspaces, domains and mailboxes.</p><a href="https://m.venmail.io/platform/api/docs" className="mt-5 inline-flex min-h-11 items-center font-semibold text-orange-800 underline underline-offset-4">Platform reference ↗</a></article></div></div></section>
     <section className="bg-[#10131a] px-5 py-16 text-white sm:px-6"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6"><div><h2 className="text-2xl font-semibold">Build with Venmail.</h2><p className="mt-2 text-sm text-slate-300">Agent tokens and partner API credentials require the appropriate account permissions.</p></div><a href="https://m.venmail.io/docs/agents" className="inline-flex min-h-12 items-center rounded-lg bg-[#ec5b32] px-5 text-sm font-semibold">Explore documentation ↗</a></div></section>
   </DefaultLayout>;
