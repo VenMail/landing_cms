@@ -1,107 +1,63 @@
 import Head from 'next/head';
-import Link from 'next/link';
-import { ArrowUpRight, Bot, Building2, KeyRound } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Braces, ChartNoAxesCombined, ShieldCheck } from 'lucide-react';
 import DefaultLayout from '@/components/layout/DefaultLayout';
 
-const sendMessageExample = `curl -X POST https://m.venmail.io/api/v1/agent/messages \\
-  -H "Authorization: Bearer <token>" \\
-  -H "Accept: application/json" \\
+const examples = [
+  { id: 'send', label: 'Send email', method: 'POST', path: '/api/v1/agent/messages', request: `curl https://m.venmail.io/api/v1/agent/messages \\
+  -X POST \\
+  -H "Authorization: Bearer YOUR_AGENT_TOKEN" \\
   -H "Content-Type: application/json" \\
-  -d '{
-    "to": "maya@acme.example",
-    "subject": "Pricing for 200 units",
-    "body": "Pricing and delivery timing will follow shortly."
-  }'`;
-
-const apiPaths = [
-  {
-    icon: Building2,
-    label: 'Platform Email API',
-    title: 'Provision customer email workspaces',
-    description: 'Partner integrations for workspaces, domains, mailboxes, and credentials.',
-    href: 'https://m.venmail.io/platform/api/docs',
-    action: 'Open Platform reference',
-  },
-  {
-    icon: Bot,
-    label: 'Agent API',
-    title: 'Run account-scoped inbox agents',
-    description: 'Token-scoped operations for email agents and account workflows.',
-    href: 'https://m.venmail.io/docs/agents',
-    action: 'Read Agent API docs',
-  },
+  -H "Accept: application/json" \\
+  -d '{"to":"maya@example.com","subject":"Your order","body":"Your order is ready."}'`, response: `{
+  "success": true,
+  "status": "sent",
+  "held_for_review": false,
+  "mail": { "id": "53-12345" },
+  "message": "Mail sent successfully"
+}` },
+  { id: 'read', label: 'Read a thread', method: 'GET', path: '/api/v1/agent/threads/{id}', request: `curl https://m.venmail.io/api/v1/agent/threads/53-12345 \\
+  -H "Authorization: Bearer YOUR_AGENT_TOKEN" \\
+  -H "Accept: application/json"`, response: `{
+  "data": {
+    "id": "53-12345",
+    "subject": "Your order",
+    "is_outgoing": true,
+    "first_opened_at": "2026-12-05T09:15:00.000000Z",
+    "open_count": 1,
+    "messages": []
+  }
+}` },
+  { id: 'engagement', label: 'Campaign opens', method: 'GET', path: '/api/v1/agent/campaigns/{id}/engagement', request: `curl 'https://m.venmail.io/api/v1/agent/campaigns/42/engagement?min_opens=1' \\
+  -H "Authorization: Bearer YOUR_AGENT_TOKEN" \\
+  -H "Accept: application/json"`, response: `{
+  "data": [{
+    "email": "maya@example.com",
+    "open_events": 2,
+    "last_open_at": "2026-12-05 09:15:00"
+  }],
+  "current_page": 1,
+  "last_page": 1,
+  "note": "Open events may include image proxies and do not prove a person read the message."
+}` },
 ];
 
 export default function DevelopersPage() {
-  return (
-    <DefaultLayout>
-      <Head>
-        <title>Developers — Venmail</title>
-        <meta name="description" key="description" content="Venmail APIs for email workspace provisioning and account-scoped agent operations." />
-      </Head>
-
-      <section className="bg-slate-950 py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <p className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-orange-300">Developers</p>
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div>
-              <h1 className="max-w-2xl text-5xl font-semibold tracking-tight sm:text-6xl">Email infrastructure with clear boundaries.</h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">Choose the API that matches the work: partner provisioning for customer workspaces or token-scoped operations for inbox agents.</p>
-              <a href="https://m.venmail.io/platform/api/docs" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200">
-                Explore Platform API
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/30">
-              <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-                <div className="flex items-center gap-2 text-sm text-slate-300">
-                  <KeyRound className="h-4 w-4 text-orange-300" aria-hidden="true" />
-                  Agent API
-                </div>
-                <span className="rounded-full bg-orange-300/10 px-3 py-1 text-xs font-medium text-orange-200">POST</span>
-              </div>
-              <pre className="overflow-x-auto p-5 text-sm leading-7 text-slate-200 sm:p-7"><code>{sendMessageExample}</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700">Choose an API</p>
-            <h2 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950">Two integration paths.</h2>
-          </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {apiPaths.map(({ icon: Icon, label, title, description, href, action }) => (
-              <article key={label} className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-7">
-                <Icon className="h-7 w-7 text-primary-700" aria-hidden="true" />
-                <p className="mt-7 text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">{label}</p>
-                <h3 className="mt-3 text-2xl font-semibold text-slate-950">{title}</h3>
-                <p className="mt-4 flex-1 text-base leading-7 text-slate-600">{description}</p>
-                <a href={href} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 font-semibold text-primary-700 hover:text-primary-800">
-                  {action}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-100 py-16">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <div>
-            <h2 className="text-2xl font-semibold text-slate-950">Platform credentials</h2>
-            <p className="mt-2 text-slate-600">Platform API credentials are issued from the partner dashboard.</p>
-          </div>
-          <Link href="/resources/partner" className="inline-flex items-center gap-2 font-semibold text-primary-700 hover:text-primary-800">
-            Partner program
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-    </DefaultLayout>
-  );
+  const [selected, setSelected] = useState('send');
+  const example = examples.find(item => item.id === selected);
+  const [copyStatus, setCopyStatus] = useState('');
+  const copyRequest = async () => { try { await navigator.clipboard.writeText(example.request); setCopyStatus('Copied'); } catch { setCopyStatus('Select and copy the request'); } };
+  return <DefaultLayout><Head><title>Developers — Venmail</title><meta name="description" key="description" content="Build with Venmail's email and agent APIs. Explore requests, responses, and email engagement." /></Head>
+    <section className="overflow-hidden bg-[#10131a] px-5 pb-20 pt-20 text-white sm:px-6 sm:pt-28"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-16">
+      <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-orange-300">Venmail for developers</p><h1 className="mt-6 max-w-xl text-5xl font-semibold leading-[1.05] tracking-[-.045em] sm:text-6xl">Email that works with your code.</h1><p className="mt-6 max-w-lg text-lg leading-8 text-slate-300">Send messages, build inbox workflows and understand engagement with Venmail APIs.</p><div className="mt-8 flex flex-wrap gap-3"><a href="https://m.venmail.io/docs/agents" className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#ec5b32] px-5 text-sm font-semibold text-white hover:bg-[#ca4726]">Read agent docs <ArrowUpRight size={16} aria-hidden="true" /></a><a href="https://m.venmail.io/platform/api/docs" className="inline-flex min-h-12 items-center rounded-lg border border-slate-600 px-5 text-sm font-semibold text-white hover:bg-slate-800">Platform API</a></div></div>
+      <div className="overflow-hidden rounded-2xl border border-slate-700/80 bg-[#191e29] shadow-2xl shadow-black/30"><div className="border-b border-slate-700 px-5 py-4"><div className="flex flex-wrap gap-1" role="group" aria-label="API examples">{examples.map(item => <button key={item.id} type="button" aria-pressed={item.id===selected} onClick={() => {setSelected(item.id);setCopyStatus('');}} className={`min-h-10 rounded-lg px-3 text-sm font-medium ${item.id===selected?'bg-white text-slate-950':'text-slate-300 hover:bg-slate-700'}`}>{item.label}</button>)}</div></div><div className="flex items-center justify-between gap-3 border-b border-slate-700 px-5 py-3 text-xs"><span className="min-w-0 truncate font-mono text-slate-300"><span className="mr-2 font-semibold text-orange-300">{example.method}</span>{example.path}</span><button type="button" onClick={copyRequest} className="min-h-10 shrink-0 rounded px-2 font-semibold text-slate-200 hover:bg-slate-700">{copyStatus || 'Copy request'}</button></div><pre className="overflow-x-auto p-5 text-xs leading-6 text-slate-100 sm:text-sm"><code>{example.request}</code></pre><div className="border-t border-slate-700 bg-[#121720] px-5 py-4"><p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Example response · excerpt</p><pre className="mt-2 overflow-x-auto text-xs leading-6 text-emerald-200"><code>{example.response}</code></pre></div></div>
+    </div></section>
+    <section className="bg-white px-5 py-20 sm:px-6"><div className="mx-auto max-w-7xl"><p className="text-xs font-semibold uppercase tracking-[.18em] text-orange-800">Build with Venmail</p><h2 className="mt-4 max-w-2xl text-4xl font-semibold tracking-[-.04em] text-slate-950">From first message to follow-up.</h2><div className="mt-10 grid gap-5 md:grid-cols-3">{[
+      [Braces,'Email and agents','Send email and work with inbox threads using scoped agent tokens.'],
+      [ChartNoAxesCombined,'Engagement','Review recorded opens and campaign events. Unique open and click rates are available when attribution is complete.'],
+      [ShieldCheck,'Control and context','Set token scopes, review authentication and manage domains and mailboxes.']
+    ].map(([Icon,title,body]) => <article key={title} className="rounded-2xl border border-[#eadfd7] bg-[#fffbf8] p-7"><Icon className="h-6 w-6 text-orange-700" aria-hidden="true"/><h3 className="mt-5 text-xl font-semibold text-slate-950">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{body}</p></article>)}</div><p className="mt-5 max-w-3xl text-sm leading-6 text-slate-600">Open tracking depends on images. Privacy features and proxies can affect reported opens and device information.</p></div></section>
+    <section className="border-t border-[#eadfd7] bg-[#fff8f2] px-5 py-20 sm:px-6"><div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-orange-800">Integration paths</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.04em] text-slate-950">The right access for the job.</h2></div><div className="grid gap-4 sm:grid-cols-2"><article className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h3 className="text-lg font-semibold">Agent API</h3><p className="mt-3 text-sm leading-6 text-slate-600">Account-scoped email and campaign operations.</p><a href="https://m.venmail.io/docs/agents" className="mt-5 inline-flex min-h-11 items-center font-semibold text-orange-800 underline underline-offset-4">Agent reference ↗</a></article><article className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h3 className="text-lg font-semibold">Platform Email API</h3><p className="mt-3 text-sm leading-6 text-slate-600">Partner provisioning for workspaces, domains and mailboxes.</p><a href="https://m.venmail.io/platform/api/docs" className="mt-5 inline-flex min-h-11 items-center font-semibold text-orange-800 underline underline-offset-4">Platform reference ↗</a></article></div></div></section>
+    <section className="bg-[#10131a] px-5 py-16 text-white sm:px-6"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6"><div><h2 className="text-2xl font-semibold">Build with Venmail.</h2><p className="mt-2 text-sm text-slate-300">Agent tokens and partner API credentials require the appropriate account permissions.</p></div><a href="https://m.venmail.io/docs/agents" className="inline-flex min-h-12 items-center rounded-lg bg-[#ec5b32] px-5 text-sm font-semibold">Explore documentation ↗</a></div></section>
+  </DefaultLayout>;
 }
