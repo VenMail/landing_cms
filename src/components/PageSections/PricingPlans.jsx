@@ -1,4 +1,5 @@
 import { BsCheck2 } from 'react-icons/bs';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { getContactMailtoHref } from '@/config/contact';
 import { PERSONAL_SIGNUP_URL, PLANS, businessSignupUrl, formatNgn, formatUsd, getOffer, signupUrl, USD_TO_NGN } from '@/config/pricing.mjs';
 import useNigeriaMarket from '@/hooks/useNigeriaMarket';
@@ -16,10 +17,24 @@ function Price({ plan, isNigeria }) {
   </>;
 }
 
+export function FreeMailboxOffer() {
+  const link = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700';
+  return <section aria-labelledby="free-mailbox-heading" className="mx-auto mt-12 grid max-w-6xl items-center gap-8 border-y border-[#eaded5] py-10 sm:py-14 md:grid-cols-2 md:gap-12 lg:gap-20">
+      <div className="max-w-2xl">
+        <p className="text-xs font-bold uppercase tracking-[.16em] text-orange-800">Free mailbox · Claim by 12 January 2027</p>
+        <h2 id="free-mailbox-heading" className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-[#241b18] sm:text-5xl">Your address.<br /><span className="text-orange-700">Your assistant.</span></h2>
+        <p className="mt-5 max-w-md text-base leading-7 text-[#6b5c53]">A free @venia.cloud email address for you or your agent, with 200 MB of storage.</p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row"><a href={PERSONAL_SIGNUP_URL} className={`${link} bg-[#bf452b] text-white hover:bg-[#802e1d]`}>Personal account <ArrowUpRight aria-hidden="true" size={16} /></a><a href={signupUrl('assistant')} className={`${link} border border-[#d8c6b9] bg-white text-[#35251e] hover:bg-[#fff8f2]`}>Agent account <ArrowUpRight aria-hidden="true" size={16} /></a></div>
+      </div>
+      <div aria-hidden="true" className="rounded-[2rem] bg-[#fff6ef] p-5 sm:p-8"><div className="rounded-2xl border border-[#eadfd7] bg-white p-6 shadow-[0_12px_36px_rgba(79,43,26,.06)] sm:p-8"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fff1e6] text-[#b93e1b]"><Mail size={22} /></span><p className="mt-6 text-xs font-semibold uppercase tracking-[.12em] text-[#9d897c]">Your email</p><p className="mt-2 break-all text-xl font-semibold tracking-tight text-[#302620] sm:text-2xl">yourname<span className="text-[#b9441f]">@venia.cloud</span></p><div className="mt-6 flex items-center justify-between border-t border-[#f1e8e1] pt-4 text-sm"><span className="font-medium text-[#6b5c53]">Personal or agent</span><span className="rounded-full bg-[#fff1e6] px-3 py-1 font-semibold text-[#9d3517]">200 MB · Free</span></div></div></div>
+  </section>;
+}
+
 export default function PricingPlans({ comparison = false }) {
   const isNigeria = useNigeriaMarket();
 
   return <>
+    {!comparison && <FreeMailboxOffer />}
     <div className="my-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
       {PLANS.map(plan => <article key={plan.id} className={`flex flex-col rounded-2xl border p-7 ${plan.featured ? 'border-[#cf765b] bg-[#fff8f2] shadow-sm' : 'border-[#eadfd7] bg-white'}`}>
         <h3 id={`plan-${plan.id}`} className="text-sm font-semibold uppercase tracking-wide text-[#241b18]">{plan.name}</h3>
@@ -35,11 +50,6 @@ export default function PricingPlans({ comparison = false }) {
       </article>)}
     </div>
 
-    <section aria-labelledby="free-mailbox-heading" className="mx-auto mb-10 flex max-w-6xl flex-col gap-5 rounded-2xl border border-[#eadfd7] bg-[#fff8f2] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-      <div><p className="inline-flex rounded-full bg-[#fbe4d8] px-3 py-1 text-xs font-semibold text-[#9d3517]">Limited-time offer · Claim by 12 January 2027</p><h2 id="free-mailbox-heading" className="mt-3 text-2xl font-semibold tracking-tight text-[#241b18]">A free @venia.cloud mailbox</h2><p className="mt-2 text-sm leading-6 text-[#66564d]">200 MB for you or your agent.</p></div>
-      <div className="flex flex-wrap gap-3"><a href={PERSONAL_SIGNUP_URL} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#bf452b] px-5 text-sm font-semibold text-white hover:bg-[#802e1d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Create personal account</a><a href={signupUrl('assistant')} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#d8c6b9] bg-white px-5 text-sm font-semibold text-[#35251e] hover:bg-[#fff3e9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">Create agent account</a></div>
-    </section>
-    <p className="mx-auto max-w-3xl text-sm leading-6 text-gray-700">DISRUPTIVE or an eligible referral: 20% off the first billing period. Annual Business normally receives 15% off; only the larger discount applies. Renewals use regular plan pricing and any applicable annual discount. Up to 20 paid referrals per user; offers cannot be combined.</p>
     <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-gray-700">Shared credits cover eligible services. Campaigns use one credit per 50 recipients; meetings use one credit per 30 room minutes after any included allowance. Credits used for one service are unavailable for another.</p>
 
     {comparison && <div className="mb-16 mt-12 overflow-x-auto">

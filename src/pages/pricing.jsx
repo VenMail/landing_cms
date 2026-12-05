@@ -1,6 +1,6 @@
 import DefaultLayout from '@/components/layout/DefaultLayout';
 import FAQs from '@/components/PageSections/FAQs';
-import PricingPlans from '@/components/PageSections/PricingPlans';
+import PricingPlans, { FreeMailboxOffer } from '@/components/PageSections/PricingPlans';
 import PricingExitOffer from '@/components/PricingExitOffer';
 import PlanCalculator from '@/components/PlanCalculator';
 
@@ -13,6 +13,7 @@ export default function Pricing() {
           <h1 className="mt-2 max-w-4xl mx-auto text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-7xl">Pricing that grows with your business.</h1>
           <p className="mt-4 text-base text-gray-600 max-w-3xl mx-auto">Professional email for your team, with pooled storage and shared credits.</p>
         </div>
+        <FreeMailboxOffer />
         <PlanCalculator />
         <PricingPlans comparison />
       </div>

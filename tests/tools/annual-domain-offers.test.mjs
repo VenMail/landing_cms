@@ -19,12 +19,9 @@ test('plans disclose one free .work registration for the first year and renewal 
   }
 });
 
-test('pricing copy explains first-period discount terms without unverified parking claims', async () => {
+test('pricing copy excludes the retired discount promotion and unverified parking claims', async () => {
   const copy = await pricingCopy();
-  assert.match(copy, /DISRUPTIVE/);
-  assert.match(copy, /referral/i);
-  assert.match(copy, /first (?:billing )?period/i);
+  assert.doesNotMatch(copy, /DISRUPTIVE/);
   assert.doesNotMatch(copy, /domain parking included/i);
   assert.equal(getOffer('standard', 'monthly').amount, 5);
 });
-
