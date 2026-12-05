@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { homeLocale } from '@/components/home/homeLocale.mjs';
+import { useEffect, useState } from 'react';
+import { homeLocale, suggestHomeLocale, validHomeLocale } from '@/components/home/homeLocale.mjs';
 import { ArrowUpRight } from 'lucide-react';
 import MailFirstFooter from '@/components/home/MailFirstFooter';
 import { SharedInboxScene } from '@/components/home/SharedInboxScene';
@@ -15,11 +15,23 @@ import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, business
 export default function Home() {
   const [locale, setLocale] = useState('en');
   const copy = homeLocale[locale];
+  useEffect(() => {
+    let saved = null;
+    try { saved = validHomeLocale(localStorage.getItem('venmail.home.market-language')); } catch { /* Storage is optional. */ }
+    setLocale(saved || suggestHomeLocale(Array.from(navigator.languages || [navigator.language])) || 'en');
+  }, []);
+  const selectLocale = event => {
+    const selected = validHomeLocale(event.target.value);
+    if (!selected) return;
+    setLocale(selected);
+    try { localStorage.setItem('venmail.home.market-language', selected); } catch { /* Preference lasts for this visit. */ }
+  };
+  const languageControl = <label className="relative inline-flex h-11 items-center rounded-lg border border-[#eadfd7] bg-white text-[#5f6368]"><span className="sr-only">{copy.marketLabel}</span><select aria-label={copy.marketLabel} value={locale} onChange={selectLocale} className="h-11 w-[4.6rem] cursor-pointer rounded-lg bg-transparent pl-2 pr-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700"><option value="en">EN</option><option value="en-IN">EN-IN</option><option value="hi-IN">हिन्दी</option><option value="pt-BR">PT-BR</option></select></label>;
   const plans = PLANS.filter(plan => ['standard', 'business'].includes(plan.id));
   return <div className="marketing-home bg-white text-[#202124]">
-    <MailFirstHeader />
+    <MailFirstHeader languageControl={languageControl} />
     <main id="main-content">
-      <MailAndMoreHero onLocaleChange={setLocale} />
+      <MailAndMoreHero locale={locale} />
       <CustomerTrustStrip {...customerTrust} />
       <TrustStrip />
       <MezaExperience copy={copy} />

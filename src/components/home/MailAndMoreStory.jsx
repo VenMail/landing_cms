@@ -14,10 +14,10 @@ const stories = [
   { number: '02', icon: Table2, title: 'Documents, spreadsheets & surveys.', detail: 'Draft documents, work together on spreadsheets and create surveys.', note: 'Start a document or survey from Meza when Venia Cloud is connected. Form payments require payment setup.', href: 'https://venia.cloud', action: 'Explore Venia Cloud', external: true },
 ];
 
-export function MailAndMoreHero({ onLocaleChange }) {
+export function MailAndMoreHero({ locale }) {
   return <section className="overflow-hidden bg-white px-5 pb-8 pt-12 sm:px-6 lg:py-12">
     <div className="mx-auto grid max-w-6xl items-center gap-6 lg:min-h-[510px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-9">
-      <div className="relative z-10"><LocalizedHero signupHref={businessSignupUrl('standard')} onSignup={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} onDemo={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} onLocaleChange={onLocaleChange} /></div>
+      <div className="relative z-10"><LocalizedHero locale={locale} signupHref={businessSignupUrl('standard')} onSignup={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} onDemo={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} /></div>
       <BrandHeroArtwork />
     </div>
   </section>;

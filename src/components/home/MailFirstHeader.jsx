@@ -13,7 +13,7 @@ const groups = [
 ];
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700';
-export default function MailFirstHeader() {
+export default function MailFirstHeader({ languageControl }) {
   const mobileMenuRef = useRef(null);
   const closeOnEscape = (event) => {
     if (event.key !== 'Escape') return;
@@ -33,7 +33,9 @@ export default function MailFirstHeader() {
       </div>
       <div className="hidden items-center gap-3 sm:flex"><a href={`${SIGNUP_ORIGIN}/login`} className={`flex h-11 items-center px-2 text-sm font-medium text-[#5f6368] ${focus}`}>Sign in</a><a href={businessSignupUrl('standard')} onClick={() => trackCTAClick('homepage_header', 'mail_first', 'homepage_mail_first')} className={`inline-flex h-11 items-center justify-center rounded-lg bg-[#bf452b] px-5 text-sm font-semibold text-white hover:bg-[#802e1d] ${focus}`}>Get started</a></div>
       <a href={businessSignupUrl('standard')} onClick={() => trackCTAClick('homepage_mobile_header', 'mail_first', 'homepage_mail_first')} className={`inline-flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-[#bf452b] px-3 text-sm font-semibold text-white hover:bg-[#802e1d] sm:hidden ${focus}`}>Get started</a>
+      <div className="hidden sm:block">{languageControl}</div>
       <details ref={mobileMenuRef} className="relative lg:hidden"><summary className={`flex h-11 cursor-pointer list-none items-center rounded-lg border border-[#dadce0] px-3 text-sm font-medium text-[#202124] ${focus}`}>Menu</summary><div className="absolute right-0 mt-2 max-h-[calc(100vh-6rem)] w-[min(19rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-[#eadfd7] bg-white p-3 shadow-xl">
+        {languageControl && <div className="px-3 py-2 sm:hidden">{languageControl}</div>}
         {groups.map(group => <details key={group.label} className="border-b border-[#f2e8e1]"><summary className={`cursor-pointer list-none px-3 py-3 text-sm font-semibold text-[#302620] ${focus}`}>{group.label} <span aria-hidden="true">⌄</span></summary><div className="pb-2">{group.links.map(([label,href]) => <a key={`${label}-${href}`} href={href} onClick={() => closeDetailsMenu(mobileMenuRef.current)} className={`flex min-h-10 items-center px-4 text-sm text-[#5f6368] hover:bg-[#fff4eb] ${focus}`}>{label}</a>)}</div></details>)}
         <a href="/pricing" onClick={() => closeDetailsMenu(mobileMenuRef.current)} className={`flex min-h-11 items-center px-3 text-sm font-semibold ${focus}`}>Pricing</a><a href={`${SIGNUP_ORIGIN}/login`} onClick={() => closeDetailsMenu(mobileMenuRef.current)} className={`flex min-h-11 items-center px-3 text-sm font-medium text-[#5f6368] ${focus}`}>Sign in</a>
       </div></details>

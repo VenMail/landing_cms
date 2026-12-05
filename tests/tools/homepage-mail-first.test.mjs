@@ -14,7 +14,7 @@ test('the homepage follows the agreed experience-led flow', async () => {
     assert.ok(position > cursor, `${name} follows the preceding section`);
     cursor = position;
   }
-  assert.match(homepage, /<MailFirstHeader \/>/);
+  assert.match(homepage, /<MailFirstHeader languageControl=\{languageControl\} \/>/);
   assert.match(homepage, /<MailFirstFooter \/>/);
 });
 
