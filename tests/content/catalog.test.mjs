@@ -77,7 +77,7 @@ test("every article is actionable rather than a keyword shell", () => {
 
 test("dates stay in metadata but are not rendered visibly", async () => {
   const card = await readFile(new URL("../../src/components/blog/ArticleCard.jsx", import.meta.url), "utf8");
-  const page = await readFile(new URL("../../src/components/blog/ArticlePage.jsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../../src/components/blog/BlogArticleView.jsx", import.meta.url), "utf8");
   assert.ok(!card.includes("article.updatedAt"));
   assert.ok(!card.includes("article.publishedAt"));
   assert.ok(!page.includes("formatDate"));
@@ -88,7 +88,7 @@ test("dates stay in metadata but are not rendered visibly", async () => {
 });
 
 test("article headers do not display reviewer attribution", async () => {
-  const page = await readFile(new URL("../../src/components/blog/ArticlePage.jsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../../src/components/blog/BlogArticleView.jsx", import.meta.url), "utf8");
   assert.ok(!page.includes("Reviewed by"));
   assert.ok(!page.includes("article.reviewer"));
 });

@@ -61,7 +61,7 @@ export function rewriteRegistrationHref(href) {
   }
 }
 
-function addLandingAttribution(response, method) {
+export function addLandingAttribution(response, method) {
   if (method === 'HEAD' || !response.headers.get('content-type')?.toLowerCase().startsWith('text/html') || typeof HTMLRewriter !== 'function') return response;
 
   return new HTMLRewriter().on('a[href]', {

@@ -49,3 +49,11 @@ next-env.d.ts
 # Build-generated blog discovery assets
 /public/blog/llms.txt
 /public/blog/routes.json
+
+# Combined Worker build and local EmDash state
+/.wrangler/
+/apps/emdash/node_modules/
+/apps/emdash/.astro/
+/apps/emdash/.emdash/
+/apps/emdash/.wrangler/
+/apps/emdash/dist/

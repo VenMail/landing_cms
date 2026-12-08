@@ -1,0 +1,35 @@
+---
+import { analyticsBootstrap, analyticsScriptUrl } from "../../../../src/config/analytics.mjs";
+import MailFirstHeader from "../../../../src/components/home/MailFirstHeader.jsx";
+import MailFirstFooter from "../../../../src/components/home/MailFirstFooter.jsx";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="VenMail LLC" />
+    <meta name="theme-color" content="#ea580c" />
+    <meta property="og:site_name" content="Venmail" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/_venmail/landing-blog.css" />
+    <slot name="head" />
+  </head>
+  <body class="antialiased flex flex-col min-h-screen">
+    <MailFirstHeader client:load languageControl={null} />
+    <main id="main-content" class="flex-grow"><slot /></main>
+    <MailFirstFooter />
+    {Astro.url.hostname === "venmail.io" && (
+      <>
+        <script is:inline async src={analyticsScriptUrl}></script>
+        <script is:inline set:html={analyticsBootstrap}></script>
+      </>
+    )}
+    <script is:inline>
+      document.querySelector("[data-blog-topic]")?.addEventListener("change", (event) => {
+        const topic = event.currentTarget.value;
+        window.location.assign(topic ? `/blog/topic/${encodeURIComponent(topic)}` : "/blog");
+      });
+    </script>
+  </body>
+</html>

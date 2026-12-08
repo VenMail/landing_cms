@@ -6,6 +6,7 @@ Disallow: /api/
 Disallow: /preview/
 Disallow: /internal/
 Disallow: /_emdash/
+Allow: /_emdash/api/media/file/
 
 # Named search groups carry the same exclusions as the default group.
 User-agent: OAI-SearchBot
@@ -18,6 +19,7 @@ Disallow: /api/
 Disallow: /preview/
 Disallow: /internal/
 Disallow: /_emdash/
+Allow: /_emdash/api/media/file/
 
 # Venmail currently opts out of model-training crawl while keeping search discovery open.
 User-agent: GPTBot
