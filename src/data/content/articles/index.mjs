@@ -14,6 +14,9 @@ import professionalEmailHosting from "./professional-email-hosting-comparison.mj
 import businessEmailPricing from "./business-email-pricing-guide.mjs";
 import emailDomainSendiri from "./email-domain-sendiri-indonesia.mjs";
 import googleWorkspaceAI from "./google-workspace-alternatives-ai-email-writing.mjs";
+import customDomainSharedInbox from "./custom-domain-email-shared-inbox.mjs";
+import professionalEmailESignVideo from "./professional-email-esignature-video-meetings.mjs";
+import microsoft365Alternatives from "./microsoft-365-alternatives-shared-inbox-calendar.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -36,6 +39,9 @@ const originalBodies = {
   "business-email-pricing-guide": businessEmailPricing,
   "email-domain-sendiri-indonesia": emailDomainSendiri,
   "google-workspace-alternatives-ai-email-writing": googleWorkspaceAI,
+  "custom-domain-email-shared-inbox": customDomainSharedInbox,
+  "professional-email-esignature-video-meetings": professionalEmailESignVideo,
+  "microsoft-365-alternatives-shared-inbox-calendar": microsoft365Alternatives,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));

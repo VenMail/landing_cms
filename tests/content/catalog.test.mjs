@@ -9,12 +9,12 @@ import {
 } from "../../src/data/content/catalog.mjs";
 import { validateCatalog } from "../../src/data/content/validate.mjs";
 
-test("catalog exposes 88 useful article records", () => {
+test("catalog exposes 91 useful article records", () => {
   const all = getAllOpportunities();
-  assert.equal(all.length, 88);
-  assert.equal(getPublishedArticles().length, 88);
+  assert.equal(all.length, 91);
+  assert.equal(getPublishedArticles().length, 91);
   assert.equal(all.filter((item) => item.status === "brief").length, 0);
-  assert.equal(new Set(all.map((item) => item.slug)).size, 88);
+  assert.equal(new Set(all.map((item) => item.slug)).size, 91);
 });
 
 test("only completed work is publicly addressable", () => {

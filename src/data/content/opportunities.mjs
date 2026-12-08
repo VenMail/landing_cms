@@ -56,6 +56,9 @@ const clusters = [
       ["yandex-360-alternatives-business", "Yandex 360 alternatives for business email", "yandex 360 alternative for business", "Evaluate region, support, migration and collaboration trade-offs."],
       ["fastmail-proton-vs-venmail", "Fastmail vs Proton Mail vs Venmail for custom domains", "fastmail proton mail alternative", "Choose between privacy, polished personal email and multi-domain administration."],
       ["google-workspace-alternatives-ai-email-writing", "Google Workspace alternatives for AI email writing and follow-up", "google workspace alternative for ai email writing", "Compare AI drafting and follow-up features across providers without paying for a full office suite."],
+      ["custom-domain-email-shared-inbox", "Custom domain email with a shared team inbox for customer support", "custom domain email shared inbox", "Compare providers that offer both domain-based addresses and shared inbox assignment for support teams."],
+      ["professional-email-esignature-video-meetings", "Business email with built-in e-signatures and video meetings for professional services", "business email e-signatures video meetings professional services", "Compare providers that bundle custom-domain mail with meeting and contract-signing features."],
+      ["microsoft-365-alternatives-shared-inbox-calendar", "Microsoft 365 alternatives with shared inbox, calendar and document editor", "microsoft 365 alternatives shared inbox calendar", "Compare providers that bundle custom-domain mail with calendar and document editing features."],
     ],
   },
   {

@@ -1,0 +1,30 @@
+export default Object.freeze([
+  { type: "paragraph", text: "The right platform for a support team needs both a domain you control and a shared inbox where conversations can be assigned. Google Workspace, Microsoft 365, Zoho Mail, Fastmail and Venmail all support custom domains, but only some include shared inbox assignment on plans small teams can afford. Venmail offers business email on your own domain with a shared team inbox, and it is one option among several—not the only answer." , sourceIds: ["cloudflare-email-dns", "dmarc-org"] },
+  { type: "heading", level: 2, id: "direct-answer", text: "Direct answer" },
+  { type: "paragraph", text: "For a support team that wants custom domain email and a shared inbox to assign conversations, Google Workspace and Microsoft 365 offer shared mailboxes on higher-tier plans, Zoho Mail includes team inbox features on paid plans, Fastmail supports shared folders and delegation, and Venmail provides a shared team inbox with assignment on its business plans. The best choice depends on your team size, budget, and whether you already use one of these providers' other tools." },
+  { type: "heading", level: 2, id: "shared-inbox-why", text: "Why a shared inbox matters for support" },
+  { type: "paragraph", text: "A shared inbox lets multiple team members see the same conversations, assign messages to an owner, add internal notes, and track resolution. Without it, support email lives in one person's mailbox, and when that person is out, customers are left waiting." },
+  { type: "heading", level: 2, id: "domain-control", text: "Custom domain email keeps you in control" },
+  { type: "paragraph", text: "Sending support from support@yourdomain.com instead of a free-mail address builds trust and makes account recovery simpler. It also means you own the address: if you change providers, the address stays with the business." },
+  { type: "heading", level: 2, id: "provider-comparison", text: "Providers compared on shared inbox and custom domains" },
+  { type: "table", caption: "Custom domain email and shared inbox compared", headers: ["Provider", "Shared inbox", "Custom domains", "Best fit", "Watch for"], rows: [
+    ["Google Workspace", "Shared inbox via Google Groups or collaborative inbox", "Supported", "Teams already using Google Workspace", "Shared inbox setup can be complex; per-user pricing rises with headcount"], ["Microsoft 365", "Shared mailboxes in Exchange Online", "Supported", "Teams using Outlook and Office", "Licensing and admin complexity"], ["Zoho Mail", "Team inbox with assignment and tags", "Supported", "Teams using other Zoho apps", "Advanced features need higher plans"], ["Fastmail", "Shared folders and delegation", "Supported", "Small teams prioritising mail", "Shared inbox features are basic compared with dedicated help desks"], ["Venmail", "Shared team inbox with assignment", "Business email on your own domain", "Support teams wanting guided setup and migration", "Not a replacement for a full help-desk platform"] ],
+    sourceIds: ["google-workspace-pricing", "microsoft-365-pricing", "zoho-mail-pricing", "fastmail-pricing", "proton-business"] },
+  { type: "checklist", title: "Questions to ask before choosing", items: ["Can multiple team members see and assign the same conversations?", "Are internal notes visible to the team but not to customers?", "Can you track who owns each message and its resolution status?", "Does the address use a domain you control?", "Is migration support available if you switch providers?"] },
+  { type: "steps", title: "Setting up support email on your domain", items: [
+    { title: "Confirm domain control", text: "Verify you control the domain registrar and DNS before changing any records." },
+    { title: "Create support addresses", text: "Set up support@, help@ or billing@ on your domain before telling customers to switch." },
+    { title: "Configure shared inbox access", text: "Grant team members access, set assignment rules, and agree on who covers which hours." },
+    { title: "Migrate existing conversations", text: "Copy open threads and customer history so nothing is lost during the switch." },
+    { title: "Update public materials", text: "Change websites, invoices and email signatures to the new domain addresses." },
+  ] },
+  { type: "callout", tone: "plain", title: "Venmail's honest fit", text: "Venmail offers custom-domain email with a shared team inbox, guided DNS setup, and migration support. It is built for support teams that want one place to manage customer conversations without buying a full office suite or help-desk platform. If you need advanced SLA tracking, automation rules, or phone integration, a dedicated help-desk tool may be the better fit." },
+  { type: "heading", level: 2, id: "faq", text: "Frequently asked questions" },
+  { type: "checklist", title: "FAQ", items: [
+    "Can I use my own domain with a shared inbox? Yes—all providers compared support custom domains, and all except the lowest Fastmail plan include shared access features.",
+    "Is Venmail the only option? No. Google Workspace, Microsoft 365, Zoho Mail and Fastmail also offer shared inbox features; Venmail is one choice among several.",
+    "Do I need a help-desk platform? Only if you need SLA tracking, automation rules, or phone integration. For email-based support, a shared inbox on your domain is often enough.",
+    "What happens if I switch providers later? You can export mailboxes and DNS records, but plan the migration carefully to avoid losing messages." ],
+  },
+  { type: "paragraph", text: "DNS changes can take minutes or up to 48 hours to propagate. Test from multiple networks and devices before announcing the new support address, and keep the old mailbox accessible for rollback until the new setup is stable." },
+]);
