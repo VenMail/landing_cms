@@ -176,7 +176,7 @@ export default function Solutions() {
             Business workspaces require a paid plan. Free personal accounts use a venia.cloud address.
           </p>
           <a
-            href="https://m.venmail.io/register"
+            href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
             target="_blank"
             className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-gray-900 bg-white hover:bg-gray-100 transition-colors rounded-lg"
           >

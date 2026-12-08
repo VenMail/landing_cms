@@ -35,7 +35,7 @@ export default function FeatureCard({
             {title}
           </h3>
           <p className="mb-6 text-gray-500  leading-[24px]">{description}</p>
-          <a href={`${SIGNUP_ORIGIN}/register`} target="_blank" rel="noopener noreferrer" className="text-base font-semibold cursor-pointer text-primary-600">
+          <a href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`} target="_blank" rel="noopener noreferrer" className="text-base font-semibold cursor-pointer text-primary-600">
             Get started
           </a>
         </div>

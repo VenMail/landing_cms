@@ -43,7 +43,8 @@ function ContactUs() {
           <div className="max-w-3xl pt-20 md:pt-28 space-y-6">
             <p className="uppercase tracking-[0.18em] text-xs text-white/60">Contact</p>
             <h1 className="text-4xl md:text-6xl font-semibold leading-tight">Talk to the VenMail team</h1>
-            <p className="text-lg md:text-xl text-white/70 leading-8 min-h-[48px]">{displayText}</p>
+            <p className="text-lg md:text-xl text-white/70 leading-8">Need a quick demo, a clear proposal, or help setting up your company email? Reach out and we'll point you to the right next step.</p>
+            <p className="text-base md:text-lg text-white/60 leading-8 min-h-[48px]">{displayText}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-stretch mt-16">
@@ -54,17 +55,30 @@ function ContactUs() {
               </div>
 
               <div className="space-y-3">
-                <p className="text-sm text-white/60">Prefer email? We'll draft it for you.</p>
-                <a
-                  href={getContactMailtoHref({
-                    cc: "outreach@venmail.io",
-                    subject: "VenMail sales inquiry",
-                    body: "Hi VenMail team,\n\nI'd like to discuss...",
-                  })}
-                  className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full bg-primary-400 text-black font-semibold hover:bg-primary-300 transition transform hover:-translate-y-[1px]"
-                >
-                  Talk to sales
-                </a>
+                <p className="text-sm text-white/60">Choose the fastest path for your team.</p>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={getContactMailtoHref({
+                      cc: "outreach@venmail.io",
+                      subject: "VenMail demo request",
+                      body: "Hi VenMail team,\n\nI'd like a quick demo of Venmail for my team.\n\nTeam size:\nCurrent email provider:\nWhat I want to see:\n",
+                    })}
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full bg-primary-400 text-black font-semibold hover:bg-primary-300 transition transform hover:-translate-y-[1px]"
+                  >
+                    Book a quick demo
+                  </a>
+                  <a
+                    href={getContactMailtoHref({
+                      cc: "outreach@venmail.io",
+                      subject: "VenMail proposal request",
+                      body: "Hi VenMail team,\n\nPlease send a proposal for Venmail.\n\nCompany:\nNumber of mailboxes:\nDomains:\nMigration needed (yes/no):\nTimeline:\n",
+                    })}
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full border border-white/20 bg-white/5 text-white font-semibold hover:bg-white/10 transition"
+                  >
+                    Request a proposal
+                  </a>
+                </div>
+                <p className="text-sm text-white/60">Prefer to email directly? <a href={getContactMailtoHref({ cc: 'outreach@venmail.io', subject: 'VenMail contact request', body: "Hi VenMail team,\n\nI'd like to discuss..." })} className="underline underline-offset-4 text-white/80 hover:text-white">Send us a note</a>.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-white/80">

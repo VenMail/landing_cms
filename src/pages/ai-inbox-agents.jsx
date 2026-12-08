@@ -35,7 +35,7 @@ export default function AiInboxAgents() {
                   Manage AI agents
                 </a>
                 <a
-                  href="https://m.venmail.io/register"
+                  href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackCTAClick('ai_agents_page_register', 'ai_inbox_agents', 'ai_inbox_agents_page')}

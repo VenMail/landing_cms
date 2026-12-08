@@ -291,7 +291,7 @@ const ExitIntentPopup = () => {
             </div>
             <div className="space-y-3">
               <a
-                href={`${SIGNUP_ORIGIN}/register`}
+                href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
                 target="_blank"
                 className="block w-full bg-gradient-to-r from-black to-gray-800 text-white py-4 rounded-2xl hover:from-gray-800 hover:to-black font-semibold text-lg transition-all transform hover:scale-[1.02] shadow-lg"
               >

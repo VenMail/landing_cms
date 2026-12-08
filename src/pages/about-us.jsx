@@ -35,7 +35,7 @@ export default function AboutUs() {
                 Explore Careers
               </a>
               <a
-                href="https://m.venmail.io/register"
+                href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-white bg-black hover:bg-gray-800 transition-colors"
@@ -180,7 +180,7 @@ export default function AboutUs() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://m.venmail.io/register"
+              href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-black hover:bg-gray-800 transition-colors"

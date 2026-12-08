@@ -3,30 +3,34 @@ import { useRouter } from 'next/router';
 import { PRICING_PREVIEW } from '@/config/pricing.mjs';
 
 const TITLES = {
-  '/': 'Venmail — Mail and More',
-  '/pricing': 'Business Email Plans and Pricing — Venmail',
-  '/product/mail': 'Business Email and AI Assistance — Venmail',
+  '/': 'Custom Domain Email for Business — Venmail',
+  '/pricing': 'Business Email Pricing & Plans — Venmail',
+  '/product/mail': 'Professional Email Hosting on Your Domain — Venmail',
   '/ai-inbox-agents': 'AI Email Agents — Venmail',
   '/resources/partner': 'Email Hosting Partnerships — Venmail',
   '/trust': 'Security and Trust — Venmail',
   '/resources/privacy-policy': 'Privacy and Data Processing — Venmail',
   '/resources/ai-principles': 'AI Processing and User Controls — Venmail',
+  '/contact-us': 'Talk to Venmail — Demo, Proposal or Setup Help',
 };
 export default function SeoDefaults() {
   const { asPath } = useRouter();
   const path = (asPath || '/').split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   const title = TITLES[path] || `${path.split('/').filter(Boolean).pop()?.replaceAll('-', ' ') || 'Business email'} — Venmail`;
   const descriptions = {
-    '/product/mail': 'Business email on your domain with AI-assisted drafting, follow-ups, calendar and contacts.',
+    '/': 'Professional email hosting for your company. Get a custom domain email and company email address your team can use to send, reply, and follow up with confidence.',
+    '/product/mail': 'Professional email hosting on your own domain. Create a company email address, draft with AI, track follow-ups, and manage business email in one place.',
+    '/pricing': 'Compare Venmail business email pricing. See monthly and annual plans for custom domain email, shared storage, and team mailboxes.',
     '/ai-inbox-agents': 'Connect AI agents to business email and workflows with scoped permissions.',
     '/resources/partner': 'Explore Venmail email hosting partnerships and white-label options.',
     '/trust': 'Review Venmail security, privacy and data-processing information.',
+    '/contact-us': 'Get a quick demo, a clear proposal, or help setting up your company email. Talk to Venmail by email, call, or Zoom.',
   };
   const description = descriptions[path] || (path === '/'
-    ? 'Business email, AI assistance, meetings, signatures, campaigns and a collaborative office suite.'
+    ? 'Professional email hosting for your company. Get a custom domain email and company email address your team can use to send, reply, and follow up with confidence.'
     : path === '/pricing'
-      ? 'Compare Venmail paid business email plans and shared storage. Review monthly or annual pricing and choose a plan for your team.'
-      : 'Professional email on your business domain, with calendar, contacts and shared storage. Explore Venmail plans and get help moving your team.');
+      ? 'Compare Venmail business email pricing. See monthly and annual plans for custom domain email, shared storage, and team mailboxes.'
+      : 'Professional email hosting on your business domain, with calendar, contacts and shared storage. Explore Venmail plans and get help moving your team.');
   return <Head>
     <title>{title}</title>
     {PRICING_PREVIEW && <meta name="robots" content="noindex, nofollow" key="robots" />}

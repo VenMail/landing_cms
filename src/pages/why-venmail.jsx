@@ -508,7 +508,7 @@ export default function WhyVenmail() {
                 }}
               >
                 <a
-                  href="https://m.venmail.io/register"
+                  href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -551,7 +551,7 @@ export default function WhyVenmail() {
                   View Pricing
                 </a>
                 <a
-                  href="https://m.venmail.io/register"
+                  href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{

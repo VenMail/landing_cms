@@ -35,7 +35,7 @@ export default function Home() {
       <CustomerTrustStrip {...customerTrust} />
       <TrustStrip />
       <MezaExperience copy={copy} />
-      <WorkspaceExperience />
+      <WorkspaceExperience demoLabel={copy.demo} dismissLabel={locale === 'hi-IN' ? 'डेमो बंद करें' : locale === 'pt-BR' ? 'Fechar demonstração' : 'Dismiss demo'} />
       <MailAndMoreStory />
 
       <section id="opportunities" className="scroll-mt-24 border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">

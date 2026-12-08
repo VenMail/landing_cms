@@ -13,7 +13,7 @@ function SolutionJumbotron({ subheading, title, text }) {
         </p>
         <div className="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
           <a
-            href="https://m.venmail.io/register"
+            href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
             target="_blank"
             className="inline-flex cursor-pointer justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-sm bg-primary-600"
           >

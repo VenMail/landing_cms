@@ -40,7 +40,7 @@ const AiInboxAgentsSection = () => (
             Explore AI Agents
           </a>
           <a
-            href="https://m.venmail.io/register"
+            href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
             onClick={() => trackCTAClick('homepage_ai_agents_register', 'ai_inbox_agents', 'homepage_mail_first')}
             className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#202124] px-6 text-base font-semibold text-[#202124] transition-colors hover:bg-[#202124] hover:text-white focus:outline-none focus:ring-2 focus:ring-orange-700 focus:ring-offset-2 focus:ring-offset-[#f8f9fa]"
           >

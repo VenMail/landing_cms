@@ -162,7 +162,7 @@ const EmailAutomationPage = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href={`${SIGNUP_ORIGIN}/register`}
+                href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
                 target="_blank"
                 className="inline-flex items-center justify-center px-8 py-3 text-base font-medium text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:ring-primary-300 rounded-lg"
               >

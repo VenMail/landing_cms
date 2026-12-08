@@ -27,10 +27,17 @@ export function businessSignupUrl(plan) {
 export function signupUrl(type, plan) {
   const url = new URL(`${SIGNUP_ORIGIN}/register`);
   url.searchParams.set('type', type);
-  if (plan) url.searchParams.set('plan', plan);
+  if (plan) {
+    url.searchParams.set('plan', plan);
+    // Backend preselects from `plan`; `business_plan` mirrors it for flows that key off that name.
+    if (type === 'business') url.searchParams.set('business_plan', plan);
+  }
   url.searchParams.set('signup_source', LANDING_SIGNUP_SOURCE);
   return url.href;
 }
+
+export const DEFAULT_BUSINESS_PLAN = 'business';
+export const BUSINESS_REGISTER_URL = signupUrl('business', DEFAULT_BUSINESS_PLAN);
 
 export function getOffer(plan, billing = 'monthly') {
   const reference = PLANS.find(item => item.id === plan);

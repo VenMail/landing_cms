@@ -128,7 +128,7 @@ const ProductShowcase = () => {
         <div className="text-center mt-12 space-y-3">
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
             <a
-              href="https://m.venmail.io/register"
+              href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-black bg-primary-400 rounded-full shadow-lg hover:bg-primary-300 transition-transform hover:-translate-y-[1px]"

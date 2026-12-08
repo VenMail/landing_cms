@@ -119,7 +119,7 @@ export default function CountUpStats() {
               </div>
             </div>
             <a
-              href="https://m.venmail.io/register"
+              href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-medium text-white bg-black hover:bg-gray-800 transition-colors"

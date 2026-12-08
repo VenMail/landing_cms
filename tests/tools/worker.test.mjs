@@ -72,6 +72,7 @@ test('registration attribution preserves plan intent from literal and HTML-escap
     const rewritten = new URL(rewriteRegistrationHref(href));
     assert.equal(rewritten.searchParams.get('type'), 'business');
     assert.equal(rewritten.searchParams.get('plan'), 'standard');
+    assert.equal(rewritten.searchParams.get('business_plan'), 'standard');
     assert.equal(rewritten.searchParams.get('signup_source'), 'cloudflare_landing');
     assert.equal(rewritten.searchParams.getAll('signup_source').length, 1);
   }
@@ -81,9 +82,21 @@ test('registration attribution overrides prior attribution without changing othe
   const rewritten = new URL(rewriteRegistrationHref('https://m.venmail.io/register?type=business&plan=business&signup_source=campaign&utm_medium=email'));
   assert.equal(rewritten.searchParams.get('type'), 'business');
   assert.equal(rewritten.searchParams.get('plan'), 'business');
+  assert.equal(rewritten.searchParams.get('business_plan'), 'business');
   assert.equal(rewritten.searchParams.get('signup_source'), 'cloudflare_landing');
   assert.equal(rewritten.searchParams.getAll('signup_source').length, 1);
   assert.equal(rewritten.searchParams.get('utm_medium'), 'email');
+});
+
+test('bare and personal register links keep or gain the intended signup type', () => {
+  const bare = new URL(rewriteRegistrationHref('https://m.venmail.io/register'));
+  assert.equal(bare.searchParams.get('type'), 'business');
+  assert.equal(bare.searchParams.get('plan'), 'business');
+  assert.equal(bare.searchParams.get('business_plan'), 'business');
+  assert.equal(bare.searchParams.get('signup_source'), 'cloudflare_landing');
+  const personal = new URL(rewriteRegistrationHref('https://m.venmail.io/register?type=personal'));
+  assert.equal(personal.searchParams.get('type'), 'personal');
+  assert.equal(personal.searchParams.get('plan'), null);
 });
 
 test('registration attribution leaves unrelated and relative links unchanged', () => {

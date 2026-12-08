@@ -54,6 +54,15 @@ export function rewriteRegistrationHref(href) {
   try {
     const target = new URL(decodedHref);
     if (target.origin !== 'https://m.venmail.io' || target.pathname !== '/register') return href;
+    const type = (target.searchParams.get('type') || '').toLowerCase();
+    if (type !== 'personal' && type !== 'assistant') {
+      // Bare/generic register links are business signup intent: preselect the Business plan
+      // (mirrored as plan + business_plan) instead of falling back to the backend default.
+      const plan = (target.searchParams.get('plan') || target.searchParams.get('business_plan') || 'business').toLowerCase();
+      target.searchParams.set('type', 'business');
+      target.searchParams.set('plan', plan);
+      target.searchParams.set('business_plan', plan);
+    }
     target.searchParams.set('signup_source', 'cloudflare_landing');
     return target.href;
   } catch {

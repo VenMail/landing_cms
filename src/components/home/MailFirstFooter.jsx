@@ -1,10 +1,12 @@
 const footerGroups = [
   ['Service', [
     ['Pricing', '/#pricing'],
+    ['Business email pricing', '/pricing'],
     ['Request a quote', '/request-quote'],
   ]],
   ['Products', [
-    ['Mail', '/product/mail'],
+    ['Professional email hosting', '/product/mail'],
+    ['Custom domain email', '/product/mail'],
     ['Calendar', '/product/calendar'],
     ['Meetings', '/product/meeting'],
     ['Documents & signatures', '/product/documents-signatures'],

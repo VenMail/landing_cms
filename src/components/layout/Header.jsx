@@ -455,7 +455,7 @@ export default function Header({
           >
             Login
           </Link>
-          <Link href={`${SIGNUP_ORIGIN}/register`} target="_blank" className="bg-primary-600 text-white fw-bold rounded-none px-3 py-2">
+          <Link href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`} target="_blank" className="bg-primary-600 text-white fw-bold rounded-none px-3 py-2">
             Get started
           </Link>
         </div>
@@ -606,7 +606,7 @@ export default function Header({
                   Login
                 </Link>
                 <Link
-                  href={`${SIGNUP_ORIGIN}/register`}
+                  href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
                   target="_blank"
                   className="w-full bg-primary-600 text-white px-3 py-2.5 text-base/7 font-semibold"
                 >

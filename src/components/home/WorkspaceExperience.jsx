@@ -5,7 +5,7 @@ import { PRICING_PREVIEW } from '@/config/pricing.mjs';
 
 const shownKey = 'venmail_workspace_feedback_shown';
 
-export default function WorkspaceExperience() {
+export default function WorkspaceExperience({ demoLabel = 'Launch demo', dismissLabel = 'Dismiss demo' }) {
   const frame = useRef(null);
   const lastPointer = useRef(null);
   const nonMouseInput = useRef(false);
@@ -35,6 +35,13 @@ export default function WorkspaceExperience() {
 
   useEffect(() => {
     let timer;
+    const heroVisible = () => {
+      const hero = document.querySelector('[data-home-hero]');
+      if (!(hero instanceof HTMLElement)) return false;
+      const rect = hero.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      return visible >= Math.min(rect.height, window.innerHeight) * 0.35;
+    };
     const reset = (event) => {
       clearTimeout(timer);
       if (event?.type === 'mousemove' || ((event?.type === 'pointermove' || event?.type === 'pointerdown') && event.pointerType === 'mouse')) {
@@ -43,12 +50,13 @@ export default function WorkspaceExperience() {
       } else if (event?.type === 'keydown' || event?.type === 'touchstart' || (event?.type === 'pointerdown' && event.pointerType !== 'mouse')) {
         nonMouseInput.current = true;
       }
-      if (document.visibilityState !== 'visible') {
+      if (document.visibilityState !== 'visible' || heroVisible()) {
         setInvitationVisible(false);
         return;
       }
       if (invitationDismissed.current || invitationVisible || workspaceOpen || open) return;
       timer = setTimeout(() => {
+        if (heroVisible()) return;
         const pointer = nonMouseInput.current ? null : lastPointer.current;
         if (!pointer && !nonMouseInput.current && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
         if (pointer) {
@@ -184,10 +192,10 @@ export default function WorkspaceExperience() {
     >
       <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={launchWorkspace} className="group flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full pl-3 pr-1 text-left text-sm font-semibold text-[#34221c] transition-colors hover:bg-[#f7eae0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-800 motion-reduce:transition-none">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" className="shrink-0 text-[#c6431e]"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15Z" fill="currentColor" /></svg>
-        <span className="flex-1 whitespace-nowrap">Try Meza</span>
+        <span className="flex-1 whitespace-nowrap">{demoLabel}</span>
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#b83b17] text-white transition-colors group-hover:bg-[#922d11] motion-reduce:transition-none"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </button>
-      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label="Dismiss Try Meza" className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-xl text-[#72564a] hover:bg-[#f3e5da] hover:text-[#34221c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
+      <button type="button" tabIndex={invitationFading ? -1 : undefined} onClick={() => { invitationDismissed.current = true; setInvitationVisible(false); }} aria-label={dismissLabel} className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-xl text-[#72564a] hover:bg-[#f3e5da] hover:text-[#34221c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">×</button>
     </div>}
     <dialog ref={workspaceDialog} aria-label="Venmail workspace" onCancel={(event) => { event.preventDefault(); exitWorkspace(); }} className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none border-0 bg-white p-0 backdrop:bg-slate-950/60">
       <div className="relative h-full min-h-0">

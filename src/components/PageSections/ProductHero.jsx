@@ -7,7 +7,7 @@ import ProductVisual from "@/components/PageSections/ProductVisual";
 import WorkflowReplay from "@/components/home/WorkflowReplay";
 import { SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 
-export default function ProductHero({subheading, title, description, button1Text, button1Icon, button2Text, image, visual, button1Href = `${SIGNUP_ORIGIN}/register`, button2Href = '/pricing'}) {
+export default function ProductHero({subheading, title, description, button1Text, button1Icon, button2Text, image, visual, button1Href = `${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`, button2Href = '/pricing'}) {
   const showsMailbox = image === '/product/mail.png';
   return (
     <section className="bg-white ">

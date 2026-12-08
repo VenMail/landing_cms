@@ -105,7 +105,7 @@ const AIWorkflowShowcase = () => {
               View Workflows
             </a>
             <a
-              href="https://m.venmail.io/register"
+              href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-4 text-lg font-medium text-gray-700 bg-white border border-gray-300 hover:border-gray-400 transition-all duration-300 rounded-lg"

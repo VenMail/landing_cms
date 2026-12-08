@@ -49,6 +49,9 @@ export function signupWithAttribution(href, search, lang) {
     const value = query.get(key);
     if (value) url.searchParams.set(key, value);
   }
-  if (lang && lang !== 'en') url.searchParams.set('lang', lang);
+  if (lang && lang !== 'en') {
+    url.searchParams.set('lang', lang);
+    if (['pt-BR', 'de'].includes(lang)) url.searchParams.set('landing_language', lang);
+  }
   return url.href;
 }

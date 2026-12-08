@@ -103,7 +103,7 @@ const CinematicHero = () => {
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
             <a
-              href={`${SIGNUP_ORIGIN}/register`}
+              href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-full transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-purple-500/25"
@@ -349,7 +349,7 @@ const TheMissionSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href={`${SIGNUP_ORIGIN}/register`}
+                href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-6 py-3 text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-full transition-all"
@@ -417,7 +417,7 @@ export default function CinematicHome() {
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <a
-              href={`${SIGNUP_ORIGIN}/register`}
+              href={`${SIGNUP_ORIGIN}/register?type=business&plan=business&business_plan=business`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 rounded-full transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-green-500/25"

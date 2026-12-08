@@ -701,7 +701,7 @@ function CinematicVideo() {
             Venmail brings together email, AI, scheduling, and lead generation — all in one place. No switching tabs. No missed follow-ups.
           </p>
           <a
-            href="https://m.venmail.io/register"
+            href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
             target="_blank"
             rel="noopener noreferrer"
             style={{

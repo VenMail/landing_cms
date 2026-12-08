@@ -95,7 +95,7 @@ export default function Help() {
 
   const popularArticles = [
     "How to import emails from Gmail",
-    "Setting up custom domain email",
+    "Setting up custom domain email for your company",
     "Understanding AI email features",
     "Troubleshooting email delivery issues",
     "Managing team permissions"

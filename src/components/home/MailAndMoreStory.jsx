@@ -15,9 +15,9 @@ const stories = [
 ];
 
 export function MailAndMoreHero({ locale }) {
-  return <section className="overflow-hidden bg-white px-5 pb-8 pt-12 sm:px-6 lg:py-12">
+  return <section data-home-hero className="overflow-hidden bg-white px-5 pb-8 pt-12 sm:px-6 lg:py-12">
     <div className="mx-auto grid max-w-6xl items-center gap-6 lg:min-h-[510px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-9">
-      <div className="relative z-10"><LocalizedHero locale={locale} signupHref={businessSignupUrl('standard')} onSignup={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} onDemo={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} /></div>
+      <div className="relative z-10"><LocalizedHero locale={locale} signupHref={businessSignupUrl('business')} onSignup={() => trackCTAClick('homepage_hero', 'mail_more', 'homepage_mail_more')} onDemo={() => { trackCTAClick('homepage_try_workspace', 'mail_more', 'homepage_mail_more'); window.dispatchEvent(new Event('venmail:open-workspace')); }} /></div>
       <BrandHeroArtwork />
     </div>
   </section>;

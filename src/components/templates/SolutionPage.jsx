@@ -81,7 +81,7 @@ export default function SolutionPage({ solution }) {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <a
-                  href="https://m.venmail.io/register"
+                  href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white transition-colors ${colors.button}`}
@@ -157,7 +157,7 @@ export default function SolutionPage({ solution }) {
                 ))}
               </ul>
               <a
-                href="https://m.venmail.io/register"
+                href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center font-medium ${colors.link}`}
@@ -218,7 +218,7 @@ export default function SolutionPage({ solution }) {
             Choose a paid plan for your business domain, or explore a free personal venia.cloud account.
           </p>
           <a
-            href="https://m.venmail.io/register"
+            href="https://m.venmail.io/register?type=business&plan=business&business_plan=business"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-slate-900 bg-white hover:bg-gray-100 transition-colors rounded-lg"
