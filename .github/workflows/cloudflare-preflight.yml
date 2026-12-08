@@ -1,0 +1,80 @@
+name: Check Venmail Cloudflare access
+
+on:
+  push:
+    branches: [codex/emdash-cloudflare-preflight]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect Venmail deployment prerequisites
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          LANDING_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          account = os.environ["CF_ACCOUNT_ID"]
+          token = os.environ["CF_API_TOKEN"]
+          if not account or not token:
+              raise SystemExit("Existing Actions Cloudflare credentials are unavailable.")
+
+          def get(label, path):
+              request = Request("https://api.cloudflare.com/client/v4" + path,
+                                headers={"Authorization": "Bearer " + token})
+              try:
+                  with urlopen(request, timeout=15) as response:
+                      data = json.load(response)
+                  print(f"{label}: HTTP 200")
+                  return data.get("result")
+              except HTTPError as error:
+                  details = json.load(error)
+                  codes = [item.get("code") for item in details.get("errors", [])]
+                  print(f"{label}: HTTP {error.code}, API codes={codes}")
+                  return None
+
+          base = f"/accounts/{account}"
+          zone = get("Venmail zone", f"/zones?name=venmail.io&account.id={account}")
+          if zone:
+              print(f"Venmail zone matches account: {len(zone) == 1}")
+              routes = get("Venmail zone routes", f"/zones/{zone[0]['id']}/workers/routes")
+              if routes is not None:
+                  print("Venmail Worker routes:", [(r["pattern"], r.get("script")) for r in routes
+                        if r["pattern"] in ("venmail.io/*", "www.venmail.io/*")])
+          for worker in ("venmail-worker", "venmail-worker-staging", "venmail-emdash"):
+              deployment = get(f"{worker} deployments", f"{base}/workers/scripts/{worker}/deployments")
+              if deployment and deployment.get("deployments"):
+                  active = deployment["deployments"][0]
+                  print(f"{worker} deployment {active['id']}")
+                  print("Active versions:", [(v.get("version_id"), v.get("percentage")) for v in active.get("versions", [])])
+          dbs = get("D1 inventory", f"{base}/d1/database?per_page=100")
+          if dbs is not None:
+              print("Venmail databases:", [(r["name"], r["uuid"]) for r in dbs if "venmail" in r["name"]])
+          buckets = get("R2 inventory", f"{base}/r2/buckets?per_page=100")
+          if buckets is not None:
+              names = {r["name"] for r in buckets.get("buckets", [])}
+              print("Landing bucket present:", os.environ["LANDING_BUCKET"] in names)
+              print("Venmail CMS buckets:", sorted(r for r in names if "venmail-emdash" in r))
+          namespaces = get("KV inventory", f"{base}/storage/kv/namespaces?per_page=100")
+          if namespaces is not None:
+              print("Venmail session namespaces:", [(r["title"], r["id"]) for r in namespaces
+                    if "venmail" in r["title"] and "session" in r["title"].lower()])
+          subdomain = get("Workers staging host status", f"{base}/workers/subdomain")
+          if subdomain:
+              print("Account has a Workers subdomain:", bool(subdomain.get("subdomain")))
+          access = get("Access applications", f"{base}/access/apps?per_page=100")
+          if access is not None:
+              print("Existing Venmail Access application present:", any(
+                    "venmail.io" in str(r.get("domain", "")) or "venmail.io" in str(r.get("destinations", []))
+                    for r in access))
+          PY
