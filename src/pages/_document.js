@@ -32,19 +32,6 @@ export default function Document() {
         <meta name="google" content="nopagereadaloud" />
         <meta name="renderer" content="webkit" />
         
-        {/* Structured Data */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "VenMail",
-              "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web"
-            })
-          }}
-        />
       </Head>
       <body className="antialiased">
         <Main />

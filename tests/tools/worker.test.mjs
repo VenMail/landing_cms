@@ -125,3 +125,27 @@ test('non-HTML and HEAD responses bypass HTML rewriting', async () => {
     globalThis.HTMLRewriter = original;
   }
 });
+
+test('an active blog manifest keeps unpublished HTML and page data offline', async () => {
+  const bucket = { get: async (key) => {
+    if (key === 'blog/routes.json') return { body: '["/blog/guide","/blog/page/2"]' };
+    if (key === 'blog/unpublished.html' || key === '_next/data/build/blog/unpublished.json') {
+      throw new Error('An unpublished object should not be read');
+    }
+    return env.BUCKET.get(key);
+  } };
+  const current = { BUCKET: bucket };
+  assert.equal((await request('/blog/guide', 'GET', current)).status, 200);
+  for (const pathname of ['/blog/unpublished', '/blog/unpublished.html', '/_next/data/build/blog/unpublished.json']) {
+    const response = await request(pathname, 'GET', current);
+    assert.equal(response.status, 404, pathname);
+    assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+  }
+});
+
+test('preview hosts send an HTML noindex header without blocking a canonical page', async () => {
+  const preview = await worker.fetch(new Request('https://preview.example.com/blog/guide'), env);
+  assert.equal(preview.status, 200);
+  assert.equal(preview.headers.get('x-robots-tag'), 'noindex');
+  assert.equal((await request('/blog/guide')).headers.get('x-robots-tag'), null);
+});

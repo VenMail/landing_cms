@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   build-and-deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: '1'
@@ -25,7 +26,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version-file: .node-version
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
 
@@ -62,6 +63,9 @@ jobs:
 
       - name: Verify exported error page
         run: test -f out/404.html
+
+      - name: Verify blog crawl and discovery
+        run: npm run verify:blog
 
       - name: Verify landing metadata and signup offers
         run: node scripts/verify-landing-export.mjs
@@ -146,7 +150,7 @@ jobs:
             exit 1
           fi
           export CLOUDFLARE_API_TOKEN="$CF_API_TOKEN"
-          wrangler deploy
+          wrangler deploy --config wrangler.toml
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
 

@@ -1,46 +1,23 @@
-## Venmail Landing
+# Venmail Landing
 
-First, run the development server:
+The combined Worker serves the Next.js landing export, the existing guides, and
+EmDash from this repository. Editors publish through `/_emdash/admin/`. CMS
+articles appear on `/blog` without a site rebuild.
+
+With Node 24 installed, start the complete local site:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm ci --prefix apps/emdash
+npm run preview:worker
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the site](http://localhost:8788), [the blog](http://localhost:8788/blog),
+or [EmDash setup](http://localhost:8788/_emdash/admin/setup). Setup creates a
+local passkey account. Wrangler emulates D1, R2, KV, and Durable Objects locally.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+See the [production handoff](docs/production-handoff.md) for the Cloudflare
+connection, first-admin setup, and release commands. GitHub Actions continues to publish the static R2 export from `main` until the
+Cloudflare Worker cutover.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy to Cloudflare
-
-Pushes to `main` run `.github/workflows/deploy.yml`. GitHub Actions tests and builds the static export, syncs `out/` to Cloudflare R2, and deploys the Worker.
-
-Configure these GitHub Actions secrets before deployment:
-
-- `R2_ACCESS_KEY_ID`
-- `R2_SECRET_ACCESS_KEY`
-- `R2_ACCOUNT_ID`
-- `R2_BUCKET`
-- `CF_API_TOKEN`
-
-Set `R2_ENDPOINT` only when the account requires a jurisdiction-specific endpoint. Run the workflow manually with `workflow_dispatch` when needed.
+Run `npm run dev` to work on Next.js pages alone at [localhost:3001](http://localhost:3001).
