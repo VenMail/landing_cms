@@ -2,14 +2,14 @@ name: Deploy to Cloudflare R2
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   build-and-deploy:
-    # Disabled until object drift guards and Worker release identity are reviewed.
-    if: ${{ false }}
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: '1'
