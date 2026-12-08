@@ -8,6 +8,11 @@ import mailgunAlternatives from "./free-mailgun-alternatives.mjs";
 import deliverability from "./email-deliverability-services.mjs";
 import wordpress from "./wordpress-not-sending-email.mjs";
 import whiteLabel from "./white-label-email-marketing-platforms.mjs";
+import customDomainEmail from "./custom-domain-email-small-business.mjs";
+import companyEmailAddress from "./company-email-address-professional.mjs";
+import professionalEmailHosting from "./professional-email-hosting-comparison.mjs";
+import businessEmailPricing from "./business-email-pricing-guide.mjs";
+import emailDomainSendiri from "./email-domain-sendiri-indonesia.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -24,6 +29,11 @@ const originalBodies = {
   "email-deliverability-services": deliverability,
   "wordpress-not-sending-email": wordpress,
   "white-label-email-marketing-platforms": whiteLabel,
+  "custom-domain-email-small-business": customDomainEmail,
+  "company-email-address-professional": companyEmailAddress,
+  "professional-email-hosting-comparison": professionalEmailHosting,
+  "business-email-pricing-guide": businessEmailPricing,
+  "email-domain-sendiri-indonesia": emailDomainSendiri,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));

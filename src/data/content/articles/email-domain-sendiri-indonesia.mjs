@@ -1,0 +1,19 @@
+export default Object.freeze([
+  { type: "paragraph", text: "Email domain sendiri means using an email address on a domain you own, such as nama@perusahaananda.com, instead of a free provider address. For businesses in Indonesia, a domain-based address builds trust with local customers and suppliers, keeps the address if you switch mailbox providers, and lets you create role addresses like pembelian@ or support@ that survive staff changes." , sourceIds: ["cloudflare-email-dns", "dmarc-org"] },
+  { type: "heading", level: 2, id: "mengapa-penting", text: "Mengapa email domain sendiri penting bagi bisnis" },
+  { type: "paragraph", text: "Pelanggan dan mitra lebih mudah mengingat alamat email pada domain Anda daripada alamat email gratis generik. Email domain sendiri juga memungkinkan pembuatan alamat berbasis peran (misalnya administrasi@, keuangan@) yang tetap berlaku meski pegawai pindah, dan menjaga identitas bisnis terlihat dalam setiap header pesan dan balasan." },
+  { type: "heading", level: 2, id: "rekaman-dns", text: "Rekaman DNS yang perlu diatur" },
+  { type: "checklist", title: "Daftar periksa pengaturan DNS", items: ["Pastikan Anda mengontrol pendaftar domain dan penyedia DNS", "Tambahkan catatan MX yang mengarah ke host kotak masuk Anda", "Terbitkan SPF sehingga server penerima dapat memverifikasi domain pengirim Anda", "Tambahkan tanda tangan DKIM sehingga pesan dapat diotentikasi", "Terbitkan DMARC untuk memberi tahu penerima cara menangani pesan yang tidak terotentikasi", "Simpan tangkapan layar rekaman DNS asli sebelum mengubah apa pun"] },
+  { type: "steps", title: "Langkah migrasi dalam urutan", items: [
+    { title: "Pilih host kotak masuk", text: "Pilih penyedia yang mendukung domain kustom, migrasi terbimbing, dan jumlah kotak masuk yang Anda butuhkan." },
+    { title: "Buat kotak masuk di host baru", text: "Siapkan setiap alamat sebelum mengubah DNS sehingga tidak ada kesenjangan dalam pengiriman." },
+    { title: "Salin email yang ada", text: "Gunakan salinan IMAP atau alat migrasi host untuk membawa pesan, kontak dan folder." },
+    { title: "Perbarui DNS dan alihkan", text: "Ubah catatan MX dengan host lama dan baru tetap aktif, lalu pantau email masuk selama paling sedikit 48 jam." },
+    { title: "Uji dan nonaktifkan layanan lama", text: "Kirim pesan uji dari setiap perangkat, konfirmasi balasan tiba, lalu batalkan layanan lama setelah yang baru stabil." },
+  ] },
+  { type: "table", caption: "Faktor pertimbangan email domain sendiri", headers: ["Faktor", "Yang perlu diperiksa", "Mengapa penting"], rows: [
+    ["Jumlah kotak masuk", "Jumlah karyawan saat ini dan proyeksi 12 bulan", "Harga per kursi bertambah seiring pengguna"], ["Penyimpanan", "Ukuran kotak masuk dan batas lampiran", "Berkas besar dan retensi panjang membutuhkan lebih banyak ruang"], ["Dukungan migrasi", "Pengaturan terbimbing atau salinan IMAP mandiri", "Hindari hilangnya pesan selama perpindahan"], ["Kontrol DNS", "Kemampuan mengedit MX, SPF, DKIM dan DMARC", "Diperlukan untuk otentikasi dan pengiriman"], ["Jam dukungan", "Telepon atau obrolan bisnis di wilayah Anda", "Masalah email terjadi di luar jam kantor"] ],
+    sourceIds: ["cloudflare-email-dns", "dmarc-org"] },
+  { type: "callout", tone: "plain", title: "Kesesuaian Venmail", text: "Venmail cocok untuk tim yang ingin email domain sendiri dengan pengaturan DNS terbimbing dan bantuan migrasi, tanpa harus membeli paket produktivitas lengkap. Jika Anda memerlukan spreadsheet, dokumen atau konferensi video sebagai kebutuhan inti, paket kantor lengkap mungkin cocok lebih baik." },
+  { type: "paragraph", text: "Perubahan DNS dapat memerlukan waktu menit atau hingga 48 jam untuk menyebar secara global. Uji dari beberapa jaringan dan perangkat sebelum menyatakan migrasi selesai, dan simpan kotak masuk lama dapat diakses untuk rollback sampai Anda yakin." },
+]);

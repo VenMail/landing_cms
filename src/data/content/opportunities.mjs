@@ -129,6 +129,18 @@ const clusters = [
       ["managed-client-email-migration", "Managed email migration for client domains", "managed email migration service", "Define responsibility, evidence, rollback and sign-off for each client."],
     ],
   },
+  {
+    cluster: "Business email setup",
+    category: "Business email",
+    sources: ["cloudflare-email-dns", "dmarc-org", "google-workspace-pricing", "zoho-mail-pricing", "microsoft-365-pricing", "fastmail-pricing", "proton-business"],
+    topics: [
+      ["custom-domain-email-small-business", "Custom domain email for small business: setup and best practices", "custom domain email", "Own your identity with addresses on a domain you control, and move mail without changing what customers know."],
+      ["company-email-address-professional", "Company email address: why @yourdomain.com matters for credibility", "company email address", "A domain-based address looks established, survives staff changes, and lands in inboxes more reliably than free mail."],
+      ["professional-email-hosting-comparison", "Professional email hosting: what to look for and how to choose", "professional email hosting", "Compare hosts on custom domains, authentication, support and total cost rather than the headline price alone."],
+      ["business-email-pricing-guide", "Business email pricing: real costs for teams of 5, 10 and 30", "business email pricing", "Compare annual cost for your team size, including storage, migration and support, before choosing a plan."],
+      ["email-domain-sendiri-indonesia", "Email domain sendiri: panduan singkat untuk bisnis di Indonesia", "email domain sendiri", "Alamat email pada domain Anda sendiri membangun kepercayaan pelanggan dan mitra di Indonesia, dan tetap milik bisnis meski perganti penyedia."],
+    ],
+  },
 ];
 
 const defaultMetrics = Object.freeze({ volume: null, cpc: null, difficulty: null });
@@ -203,6 +215,13 @@ const clusterGuidance = {
     outline: ["Define tenant and domain ownership", "Evaluate branding and administrator delegation", "Assign deliverability, security and support duties", "Model storage, usage and billing", "Test migration, incident response and client exit"],
     researchTasks: ["Pilot two unlike client tenants", "Attempt cross-tenant access and administrator recovery", "Complete a client data/DNS export before signing off"],
   },
+  "Business email setup": {
+    alternatives: ["Google Workspace", "Microsoft 365", "Zoho Mail", "Fastmail", "Proton Mail"],
+    nonFit: "Do not position custom-domain mail as necessary when the reader only needs free inbound forwarding; a simple forwarding setup can be sufficient for very low volume.",
+    originalValue: ["DNS record map with ownership and rollback columns", "Equal-dimension provider decision matrix"],
+    outline: ["Confirm domain and DNS ownership", "Create mailboxes before changing DNS", "Copy existing messages and contacts", "Update MX records with both hosts live", "Test delivery and keep rollback ready"],
+    researchTasks: ["Verify current plan pages on official provider sites", "Build a disposable-zone DNS example", "Test from multiple networks and devices after cutover"],
+  },
 };
 
 const readerProfiles = {
@@ -265,6 +284,12 @@ const readerProfiles = {
     targetCountries: ["United States", "United Kingdom", "Nigeria", "India", "Australia", "Canada"],
     painPoints: ["Client domains and credentials must stay under clear ownership", "Each new customer repeats the same setup work", "Support, billing and deliverability responsibility can become unclear"],
     regionalConsiderations: ["Set support hours, billing currency, client approval and administrator handoff expectations before managing domains across countries"],
+  },
+  "Business email setup": {
+    audience: "Small-business owners and the person responsible for company email",
+    targetCountries: ["United States", "United Kingdom", "Nigeria", "India", "Indonesia"],
+    painPoints: ["Customers and suppliers do not trust free-mail addresses", "Staff changes mean losing access to shared inboxes", "DNS changes feel risky and propagation timing is unclear"],
+    regionalConsiderations: ["Compare local payment options, taxes and support hours alongside the advertised monthly price, especially for Indonesia, India and Nigeria"],
   },
 };
 let numericId = 0;
