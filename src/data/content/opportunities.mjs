@@ -55,6 +55,7 @@ const clusters = [
       ["zoho-mail-alternatives", "Zoho Mail alternatives: five honest choices", "zoho mail alternative", "Match collaboration, privacy and migration requirements to the right provider."],
       ["yandex-360-alternatives-business", "Yandex 360 alternatives for business email", "yandex 360 alternative for business", "Evaluate region, support, migration and collaboration trade-offs."],
       ["fastmail-proton-vs-venmail", "Fastmail vs Proton Mail vs Venmail for custom domains", "fastmail proton mail alternative", "Choose between privacy, polished personal email and multi-domain administration."],
+      ["google-workspace-alternatives-ai-email-writing", "Google Workspace alternatives for AI email writing and follow-up", "google workspace alternative for ai email writing", "Compare AI drafting and follow-up features across providers without paying for a full office suite."],
     ],
   },
   {

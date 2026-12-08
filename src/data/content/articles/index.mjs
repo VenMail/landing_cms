@@ -13,6 +13,7 @@ import companyEmailAddress from "./company-email-address-professional.mjs";
 import professionalEmailHosting from "./professional-email-hosting-comparison.mjs";
 import businessEmailPricing from "./business-email-pricing-guide.mjs";
 import emailDomainSendiri from "./email-domain-sendiri-indonesia.mjs";
+import googleWorkspaceAI from "./google-workspace-alternatives-ai-email-writing.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -34,6 +35,7 @@ const originalBodies = {
   "professional-email-hosting-comparison": professionalEmailHosting,
   "business-email-pricing-guide": businessEmailPricing,
   "email-domain-sendiri-indonesia": emailDomainSendiri,
+  "google-workspace-alternatives-ai-email-writing": googleWorkspaceAI,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));
