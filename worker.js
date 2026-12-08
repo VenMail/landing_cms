@@ -74,6 +74,13 @@ function addLandingAttribution(response, method) {
   }).transform(response);
 }
 
+async function canServeBlogRoute(bucket, route) {
+  const manifest = await bucket.get('blog/routes.json');
+  if (!manifest) return true; // Older releases predate the route manifest.
+  const paths = await new Response(manifest.body).json();
+  return Array.isArray(paths) && paths.includes(route);
+}
+
 const worker = {
   async fetch(req, env) {
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
@@ -91,7 +98,10 @@ const worker = {
     }
     const requestedKey = toKey(canonical);
     let servedKey = requestedKey;
-    let obj = await env.BUCKET.get(requestedKey);
+    const blogRoute = requestedKey.match(/^blog\/(.+)\.html$/)?.[1]
+      ?? requestedKey.match(/^_next\/data\/[^/]+\/blog\/(.+)\.json$/)?.[1];
+    const active = !blogRoute || await canServeBlogRoute(env.BUCKET, `/blog/${blogRoute}`);
+    let obj = active ? await env.BUCKET.get(requestedKey) : null;
     const status = !obj || requestedKey === '404.html' ? 404 : 200;
     if (url.hostname === 'www.venmail.io' || (status === 200 && canonical !== url.pathname)) {
       if (url.hostname === 'www.venmail.io') url.hostname = 'venmail.io';
@@ -103,7 +113,7 @@ const worker = {
       servedKey = '404.html';
       obj = await env.BUCKET.get(servedKey);
     }
-    if (!obj) return new Response(req.method === 'HEAD' ? null : 'Not found', { status: 404, headers: { 'cache-control': 'no-cache' } });
+    if (!obj) return new Response(req.method === 'HEAD' ? null : 'Not found', { status: 404, headers: { 'cache-control': 'no-cache', 'x-robots-tag': 'noindex' } });
 
     const ct = contentType(servedKey);
     const headers = new Headers();
@@ -113,7 +123,9 @@ const worker = {
     headers.set('x-requested-key', requestedKey);
     headers.set('cache-control', servedKey.startsWith('_next/static/') ? 'public, max-age=31536000, immutable' : 'no-cache');
     headers.set('x-content-type-options', 'nosniff');
-    if (status === 404) headers.set('x-robots-tag', 'noindex');
+    if (status === 404 || (ct.startsWith('text/html') && url.hostname !== 'venmail.io')) {
+      headers.set('x-robots-tag', 'noindex');
+    }
     return addLandingAttribution(new Response(req.method === 'HEAD' ? null : obj.body, { status, headers }), req.method);
   },
 };

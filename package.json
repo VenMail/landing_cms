@@ -4,18 +4,21 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack --port 3001",
-    "prebuild": "node scripts/verify-pricing-catalog.mjs && npm run validate:content && npm run generate:feeds",
-    "build": "next build",
+    "prebuild": "node scripts/verify-pricing-catalog.mjs && npm run validate:content",
+    "build": "node scripts/build-site.mjs",
     "start": "next start",
     "lint": "next lint",
     "test:content": "node --test tests/content/*.test.mjs",
     "test:tools": "node --test tests/tools/*.test.mjs",
     "validate:content": "node scripts/validate-content.mjs",
-    "generate:feeds": "node scripts/generate-content-feeds.mjs"
+    "generate:feeds": "node scripts/generate-content-feeds.mjs",
+    "verify:blog": "node scripts/verify-blog-discovery.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.0",
     "@heroicons/react": "^2.2.0",
+    "@next/env": "15.1.0",
+    "@portabletext/react": "8.0.2",
     "@remotion/player": "^4.0.447",
     "gsap": "^3.12.5",
     "lucide-react": "^0.563.0",

@@ -1,10 +1,13 @@
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { getPublishedArticles } from "../src/data/content/catalog.mjs";
+import nextEnv from "@next/env";
+import { getBlogArticles } from "../src/data/content/published-blog.mjs";
+import { archivePages, archivePath, blogOrigin } from "../src/data/content/blog-archive.mjs";
+import { isBlogPreview, verifyCmsApprovals } from "../src/data/content/blog-release.mjs";
 
-const siteUrl = "https://venmail.io";
+const siteUrl = blogOrigin;
 const staticRoutes = [
   "/",
   "/about-us",
@@ -69,31 +72,69 @@ function escapeXml(value) {
     .replaceAll("'", "&apos;");
 }
 
-export function buildSitemap(articles) {
-  const staticEntries = staticRoutes.map((route) => {
-    const loc = route === "/" ? `${siteUrl}/` : `${siteUrl}${route}`;
-    return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n  </url>`;
+export function buildSitemap(articles, { preview = false } = {}) {
+  const xml = (entries) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;
+  if (preview) return xml([]);
+  const { pages } = archivePages(articles);
+  const routes = [...staticRoutes, ...pages.slice(1).map((page) => archivePath(Number(page)))];
+  const staticEntries = routes.map((route) => `  <url>\n    <loc>${siteUrl}${route}</loc>\n  </url>`);
+  const articleEntries = articles.filter((article) => !article.noIndex).map((article) => {
+    const lastmod = article.sitemapLastmod === null ? "" : `\n    <lastmod>${article.updatedAt}</lastmod>`;
+    return `  <url>\n    <loc>${escapeXml(article.canonicalUrl)}</loc>${lastmod}\n  </url>`;
   });
-  const articleEntries = articles.map((article) => `  <url>\n    <loc>${escapeXml(article.canonicalUrl)}</loc>\n    <lastmod>${article.updatedAt}</lastmod>\n  </url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...staticEntries, ...articleEntries].join("\n")}\n</urlset>\n`;
+  return xml([...staticEntries, ...articleEntries]);
 }
 
-export function buildRss(articles) {
-  const ordered = [...articles].sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
-  const items = ordered.map((article) => `    <item>\n      <title>${escapeXml(article.title)}</title>\n      <link>${escapeXml(article.canonicalUrl)}</link>\n      <guid isPermaLink="true">${escapeXml(article.canonicalUrl)}</guid>\n      <description>${escapeXml(article.excerpt)}</description>\n      <category>${escapeXml(article.category)}</category>\n      <pubDate>${new Date(`${article.updatedAt}T00:00:00Z`).toUTCString()}</pubDate>\n    </item>`);
+export function buildRss(articles, { preview = false } = {}) {
+  if (preview) articles = [];
+  const ordered = articles.filter((article) => !article.noIndex).sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
+  const items = ordered.map((article) => `    <item>\n      <title>${escapeXml(article.title)}</title>\n      <link>${escapeXml(article.canonicalUrl)}</link>\n      <guid isPermaLink="true">${escapeXml(article.canonicalUrl)}</guid>\n      <description>${escapeXml(article.excerpt)}</description>\n      <category>${escapeXml(article.category)}</category>\n      <pubDate>${new Date(`${article.publishedAt}T00:00:00Z`).toUTCString()}</pubDate>\n    </item>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>Venmail Email &amp; Free Tool Guides</title>\n    <link>${siteUrl}/blog</link>\n    <description>Practical guides for business email, free tools, marketing, developer workflows and migration.</description>\n    <language>en</language>\n${items.join("\n")}\n  </channel>\n</rss>\n`;
 }
 
-async function writeFeeds() {
+const selectedGuides = [
+  "google-workspace-alternatives-email-only",
+  "switch-email-provider-keep-same-address",
+  "cloudflare-email-hosting-vs-email-routing",
+  "wordpress-not-sending-email",
+];
+
+export function buildBlogLlms(articles, { preview = false } = {}) {
+  const lines = ["# Venmail Guides", "", "> Practical guides to business email, migration, and deliverability.", ""];
+  if (preview) return lines.join("\n");
+  lines.push("## Browse", "", `- [Blog archive](${siteUrl}/blog): Browse publicly available Venmail guides.`,
+    `- [RSS feed](${siteUrl}/rss.xml): Follow published guides.`, "", "## Selected guides", "");
+  const markdownText = (value) => value.replace(/\s+/g, " ").replace(/[[\]<>]/g, "");
+  for (const slug of selectedGuides) {
+    const article = articles.find((item) => item.slug === slug && !item.noIndex);
+    if (article) lines.push(`- [${markdownText(article.title)}](${article.canonicalUrl}): ${markdownText(article.excerpt)}`);
+  }
+  return [...lines, ""].join("\n");
+}
+
+export async function writeFeeds(articles, { preview = false } = {}) {
   const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const articles = getPublishedArticles();
+  const publicRoot = path.join(repositoryRoot, "public");
+  await mkdir(path.join(publicRoot, "blog"), { recursive: true });
+  const { pages, topicFilters } = archivePages(articles);
+  const blogRoutes = [
+    ...articles.map(({ slug }) => `/blog/${slug}`),
+    ...pages.slice(1).map((page) => archivePath(Number(page))),
+    ...topicFilters.map(([topic, page = "1"]) => archivePath(Number(page), topic)),
+  ];
   await Promise.all([
-    writeFile(path.join(repositoryRoot, "public", "sitemap.xml"), buildSitemap(articles), "utf8"),
-    writeFile(path.join(repositoryRoot, "public", "rss.xml"), buildRss(articles), "utf8"),
+    writeFile(path.join(publicRoot, "sitemap.xml"), buildSitemap(articles, { preview }), "utf8"),
+    writeFile(path.join(publicRoot, "rss.xml"), buildRss(articles, { preview }), "utf8"),
+    writeFile(path.join(publicRoot, "blog", "llms.txt"), buildBlogLlms(articles, { preview }), "utf8"),
+    writeFile(path.join(publicRoot, "blog", "routes.json"), JSON.stringify(blogRoutes), "utf8"),
   ]);
-  process.stdout.write(`Generated sitemap and RSS for ${articles.length} published articles.\n`);
+  process.stdout.write(`Generated blog discovery files for ${articles.length} published articles.\n`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  await writeFeeds();
+  nextEnv.loadEnvConfig(path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."));
+  const articles = await getBlogArticles();
+  const preview = isBlogPreview();
+  if (!preview) await verifyCmsApprovals(articles);
+  await writeFeeds(articles, { preview });
 }

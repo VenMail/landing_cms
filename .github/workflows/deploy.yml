@@ -63,6 +63,9 @@ jobs:
       - name: Verify exported error page
         run: test -f out/404.html
 
+      - name: Verify blog crawl and discovery
+        run: npm run verify:blog
+
       - name: Verify landing metadata and signup offers
         run: node scripts/verify-landing-export.mjs
 

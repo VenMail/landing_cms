@@ -45,3 +45,7 @@ next-env.d.ts
 
 # isolated implementation worktrees
 .worktrees/
+
+# Build-generated blog discovery assets
+/public/blog/llms.txt
+/public/blog/routes.json

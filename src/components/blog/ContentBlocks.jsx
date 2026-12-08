@@ -26,7 +26,7 @@ export default function ContentBlocks({ blocks, sources }) {
       {blocks.map((block, index) => {
         const key = `${block.type}-${block.id ?? index}`;
         if (block.type === "code") {
-          return <section key={key} className="min-w-0" aria-label={block.title}><h2 className="mb-4 text-xl font-bold text-slate-950">{block.title}</h2><pre className="max-w-full overflow-x-auto rounded-2xl bg-slate-950 p-5 text-sm leading-6 text-slate-100"><code>{block.text}</code></pre></section>;
+          return <section key={key} className="min-w-0" aria-label={block.title}><h2 className="mb-4 text-xl font-bold text-slate-950">{block.title}</h2><pre tabIndex={0} className="max-w-full overflow-x-auto rounded-2xl bg-slate-950 p-5 text-sm leading-6 text-slate-100"><code>{block.text}</code></pre></section>;
         }
         if (block.type === "heading") {
           const Heading = block.level === 3 ? "h3" : "h2";
@@ -79,7 +79,7 @@ export default function ContentBlocks({ blocks, sources }) {
         }
         if (block.type === "table") {
           return (
-            <div key={key} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div key={key} tabIndex={0} role="region" aria-label={block.caption} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
               <table className="w-full min-w-[680px] border-collapse text-left text-sm leading-6">
                 <caption className="border-b border-slate-200 bg-slate-50 p-4 text-left text-lg font-bold text-slate-950">{block.caption}</caption>
                 <thead><tr>{block.headers.map((header) => <th key={header} scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold text-slate-900">{header}</th>)}</tr></thead>

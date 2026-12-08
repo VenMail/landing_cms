@@ -44,3 +44,35 @@ Configure these GitHub Actions secrets before deployment:
 - `CF_API_TOKEN`
 
 Set `R2_ENDPOINT` only when the account requires a jurisdiction-specific endpoint. Run the workflow manually with `workflow_dispatch` when needed.
+
+## EmDash blog
+
+Set these server-side build variables to connect the separate EmDash app.
+
+| Variable | Value |
+| --- | --- |
+| `EMDASH_BLOG_URL` | EmDash Worker origin, or `http://localhost:4321` during local development |
+| `EMDASH_BLOG_TOKEN` | Same secret as the CMS Worker's `VENMAIL_BLOG_EXPORT_TOKEN` |
+
+Use `.env.local` for local development and environment secrets in CI. Keep
+both values unset to build only the existing guides. When configured, a CMS
+error or duplicate slug fails the build so an incomplete archive cannot ship.
+
+`npm run build` fetches published posts once and uses that snapshot for the
+archive, article routes, sitemap, and RSS. Publish or unpublish in EmDash, then
+run the landing deploy for the corresponding environment to update the public
+site. Apply production and staging configuration separately. The checked-in
+deploy job is disabled. Before enabling CMS unpublishing in production, verify
+that the active R2 upload process removes HTML for routes absent from the new
+export.
+
+For a private review build, set `NEXT_PUBLIC_VENMAIL_NOINDEX=1`. Serve private
+reviews behind authentication. This flag adds page-level noindex and keeps the
+sitemap, RSS and blog discovery file empty of indexable entries.
+
+An indexable build with EmDash content also requires
+`EMDASH_BLOG_APPROVALS_PATH`, the path to a private JSON file mapping approved
+post slugs to their SHA-256 content hashes. Keep it outside public assets.
+After reviewing the live revision and verifying its product claims, use the
+hash reported by the build to record approval. A changed post needs a new
+review. Check the [blog discovery runbook](docs/blog-discovery.md) before deploy.
