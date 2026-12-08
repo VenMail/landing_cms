@@ -11,7 +11,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/amazon-ses-alternatives</guid>
       <description>Compare sending infrastructure, developer experience, mailboxes and managed operations.</description>
       <category>Developer email</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Free SendGrid alternatives for early-stage products</title>
@@ -19,7 +19,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/free-sendgrid-alternatives</guid>
       <description>Compare usable free entry points without ignoring limits and operational work.</description>
       <category>Developer email</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Free Mailgun alternatives: compare the real operating cost</title>
@@ -27,7 +27,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/free-mailgun-alternatives</guid>
       <description>Compare SES, SendGrid, Postmark and Venmail by workload rather than headline price.</description>
       <category>Developer email</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>SendGrid vs Mailgun vs Postmark vs Amazon SES</title>
@@ -35,7 +35,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/sendgrid-vs-mailgun-vs-postmark-vs-ses</guid>
       <description>Use a common decision matrix for transactional sending.</description>
       <category>Developer email</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Transactional email provider migration checklist</title>
@@ -43,7 +43,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/transactional-email-provider-migration</guid>
       <description>Move templates, events, suppression lists and DNS without losing observability.</description>
       <category>Developer email</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Email deliverability services: platform, specialist or agency?</title>
@@ -51,7 +51,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/email-deliverability-services</guid>
       <description>Diagnose the failure first, then hire the right kind of help.</description>
       <category>Deliverability</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>When to hire an email deliverability specialist</title>
@@ -59,7 +59,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/hire-email-deliverability-specialist</guid>
       <description>Know which evidence and access a credible specialist should request.</description>
       <category>Deliverability</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Inbox placement testing without misleading scores</title>
@@ -67,7 +67,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/inbox-placement-testing</guid>
       <description>Interpret seed tests as diagnostic samples, not guaranteed delivery forecasts.</description>
       <category>Deliverability</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>SPF, DKIM and DMARC alignment after an email migration</title>
@@ -75,7 +75,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/spf-dkim-dmarc-after-migration</guid>
       <description>Validate every visible From path after a provider switch.</description>
       <category>Deliverability</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Diagnose email authentication failures and bounce codes</title>
@@ -83,7 +83,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/email-authentication-bounce-codes</guid>
       <description>Map SMTP evidence to identity, policy, reputation or recipient problems.</description>
       <category>Deliverability</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>WordPress not sending email: a diagnostic runbook</title>
@@ -91,7 +91,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/wordpress-not-sending-email</guid>
       <description>Trace generation, queueing, transport, authentication and delivery in order.</description>
       <category>Troubleshooting</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Contact Form 7 not sending email: test each handoff</title>
@@ -99,7 +99,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/contact-form-7-not-sending-email</guid>
       <description>Separate form submission success from message delivery.</description>
       <category>Troubleshooting</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>WooCommerce transactional emails not sending</title>
@@ -107,7 +107,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/woocommerce-email-not-sending</guid>
       <description>Inspect order events, templates, queues, SMTP and recipient evidence.</description>
       <category>Troubleshooting</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Why WordPress emails go to spam and how to investigate</title>
@@ -115,7 +115,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/wordpress-emails-going-to-spam</guid>
       <description>Align identities and inspect content, reputation and engagement evidence.</description>
       <category>Troubleshooting</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Shopify and WooCommerce lifecycle email infrastructure</title>
@@ -123,7 +123,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/shopify-woocommerce-email-infrastructure</guid>
       <description>Separate receipts, support mail and marketing streams.</description>
       <category>Troubleshooting</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Email-to-webhook architecture: reliable inbound automation</title>
@@ -131,7 +131,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/email-to-webhook-architecture</guid>
       <description>Design parsing, authentication, retries and idempotency before automating.</description>
       <category>Email automation</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Zapier Email Parser alternatives for production workflows</title>
@@ -139,7 +139,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/zapier-email-parser-alternatives</guid>
       <description>Compare rules, code, APIs and human review for variable messages.</description>
       <category>Email automation</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Extract structured email data into a spreadsheet safely</title>
@@ -147,7 +147,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/extract-email-data-to-spreadsheet</guid>
       <description>Validate fields and preserve the original message for audit.</description>
       <category>Email automation</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Turn inbound email into tasks without losing context</title>
@@ -155,7 +155,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/turn-inbound-email-into-tasks</guid>
       <description>Design ownership, deduplication and reply handling.</description>
       <category>Email automation</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Webhook-to-email vs email-to-webhook patterns</title>
@@ -163,7 +163,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/webhook-to-email-vs-email-to-webhook</guid>
       <description>Choose direction based on the system that owns the event.</description>
       <category>Email automation</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>White-label email platforms: an agency evaluation framework</title>
@@ -171,7 +171,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/white-label-email-marketing-platforms</guid>
       <description>Evaluate tenancy, branding, deliverability responsibility and client handoff.</description>
       <category>Agencies</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Email infrastructure for agencies managing many domains</title>
@@ -179,7 +179,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/email-infrastructure-for-agencies</guid>
       <description>Standardize onboarding while preserving client ownership.</description>
       <category>Agencies</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Shareable setup links for technical and email administrators</title>
@@ -187,7 +187,7 @@
       <guid isPermaLink="true">https://venmail.io/blog/shareable-email-administrator-setup-links</guid>
       <description>Delegate DNS authorization without circulating reusable credentials.</description>
       <category>Agencies</category>
-      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <pubDate>Sat, 15 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>A free email deliverability audit you can do this afternoon</title>
