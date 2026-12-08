@@ -1,0 +1,40 @@
+---
+import LandingBlog from "../../layouts/LandingBlog.astro";
+import BlogArchiveView, { blogArchiveHead as BlogArchiveHead } from "../../../../../src/components/blog/BlogArchiveView.jsx";
+import BlogArticleView, { blogArticleHead as BlogArticleHead } from "../../../../../src/components/blog/BlogArticleView.jsx";
+import { archivePath, getArchivePage } from "../../../../../src/data/content/blog-archive.mjs";
+import { loadArchive, loadPost, loadPostPreview, loadRelated, unavailable } from "../../blog/content";
+
+const route = Astro.params.route ?? "";
+const numbered = /^page\/([1-9][0-9]*)$/.exec(route);
+const topicRoute = /^topic\/([a-z0-9-]+)(?:\/([1-9][0-9]*))?$/.exec(route);
+const page = Number(numbered?.[1] ?? topicRoute?.[2] ?? 1);
+const topic = topicRoute?.[1] ?? "";
+const isArchive = !route || numbered || topicRoute;
+if (isArchive && Astro.url.pathname !== archivePath(page, topic)) {
+  return Astro.redirect(archivePath(page, topic) + Astro.url.search, 301);
+}
+
+let archive;
+let article: (NonNullable<Awaited<ReturnType<typeof loadPost>>> & { mediaOrigin: string }) | null = null;
+try {
+  if (isArchive) archive = getArchivePage(await loadArchive(), page, topic);
+  else if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(route)) {
+    const post = await loadPostPreview(route) ?? await loadPost(route);
+    if (post) article = { ...post, mediaOrigin: Astro.url.origin };
+  }
+} catch (error) {
+  return unavailable(error);
+}
+Astro.response.headers.set("Cache-Control", "no-store");
+if (!archive && !article) {
+  return new Response("Guide not found", { status: 404, headers: { "X-Robots-Tag": "noindex" } });
+}
+if (article?.noIndex) Astro.response.headers.set("X-Robots-Tag", "noindex");
+---
+<LandingBlog>
+  {archive && <Fragment slot="head"><BlogArchiveHead {...archive} /></Fragment>}
+  {article && <Fragment slot="head"><BlogArticleHead article={article} /></Fragment>}
+  {archive && <BlogArchiveView {...archive} />}
+  {article && <BlogArticleView article={article} related={loadRelated(article)} />}
+</LandingBlog>

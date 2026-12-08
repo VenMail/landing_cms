@@ -1,20 +1,24 @@
 import ArticlePage from "@/components/blog/ArticlePage";
-import { getArticleBySlug, getPublishedArticles } from "@/data/content/catalog.mjs";
+import { articleCardProps, articleDetailProps, loadBlogArticles } from "@/data/content/published-blog.mjs";
 
 export default ArticlePage;
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const articles = await loadBlogArticles();
   return {
-    paths: getPublishedArticles().map((article) => ({ params: { slug: article.slug } })),
+    paths: articles.map((article) => ({ params: { slug: article.slug } })),
     fallback: false,
   };
 }
 
-export function getStaticProps({ params }) {
-  const article = getArticleBySlug(params.slug);
-  const candidates = getPublishedArticles().filter((item) => item.slug !== article.slug);
+export async function getStaticProps({ params }) {
+  const articles = await loadBlogArticles();
+  const article = articles.find((item) => item.slug === params.slug);
+  if (!article) return { notFound: true };
+  const candidates = articles.filter((item) => item.slug !== article.slug);
   const related = candidates
     .sort((left, right) => Number(right.topicLabels.some(topic => article.topicLabels.includes(topic))) - Number(left.topicLabels.some(topic => article.topicLabels.includes(topic))))
-    .slice(0, 2);
-  return { props: { article, related } };
+    .slice(0, 2)
+    .map(articleCardProps);
+  return { props: { article: articleDetailProps(article), related } };
 }

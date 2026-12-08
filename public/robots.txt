@@ -3,10 +3,23 @@ Allow: /
 Disallow: /admin/
 Disallow: /private/
 Disallow: /api/
+Disallow: /preview/
+Disallow: /internal/
+Disallow: /_emdash/
+Allow: /_emdash/api/media/file/
 
-# Allow discovery in ChatGPT search. OAI-SearchBot is independent from GPTBot.
+# Named search groups carry the same exclusions as the default group.
 User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+Disallow: /preview/
+Disallow: /internal/
+Disallow: /_emdash/
+Allow: /_emdash/api/media/file/
 
 # Venmail currently opts out of model-training crawl while keeping search discovery open.
 User-agent: GPTBot
