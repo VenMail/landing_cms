@@ -8,8 +8,10 @@ test('parent dialog exposes a large close control and handles native Escape', ()
   assert.match(source, /<button[^>]*onClick=\{exitWorkspace\}[^>]*aria-label="Close workspace"[^>]*min-h-11/);
   assert.match(source, /const exitWorkspace = useCallback\(\(\) => \{[\s\S]*?workspaceDialog\.current\.close\(\)[\s\S]*?setWorkspaceOpen\(false\)[\s\S]*?launchOpener\.current\.focus\(\)/);
 });
-test('deployment workflow cannot publish on push or manual dispatch', () => {
+test('deployment workflow publishes only from main (dispatch or push)', () => {
   const trigger = workflow.slice(workflow.indexOf('\non:'), workflow.indexOf('\npermissions:'));
-  assert.doesNotMatch(trigger, /\bpush\s*:/);
-  assert.match(workflow, /build-and-deploy:[\s\S]*?if:\s*\$\{\{\s*false\s*\}\}/);
+  assert.match(trigger, /\bpush\s*:/);
+  assert.match(trigger, /branches:\s*\[main\]/);
+  assert.match(trigger, /workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /if:\s*\$\{\{\s*false\s*\}\}/);
 });
