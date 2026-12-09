@@ -14,8 +14,16 @@ test('the homepage follows the agreed experience-led flow', async () => {
     assert.ok(position > cursor, `${name} follows the preceding section`);
     cursor = position;
   }
-  assert.match(homepage, /<MailFirstHeader languageControl=\{languageControl\} \/>/);
+  assert.match(homepage, /<MailFirstHeader \/>/);
   assert.match(homepage, /<MailFirstFooter \/>/);
+});
+
+test('header uses shared locale hook so language persists across pages', async () => {
+  const header = await readSource('../../src/components/home/MailFirstHeader.jsx');
+  assert.match(header, /useLocale/);
+  assert.match(header, /<select/);
+  assert.match(header, /option value="hi-IN">हिन्दी/);
+  assert.match(header, /option value="pt-BR">PT-BR/);
 });
 
 test('the hero is concise and the Meza demonstration follows trust', async () => {

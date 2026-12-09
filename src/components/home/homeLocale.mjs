@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 export const homeLocale = Object.freeze({
   en: {
     lang: 'en', marketLabel: 'Language and region', headline: 'Business email for your team.',
@@ -70,4 +72,25 @@ export function suggestHomeLocale(languages) {
   if (tag === 'hi' || tag.startsWith('hi-')) return 'hi-IN';
   if (tag === 'en-in') return 'en-IN';
   return null;
+}
+
+export const LOCALE_STORAGE_KEY = 'venmail.home.market-language';
+
+export function useLocale() {
+  const [locale, setLocaleState] = useState(() => {
+    let saved = null;
+    try { saved = validHomeLocale(localStorage.getItem(LOCALE_STORAGE_KEY)); } catch { /* Storage is optional. */ }
+    return saved || suggestHomeLocale(Array.from(navigator.languages || [navigator.language])) || 'en';
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(LOCALE_STORAGE_KEY, locale); } catch { /* Preference lasts for this visit. */ }
+  }, [locale]);
+
+  const setLocale = (next) => {
+    const selected = validHomeLocale(next);
+    if (selected) setLocaleState(selected);
+  };
+
+  return { locale, setLocale, copy: homeLocale[locale] };
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { homeLocale, suggestHomeLocale, validHomeLocale } from '../../src/components/home/homeLocale.mjs';
+import { homeLocale, suggestHomeLocale, validHomeLocale, useLocale, LOCALE_STORAGE_KEY } from '../../src/components/home/homeLocale.mjs';
 
 test('market choices include English, Hindi and Brazilian Portuguese with localized actions', () => {
   for (const key of ['en', 'en-IN', 'hi-IN', 'pt-BR']) {
@@ -24,13 +24,31 @@ test('browser language maps supported regional preferences', () => {
   assert.equal(suggestHomeLocale([]), null);
 });
 
-test('saved preference takes precedence over browser language and the selector lives in the header', async () => {
-  const page = await readFile(new URL('../../src/pages/index.jsx', import.meta.url), 'utf8');
+test('useLocale hook exposes locale, setLocale and copy', () => {
+  assert.equal(typeof useLocale, 'function');
+  assert.equal(LOCALE_STORAGE_KEY, 'venmail.home.market-language');
+});
+
+test('saved preference is persisted in localStorage and shared across pages', async () => {
+  const localeSource = await readFile(new URL('../../src/components/home/homeLocale.mjs', import.meta.url), 'utf8');
+  assert.match(localeSource, /localStorage\.setItem\(LOCALE_STORAGE_KEY, locale\)/);
+  assert.match(localeSource, /localStorage\.getItem\(LOCALE_STORAGE_KEY\)/);
+});
+
+test('header renders language switch using useLocale', async () => {
   const header = await readFile(new URL('../../src/components/home/MailFirstHeader.jsx', import.meta.url), 'utf8');
-  assert.match(page, /saved \|\| suggestHomeLocale\(Array\.from\(navigator\.languages \|\| \[navigator\.language\]\)\) \|\| 'en'/);
-  assert.match(page, /localStorage\.setItem\('venmail\.home\.market-language', selected\)/);
-  assert.match(page, /<MailFirstHeader languageControl=\{languageControl\}/);
-  assert.match(header, /\{languageControl\}/);
+  assert.match(header, /useLocale/);
+  assert.match(header, /<select/);
+  assert.match(header, /option value="en">EN/);
+  assert.match(header, /option value="hi-IN">हिन्दी/);
+  assert.match(header, /option value="pt-BR">PT-BR/);
+});
+
+test('homepage uses useLocale and passes locale to hero', async () => {
+  const page = await readFile(new URL('../../src/pages/index.jsx', import.meta.url), 'utf8');
+  assert.match(page, /useLocale/);
+  assert.match(page, /<MailFirstHeader \/>/);
+  assert.match(page, /locale=\{locale\}/);
 });
 
 test('untrusted preferences are limited to supported locales', () => {

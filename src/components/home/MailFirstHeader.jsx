@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useLocale } from './homeLocale.mjs';
 import { businessSignupUrl, SIGNUP_ORIGIN } from '@/config/pricing.mjs';
 import { trackCTAClick } from '@/utils/trackConversion';
 import { closeDetailsMenu } from './mobileMenuState.mjs';
@@ -13,7 +14,8 @@ const groups = [
 ];
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700';
-export default function MailFirstHeader({ languageControl }) {
+export default function MailFirstHeader() {
+  const { locale, setLocale, copy } = useLocale();
   const mobileMenuRef = useRef(null);
   const closeOnEscape = (event) => {
     if (event.key !== 'Escape') return;
@@ -23,6 +25,7 @@ export default function MailFirstHeader({ languageControl }) {
     openMenu.querySelector(':scope > summary')?.focus();
     event.preventDefault();
   };
+  const languageControl = <label className="relative inline-flex h-11 items-center rounded-lg border border-[#eadfd7] bg-white text-[#5f6368]"><span className="sr-only">{copy.marketLabel}</span><select aria-label={copy.marketLabel} value={locale} onChange={event => setLocale(event.target.value)} className="h-11 w-[4.6rem] cursor-pointer rounded-lg bg-transparent pl-2 pr-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700"><option value="en">EN</option><option value="en-IN">EN-IN</option><option value="hi-IN">हिन्दी</option><option value="pt-BR">PT-BR</option></select></label>;
   return <header className="sticky top-0 z-50 border-b border-[#eadfd7] bg-white/95 backdrop-blur">
     <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-[#202124] focus:ring-2 focus:ring-orange-700">Skip to content</a>
     <nav aria-label="Primary" onKeyDown={closeOnEscape} className="relative mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
