@@ -48,8 +48,11 @@ for (const route of ['', 'pricing', 'resources/privacy-policy', 'resources/ai-pr
 const pricing = fs.readFileSync('out/pricing.html', 'utf8');
 const homepage = fs.readFileSync('out/index.html', 'utf8');
 for (const text of [
-  'Business email for your team.',
-  'From first message to follow-up.',
+  'Mail and more.',
+  'Work better.',
+  'Business email for humans and AI agents —',
+  'you@yourteam.com',
+  'from first message to follow-up.',
   'Email, AI and your work.',
   'Sign documents and meet for up to two hours.',
   'Form payments require payment setup.',

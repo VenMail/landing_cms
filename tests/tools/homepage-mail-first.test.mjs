@@ -44,6 +44,40 @@ test('the hero is concise and the Meza demonstration follows trust', async () =>
   assert.match(experience, /Example data/);
 });
 
+test('hero uses Mail and more headline with humans and AI agents subline', async () => {
+  assert.equal(homeLocale.en.headline, 'Mail and more.');
+  assert.equal(homeLocale.en.accent, 'Work better.');
+  assert.equal(homeLocale.en.description, 'Business email for humans and AI agents — you@yourteam.com, from first message to follow-up.');
+  assert.equal(homeLocale['en-IN'].headline, homeLocale.en.headline);
+  assert.equal(homeLocale['en-IN'].description, homeLocale.en.description);
+  for (const key of ['hi-IN', 'pt-BR']) {
+    assert.notEqual(homeLocale[key].headline, homeLocale.en.headline, `${key}.headline is localized`);
+    assert.match(homeLocale[key].description, /you@yourteam\.com/, `${key}.description keeps the example address`);
+  }
+  const localizedHero = await readSource('../../src/components/home/LocalizedHero.jsx');
+  assert.match(localizedHero, /you@yourteam\.com/);
+  assert.match(localizedHero, /font-semibold/);
+});
+
+test('hero free-email link targets agents and offers a copyable agent prompt', async () => {
+  assert.equal(homeLocale.en.personalSignup, 'Get a free email for your agent @venia.cloud (offer ends Jan 12, 2027)');
+  assert.equal(homeLocale['en-IN'].personalSignup, homeLocale.en.personalSignup);
+  assert.match(homeLocale['hi-IN'].personalSignup, /@venia\.cloud/);
+  assert.match(homeLocale['pt-BR'].personalSignup, /agente/);
+  for (const key of ['en', 'en-IN', 'hi-IN', 'pt-BR']) {
+    assert.ok(homeLocale[key]?.copyAgentPrompt, `${key}.copyAgentPrompt`);
+    assert.ok(homeLocale[key]?.agentPromptCopied, `${key}.agentPromptCopied`);
+  }
+  const localizedHero = await readSource('../../src/components/home/LocalizedHero.jsx');
+  assert.match(localizedHero, /from 'lucide-react'/);
+  assert.match(localizedHero, /<Copy/);
+  assert.match(localizedHero, /navigator\.clipboard\.writeText/);
+  assert.match(localizedHero, /llms\.txt/);
+  assert.match(localizedHero, /six-digit code/);
+  assert.match(localizedHero, /signupUrl\('assistant'\)/);
+  assert.match(localizedHero, /aria-label=\{promptCopied \? copy\.agentPromptCopied : copy\.copyAgentPrompt\}/);
+});
+
 test('agent and Telegram capabilities each have one dedicated section', async () => {
   const [homepage, sections, story] = await Promise.all([
     readSource('../../src/pages/index.jsx'), readSource('../../src/components/home/HomepageSections.jsx'),
