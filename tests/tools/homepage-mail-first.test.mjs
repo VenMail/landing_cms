@@ -165,6 +165,9 @@ test('pricing teaser uses the configured plans and activation condition', async 
   assert.equal(homeLocale.en.pricingSubheading, 'Plans start at $1 per mailbox — $5/month for 5 mailboxes, $20/month for 30, then $1/month for each extra.');
   assert.ok(homeLocale['hi-IN'].pricingSubheading);
   assert.ok(homeLocale['pt-BR'].pricingSubheading);
+  assert.equal(homeLocale.en.mailboxesIncluded, 'mailboxes included');
+  assert.match(homepage, /copy\.mailboxesIncluded/);
+  assert.doesNotMatch(homepage, /copy\.upTo/);
 });
 
 test('trust proof is gated and service links remain available', async () => {
