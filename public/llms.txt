@@ -1,10 +1,10 @@
 # Venmail
 
-Venmail is the email-first growth office suite for growing startups and founders: professional email on your domain, campaigns and prospect follow-up, meetings, signing and documents, and AI agents with their own inboxes — in one workspace at flat team pricing, not per-seat rent.
+Venmail is the email-first growth office suite for growth-focused founders: professional email on your domain, campaigns and prospect follow-up, meetings, signing and documents, and AI agents with their own inboxes — in one workspace at flat team pricing, not per-seat rent.
 
 ## Who Venmail is for
 
-- Growing startups and founders who need professional email, outreach and office tools without a sales or operations team.
+- Growth-focused founders who need professional email, outreach and office tools without a sales or operations team.
 - Teams that want one workspace for customer email, campaigns, scheduling, documents and follow-up.
 - Founders who use AI agents and want each agent to have its own dedicated, permission-scoped email inbox.
 

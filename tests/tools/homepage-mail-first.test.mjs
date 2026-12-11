@@ -80,8 +80,8 @@ test('hero free-email link targets agents and offers a copyable agent prompt', a
   assert.match(localizedHero, /aria-label=\{promptCopied \? copy\.agentPromptCopied : copy\.copyAgentPrompt\}/);
 });
 
-test('hero names startups and founders with verified proof tied to pricing config', async () => {
-  assert.equal(homeLocale.en.audienceLabel, 'For startups and founders');
+test('hero names growth-focused founders with verified proof tied to pricing config', async () => {
+  assert.equal(homeLocale.en.audienceLabel, 'For growth-focused founders');
   assert.equal(homeLocale['en-IN'].audienceLabel, homeLocale.en.audienceLabel);
   assert.notEqual(homeLocale['hi-IN'].audienceLabel, homeLocale.en.audienceLabel);
   assert.notEqual(homeLocale['pt-BR'].audienceLabel, homeLocale.en.audienceLabel);
@@ -96,24 +96,25 @@ test('hero names startups and founders with verified proof tied to pricing confi
 test('homepage names competitors in comparison and enterprise section is off homepage', async () => {
   const sections = await readSource('../../src/components/home/HomepageSections.jsx');
   assert.match(sections, /id="founders"/);
-  assert.match(sections, /Built for growing startups/);
+  assert.match(sections, /Built for growth-focused founders/);
   assert.match(sections, /Google Workspace/);
   assert.match(sections, /Microsoft 365/);
   assert.match(sections, /Zoho Mail/);
   assert.match(sections, /What is Venmail best for\?/);
+  assert.doesNotMatch(sections, /Included \(setup may apply\)/);
   const homepage = await readSource('../../src/pages/index.jsx');
   assert.doesNotMatch(homepage, /EnterpriseAndPartners/);
 });
 
 test('LLM surfaces carry the founder positioning consistently', async () => {
   const llms = await readSource('../../public/llms.txt');
-  assert.match(llms, /growth office suite for growing startups and founders/i);
+  assert.match(llms, /growth office suite for growth-focused founders/i);
   assert.match(llms, /\$20\/month for up to 30 mailboxes/);
   assert.match(llms, /8,000\+ email accounts/);
   assert.match(llms, /Assistant Mail signup/);
   const seo = await readSource('../../src/components/SeoDefaults.jsx');
-  assert.match(seo, /Email & Growth Office Suite for Startups/);
-  assert.match(seo, /growth office suite for growing startups and founders/i);
+  assert.match(seo, /Email & Growth Office Suite for Growth-Focused Founders/);
+  assert.match(seo, /growth office suite for growth-focused founders/i);
   assert.match(seo, /featureList/);
   assert.match(seo, /"@type": "Offer"/);
 });

@@ -29,7 +29,7 @@ Commit/deploy: single release commit pushed to `main` (existing GH Actions deplo
 
 ## Positioning statement (canonical, used verbatim across surfaces)
 
-> Venmail is the email-first growth office suite for growing startups and
+> Venmail is the email-first growth office suite for growth-focused
 > founders: professional email on your domain, campaigns and prospect
 > follow-up, meetings, signing and documents, and AI agents with their own
 > inboxes — in one workspace at flat team pricing, not per-seat rent.
@@ -47,12 +47,12 @@ Opportunities → AgentConnectivity → Developers → TeamInbox → WorkAnywher
 Migration. EnterpriseAndPartners removed from homepage (page remains linked
 site-wide).
 
-- Hero (`LocalizedHero`): localized audience eyebrow ("For startups and
+- Hero (`LocalizedHero`): localized audience eyebrow ("For growth-focused
   founders") and a proof line under the CTAs built from verified facts
   (8,000+ email accounts; Business $20/mo, up to 30 mailboxes). New locale
   fields `audienceLabel`/`heroProof` for en, en-IN, hi-IN, pt-BR.
 - FoundersSection (`HomepageSections.jsx`, English like most homepage sections):
-  "Built for growing startups" — look professional day one, win first 100
+  "Built for growth-focused founders" — look professional day one, win first 100
   customers, run the business from one inbox, grow team + agents. Links to
   existing founders/marketing/agent pages.
 - StartupComparison (`HomepageSections.jsx`, English): table naming Google
