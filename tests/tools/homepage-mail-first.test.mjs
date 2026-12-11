@@ -100,6 +100,8 @@ test('homepage names competitors in comparison and enterprise section is off hom
   assert.match(sections, /One workspace\. Every outcome\./);
   assert.match(sections, /Send & be seen/);
   assert.match(sections, /Win customers/);
+  assert.match(sections, /Meet & sign/);
+  assert.doesNotMatch(sections, /Run the week/);
   assert.match(sections, /Google Workspace/);
   assert.match(sections, /Microsoft 365/);
   assert.match(sections, /Zoho Mail/);

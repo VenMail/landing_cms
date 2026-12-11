@@ -57,7 +57,7 @@ export function EnterpriseAndPartners() {
 const suiteTiles = [
   { icon: Mail, title: 'Send & be seen', text: 'Professional email and a shared team inbox on your domain, with reputation scores and spam checks before you send.', href: '/product/mail', action: 'Explore email' },
   { icon: Target, title: 'Win customers', text: 'Campaigns, prospect discovery and follow-ups from the same inbox.', href: '/solutions/marketing', action: 'Explore campaigns' },
-  { icon: FileSignature, title: 'Run the week', text: 'Meetings, documents and signatures connected to your mail.', href: '/product/documents-signatures', action: 'Explore signing' },
+  { icon: FileSignature, title: 'Meet & sign', text: 'Meetings, documents and signatures handled from your inbox — from first call to signed agreement.', href: '/product/documents-signatures', action: 'Explore meetings & signing' },
   { icon: Bot, title: 'Scale with agents', text: 'A dedicated, permission-scoped inbox for every AI agent.', href: '/ai-inbox-agents', action: 'Explore agents' },
 ];
 
