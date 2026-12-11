@@ -105,9 +105,14 @@ test('homepage names competitors in comparison and enterprise section is off hom
   assert.match(sections, /Zoho Mail/);
   assert.match(sections, /What is Venmail best for\?/);
   assert.doesNotMatch(sections, /Included \(setup may apply\)/);
+  assert.match(sections, /\$1 per mailbox or less/);
+  assert.doesNotMatch(sections, /verify current plans on official provider pages/);
+  assert.match(sections, /Connect Telegram to read and draft/);
+  assert.doesNotMatch(sections, /Telegram connection required\./);
   const homepage = await readSource('../../src/pages/index.jsx');
   assert.doesNotMatch(homepage, /EnterpriseAndPartners/);
   assert.doesNotMatch(homepage, /<ProductOverview|<FoundersSection|id="migration"/);
+  assert.doesNotMatch(homepage, /Shared inbox access may be limited/);
 });
 
 test('LLM surfaces carry the founder positioning consistently', async () => {
@@ -139,8 +144,8 @@ test('agent and Telegram capabilities each have one dedicated section', async ()
   ]);
   assert.match(sections, /Built for people\./);
   assert.match(sections, /Ready for agents\./);
-  assert.match(sections, /compatible connection, account and scoped permissions/);
-  assert.match(sections, /Telegram connection required/);
+  assert.match(sections, /You choose exactly what each agent can access/);
+  assert.match(sections, /Connect Telegram to read and draft/);
   assert.equal((homepage.match(/<WorkAnywhere \/>/g) || []).length, 1);
   assert.doesNotMatch(story, /TelegramScene/);
   assert.doesNotMatch(homepage, /Prospect lookups and sending are subject to plan limits and permissions\./);

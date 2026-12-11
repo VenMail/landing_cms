@@ -9,6 +9,6 @@ test('homepage shows a concrete campaign and qualifies migration and reputation'
  assert.match(campaign,/Customers list/);assert.match(campaign,/Subject: Saturdays are here/);assert.match(campaign,/10% off/);
  assert.match(campaign,/Schedule it for Thursday at 10 AM\?[\s\S]*Yes, schedule it\.[\s\S]*Scheduled in Venmail for Thursday at 10 AM\./);
  assert.doesNotMatch(home+campaign,/connected account and campaign permissions are required|Confirm the content, recipients and timing before sending/i);
- assert.match(home,/Tired of Resend\? Try Venmail/);assert.match(home,/Reputation scores are estimates, not inbox-provider ratings/);assert.match(home,/href="\/developers"/);
+ assert.match(home,/Tired of Resend\? Try Venmail/);assert.match(home,/Scores are estimates/);assert.match(home,/decides final placement/);assert.match(home,/href="\/developers"/);
  assert.match(sections,/href="https:\/\/m\.venmail\.io\/email-migrations\/start"/);assert.match(sections,/href="\/contact-us"/);assert.match(sections,/DNS/i);assert.match(sections,/histor/i);
 });
