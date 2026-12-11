@@ -64,6 +64,12 @@ site-wide).
   for direct answer extraction.
 - Pricing moved up directly after FoundersSection (price transparency as proof).
 
+Update (same day, lean homepage): ProductOverview + FoundersSection replaced by
+one visual SuiteGlance (four icon outcome tiles); migration card block and the
+classic-inbox showcase removed from the homepage; campaigns/developers/FAQ copy
+compressed to one line each. Visual scenes retained. Target: rendered homepage
+word count down from 1,817.
+
 ## LLM readiness (Phase 1)
 
 - `public/llms.txt`: prepend "What Venmail is" — positioning paragraph,

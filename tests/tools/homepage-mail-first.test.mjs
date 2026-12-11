@@ -9,7 +9,7 @@ const readSource = path => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('the homepage follows the agreed experience-led flow', async () => {
   const homepage = await readSource('../../src/pages/index.jsx');
-  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<ProductOverview />', '<FoundersSection />', 'id="pricing"', '<MezaExperience ', '<MailAndMoreStory />', '<StartupComparison />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />', 'id="migration"'];
+  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<SuiteGlance />', 'id="pricing"', '<MezaExperience ', '<MailAndMoreStory />', '<StartupComparison />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />'];
   let cursor = -1;
   for (const name of names) {
     const position = homepage.indexOf(name);
@@ -44,6 +44,7 @@ test('the hero is concise and the Meza demonstration follows trust', async () =>
   assert.match(await readSource('../../src/pages/index.jsx'), /<MezaExperience copy=\{copy\}/);
   assert.match(experience, /<WorkflowReplay \/>/);
   assert.match(experience, /Example data/);
+  assert.doesNotMatch(experience, /data-classic-inbox-showcase/);
 });
 
 test('hero uses Mail and more headline with humans and AI agents subline', async () => {
@@ -95,8 +96,10 @@ test('hero names growth-focused founders with verified proof tied to pricing con
 
 test('homepage names competitors in comparison and enterprise section is off homepage', async () => {
   const sections = await readSource('../../src/components/home/HomepageSections.jsx');
-  assert.match(sections, /id="founders"/);
-  assert.match(sections, /Built for growth-focused founders/);
+  assert.match(sections, /export function SuiteGlance/);
+  assert.match(sections, /One workspace\. Every outcome\./);
+  assert.match(sections, /Send & be seen/);
+  assert.match(sections, /Win customers/);
   assert.match(sections, /Google Workspace/);
   assert.match(sections, /Microsoft 365/);
   assert.match(sections, /Zoho Mail/);
@@ -104,6 +107,7 @@ test('homepage names competitors in comparison and enterprise section is off hom
   assert.doesNotMatch(sections, /Included \(setup may apply\)/);
   const homepage = await readSource('../../src/pages/index.jsx');
   assert.doesNotMatch(homepage, /EnterpriseAndPartners/);
+  assert.doesNotMatch(homepage, /<ProductOverview|<FoundersSection|id="migration"/);
 });
 
 test('LLM surfaces carry the founder positioning consistently', async () => {

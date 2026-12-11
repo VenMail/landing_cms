@@ -6,7 +6,6 @@ import { trackCTAClick } from '@/utils/trackConversion';
 import { SigningScene, OfficeScene, MeetingAccent } from './FeatureScenes';
 import WorkflowReplay from './WorkflowReplay';
 import BrandHeroArtwork from './BrandHeroArtwork';
-import InboxPreviewLightbox from './InboxPreviewLightbox';
 import LocalizedHero from './LocalizedHero';
 
 const stories = [
@@ -28,10 +27,6 @@ export function MezaExperience({ copy }) {
     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-orange-800">{copy.mezaLabel}</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.mezaHeading}</h2><p className="mt-5 text-base leading-7 text-[#66564d]">{copy.mezaDescription}</p><ul className="mt-7 space-y-3 border-t border-[#eadfd7] pt-5 text-sm text-[#66564d]"><li>{copy.mezaDomain}</li><li>{copy.mezaDelivery}</li><li>{copy.mezaFollowup}</li></ul><a href="/product/mail" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.mezaExplore} ↗</a></div>
       <div><p className="mb-2 text-sm text-[#76665c]">Example data</p><WorkflowReplay /></div>
-    </div>
-    <div data-classic-inbox-showcase className="mx-auto mt-16 max-w-6xl border-t border-[#eadfd7] pt-10 sm:mt-20 sm:pt-12">
-      <div className="mb-6 max-w-2xl"><p className="text-xs font-semibold uppercase tracking-[.16em] text-orange-800">Email</p><h3 className="mt-3 text-2xl font-semibold tracking-[-.035em] text-[#241b18] sm:text-3xl">Classic inbox</h3><p className="mt-3 text-base leading-7 text-[#66564d]">Folders, search, compose and email tools.</p></div>
-      <InboxPreviewLightbox />
     </div>
   </section>;
 }
