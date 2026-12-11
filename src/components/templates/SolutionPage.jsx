@@ -113,7 +113,7 @@ export default function SolutionPage({ solution }) {
         <div className="max-w-screen-xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Built for Your Workflow
+              {solution.capabilitiesTitle || 'Built for Your Workflow'}
             </h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -134,6 +134,40 @@ export default function SolutionPage({ solution }) {
           </div>
         </div>
       </section>
+
+      {/* Founder playbook (optional, data-driven) */}
+      {solution.playbook && (
+        <section className={`${colors.highlight} py-20 px-4`}>
+          <div className="max-w-screen-xl mx-auto">
+            <p className="font-semibold uppercase tracking-wide text-gray-700 mb-4">
+              {solution.playbook.eyebrow}
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              {solution.playbook.title}
+            </h2>
+            <p className="text-lg text-gray-700 max-w-3xl">
+              {solution.playbook.intro}
+            </p>
+            <ol className="mt-12 max-w-5xl">
+              {solution.playbook.steps.map((step, idx) => (
+                <li key={step.title} className="grid gap-3 border-t border-gray-300 py-8 md:grid-cols-[4rem_1fr_auto] md:gap-8">
+                  <span className="text-2xl font-bold text-gray-900">{String(idx + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{step.title}</h3>
+                    <p className="text-gray-700 leading-relaxed">{step.text}</p>
+                  </div>
+                  <a href={step.href} className={`inline-flex items-center font-medium ${colors.link}`}>
+                    {step.action} &rarr;
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 max-w-3xl text-sm leading-relaxed text-gray-600">
+              {solution.playbook.note}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Features detail */}
       <section className="bg-gray-50 py-20 px-4">

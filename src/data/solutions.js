@@ -53,52 +53,104 @@ export const solutions = {
   },
   founders: {
     slug: "founders",
-    category: "For Founders & Solopreneurs",
+    category: "For Growth-Focused Founders",
     headline: "Your First 100 Customers",
     description:
-      "No sales team? No problem. Everything you need to find leads, run campaigns, and close deals — cut to fit how you actually work.",
+      "No sales team? No problem. Send from a domain prospects trust, score campaigns before they land in spam, book meetings and follow up automatically, and get agreements signed — every step in one workspace.",
     heroImage: "/solutions/founder/section-1.png",
     heroImageAlt: "Founder at work",
     accentColor: "orange",
+    capabilitiesTitle: "Everything a founder needs to send, sell and sign",
     capabilities: [
       {
-        icon: "mail",
-        title: "AI Email Assistant",
+        icon: "shield",
+        title: "Know your domain rank",
         description:
-          "Write compelling outreach, follow up automatically, and manage your inbox with AI.",
+          "See your domain reputation score and sending IP score before you send, so you can fix problems instead of discovering them in the spam folder.",
       },
       {
-        icon: "users",
-        title: "Lead Discovery",
+        icon: "lock",
+        title: "DKIM, SPF & DMARC setup",
         description:
-          "Find prospects in your target market with AI-powered company analysis.",
+          "Venmail helps you set up DKIM, SPF and DMARC authentication for your domain, with guided DNS setup and migration support.",
+      },
+      {
+        icon: "mail",
+        title: "Spam scoring before you send",
+        description:
+          "Venmail scores your email for spam risk and flags content, formatting and link problems before sending, so campaigns start with a clean sheet.",
       },
       {
         icon: "calendar",
-        title: "Meeting Scheduling",
+        title: "Scheduling & follow-ups",
         description:
-          "Share booking links, manage calendars, and join video calls from your inbox.",
+          "Share booking links, manage calendars and join video calls from your inbox, with follow-up suggestions so no reply goes cold.",
+      },
+      {
+        icon: "document",
+        title: "Sign agreements with confidence",
+        description:
+          "Send agreements for easy electronic signing, track who has signed, and download completed documents — backed by a full cryptographic trace of the signing.",
       },
       {
         icon: "chart",
-        title: "Campaign Analytics",
+        title: "Campaigns & prospect follow-up",
         description:
-          "Track opens, clicks, and replies to understand what works.",
+          "Find prospects, run campaigns and track opens, clicks and replies to understand what works. Open signals are estimates affected by privacy settings.",
       },
     ],
-    featureSectionTitle: "Close Deals Without a Sales Team",
+    featureSectionTitle: "Send email your prospects actually see.",
     featureSectionSubtitle:
-      "VenMail helps you write compelling outreach, find the right prospects, and automate follow-ups — so you can focus on building your product.",
+      "Domain scores, authentication setup and spam scoring protect your outreach; scheduling, follow-ups and signing turn replies into customers and closed agreements — so you can focus on building your product.",
     featureImage: "/campaign_composer.png",
     featureImageAlt: "Venmail campaign composer",
     benefits: [
-      "AI-powered email composition",
-      "Prospect discovery built in",
-      "Automated follow-up sequences",
-      "Meeting scheduling from inbox",
-      "Campaign analytics and tracking",
-      "Paid plans for business domains",
+      "Domain reputation and sending IP scores before you send",
+      "Guided DKIM, SPF and DMARC setup",
+      "Spam scoring on your email before sending",
+      "Scheduling, booking links and follow-up suggestions",
+      "Easy document signing with a cryptographic trace",
+      "Campaigns, prospect discovery and reply tracking",
     ],
+    playbook: {
+      eyebrow: "The founder playbook",
+      title: "From first send to signed agreement.",
+      intro:
+        "Five steps growth-focused founders run in Venmail — so outreach lands in the inbox, meetings get booked, and deals close on paper.",
+      steps: [
+        {
+          title: "Know how your domain ranks",
+          text: "Check your domain reputation score and sending IP score before your first campaign. If your domain is starting from zero — or from a damaged history — Venmail shows you where you stand instead of letting prospects find you in spam.",
+          href: "/developers",
+          action: "Check your domain signals",
+        },
+        {
+          title: "Pass DKIM, SPF and DMARC",
+          text: "Authentication is how mailbox providers verify you really own the domain you send from. Venmail helps you set up DKIM, SPF and DMARC, with guided DNS setup and migration support along the way.",
+          href: "/migration",
+          action: "Get guided DNS setup",
+        },
+        {
+          title: "Score every email before you send",
+          text: "Venmail scores your email for spam risk and flags duplicate text, formatting issues, broken links and other deliverability problems before sending — fix them first, then hit send with confidence.",
+          href: "/tools/email-header-analyzer",
+          action: "Analyze a message header",
+        },
+        {
+          title: "Book the meeting, keep the follow-up",
+          text: "Scheduling is built in: share booking links, manage calendars and join video calls from your inbox. Follow-up suggestions and campaign tracking keep conversations moving until a reply becomes a meeting — and a meeting becomes a customer.",
+          href: "/product/booking",
+          action: "Explore booking",
+        },
+        {
+          title: "Close with a signed agreement",
+          text: "Upload the agreement, place signature fields and send it for easy electronic signing — together or in sequence, for up to 10 signers. Track draft, pending and completed status, download the finished document, and rely on a full cryptographic trace of who signed what, and when.",
+          href: "/product/documents-signatures",
+          action: "Explore signing",
+        },
+      ],
+      note: "Scores are estimates to guide setup and sending — recipient mailbox providers decide inbox placement. Custom-domain activation requires a verified domain and a paid plan.",
+    },
     pricingImage: "/personal_booking.png",
     pricingImageAlt: "Venmail personal booking page",
     pricingTitle: "Choose a Plan for Your Team",
