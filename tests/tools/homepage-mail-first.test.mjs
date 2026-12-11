@@ -161,6 +161,10 @@ test('pricing teaser uses the configured plans and activation condition', async 
   assert.match(homepage, /href="\/pricing"/);
   assert.match(homepage, /copy\.planCondition/);
   assert.equal(homeLocale.en.planCondition, 'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.');
+  assert.match(homepage, /copy\.pricingSubheading/);
+  assert.equal(homeLocale.en.pricingSubheading, 'Plans start at $1 per mailbox — $5/month for 5 mailboxes, $20/month for 30, then $1/month for each extra.');
+  assert.ok(homeLocale['hi-IN'].pricingSubheading);
+  assert.ok(homeLocale['pt-BR'].pricingSubheading);
 });
 
 test('trust proof is gated and service links remain available', async () => {

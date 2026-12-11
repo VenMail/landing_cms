@@ -64,6 +64,7 @@ for (const text of [
   'Take your inbox anywhere.',
   'Connect Telegram to read and draft there too.',
   'More possibilities. Less cost.',
+  'Plans start at $1 per mailbox',
   'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.',
   '/professional-address-art.webp',
 ]) assert.ok(homepage.includes(text), `homepage: ${text}`);
