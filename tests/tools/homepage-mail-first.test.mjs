@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { homeLocale } from '../../src/components/home/homeLocale.mjs';
+import { BUSINESS_INCLUDED_ACCOUNTS, BUSINESS_MONTHLY_USD } from '../../src/config/pricing.mjs';
+import pricingGuide from '../../src/data/content/articles/business-email-pricing-guide.mjs';
 
 const readSource = path => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('the homepage follows the agreed experience-led flow', async () => {
   const homepage = await readSource('../../src/pages/index.jsx');
-  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<MezaExperience ', '<MailAndMoreStory />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />', 'id="migration"', 'id="pricing"'];
+  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<ProductOverview />', '<FoundersSection />', 'id="pricing"', '<MezaExperience ', '<MailAndMoreStory />', '<StartupComparison />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />', 'id="migration"'];
   let cursor = -1;
   for (const name of names) {
     const position = homepage.indexOf(name);
@@ -76,6 +78,53 @@ test('hero free-email link targets agents and offers a copyable agent prompt', a
   assert.match(localizedHero, /six-digit code/);
   assert.match(localizedHero, /signupUrl\('assistant'\)/);
   assert.match(localizedHero, /aria-label=\{promptCopied \? copy\.agentPromptCopied : copy\.copyAgentPrompt\}/);
+});
+
+test('hero names startups and founders with verified proof tied to pricing config', async () => {
+  assert.equal(homeLocale.en.audienceLabel, 'For startups and founders');
+  assert.equal(homeLocale['en-IN'].audienceLabel, homeLocale.en.audienceLabel);
+  assert.notEqual(homeLocale['hi-IN'].audienceLabel, homeLocale.en.audienceLabel);
+  assert.notEqual(homeLocale['pt-BR'].audienceLabel, homeLocale.en.audienceLabel);
+  assert.ok(homeLocale.en.heroProof.includes('8,000+ email accounts'));
+  assert.ok(homeLocale.en.heroProof.includes(`$${BUSINESS_MONTHLY_USD}`));
+  assert.ok(homeLocale.en.heroProof.includes(`${BUSINESS_INCLUDED_ACCOUNTS}`));
+  const localizedHero = await readSource('../../src/components/home/LocalizedHero.jsx');
+  assert.match(localizedHero, /copy\.audienceLabel/);
+  assert.match(localizedHero, /copy\.heroProof/);
+});
+
+test('homepage names competitors in comparison and enterprise section is off homepage', async () => {
+  const sections = await readSource('../../src/components/home/HomepageSections.jsx');
+  assert.match(sections, /id="founders"/);
+  assert.match(sections, /Built for growing startups/);
+  assert.match(sections, /Google Workspace/);
+  assert.match(sections, /Microsoft 365/);
+  assert.match(sections, /Zoho Mail/);
+  assert.match(sections, /What is Venmail best for\?/);
+  const homepage = await readSource('../../src/pages/index.jsx');
+  assert.doesNotMatch(homepage, /EnterpriseAndPartners/);
+});
+
+test('LLM surfaces carry the founder positioning consistently', async () => {
+  const llms = await readSource('../../public/llms.txt');
+  assert.match(llms, /growth office suite for growing startups and founders/i);
+  assert.match(llms, /\$20\/month for up to 30 mailboxes/);
+  assert.match(llms, /8,000\+ email accounts/);
+  assert.match(llms, /Assistant Mail signup/);
+  const seo = await readSource('../../src/components/SeoDefaults.jsx');
+  assert.match(seo, /Email & Growth Office Suite for Startups/);
+  assert.match(seo, /growth office suite for growing startups and founders/i);
+  assert.match(seo, /featureList/);
+  assert.match(seo, /"@type": "Offer"/);
+});
+
+test('pricing guide Venmail row matches flat Business pricing', () => {
+  const table = pricingGuide.find(item => item.type === 'table');
+  const row = table.rows.find(item => item[0] === 'Venmail Business');
+  assert.deepEqual(row, ['Venmail Business', '$240/year', '$240/year', '$240/year']);
+  const callout = pricingGuide.find(item => item.type === 'callout');
+  assert.match(callout.text, /flat team price/);
+  assert.doesNotMatch(callout.text, /costs more than the cheapest/);
 });
 
 test('agent and Telegram capabilities each have one dedicated section', async () => {

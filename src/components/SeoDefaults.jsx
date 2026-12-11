@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { PRICING_PREVIEW } from '@/config/pricing.mjs';
 
 const TITLES = {
-  '/': 'Custom Domain Email for Business — Venmail',
+  '/': 'Email & Growth Office Suite for Startups — Venmail',
   '/pricing': 'Business Email Pricing & Plans — Venmail',
   '/product/mail': 'Professional Email Hosting on Your Domain — Venmail',
   '/ai-inbox-agents': 'AI Email Agents — Venmail',
@@ -18,7 +18,7 @@ export default function SeoDefaults() {
   const path = (asPath || '/').split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   const title = TITLES[path] || `${path.split('/').filter(Boolean).pop()?.replaceAll('-', ' ') || 'Business email'} — Venmail`;
   const descriptions = {
-    '/': 'Professional email hosting for your company. Get a custom domain email and company email address your team can use to send, reply, and follow up with confidence.',
+    '/': 'Venmail is the email-first growth office suite for growing startups and founders: professional email on your domain, campaigns, meetings, documents and AI agent inboxes at flat team pricing — Business $20/month for up to 30 mailboxes.',
     '/product/mail': 'Professional email hosting on your own domain. Create a company email address, draft with AI, track follow-ups, and manage business email in one place.',
     '/pricing': 'Compare Venmail business email pricing. See monthly and annual plans for custom domain email, shared storage, and team mailboxes.',
     '/ai-inbox-agents': 'Connect AI agents to business email and workflows with scoped permissions.',
@@ -27,7 +27,7 @@ export default function SeoDefaults() {
     '/contact-us': 'Get a quick demo, a clear proposal, or help setting up your company email. Talk to Venmail by email, call, or Zoom.',
   };
   const description = descriptions[path] || (path === '/'
-    ? 'Professional email hosting for your company. Get a custom domain email and company email address your team can use to send, reply, and follow up with confidence.'
+    ? 'Venmail is the email-first growth office suite for growing startups and founders: professional email on your domain, campaigns, meetings, documents and AI agent inboxes at flat team pricing — Business $20/month for up to 30 mailboxes.'
     : path === '/pricing'
       ? 'Compare Venmail business email pricing. See monthly and annual plans for custom domain email, shared storage, and team mailboxes.'
       : 'Professional email hosting on your business domain, with calendar, contacts and shared storage. Explore Venmail plans and get help moving your team.');
@@ -38,8 +38,21 @@ export default function SeoDefaults() {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: "VenMail",
+        description: "Venmail is the email-first growth office suite for growing startups and founders: professional email on your domain, campaigns and prospect follow-up, meetings, signing and documents, and AI agents with their own inboxes — in one workspace at flat team pricing, not per-seat rent.",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
+        offers: [
+          { "@type": "Offer", price: "5", priceCurrency: "USD", description: "Standard plan, $5/month for up to 5 mailboxes" },
+          { "@type": "Offer", price: "20", priceCurrency: "USD", description: "Business plan, $20/month for up to 30 mailboxes, then $1/month per additional mailbox" },
+        ],
+        featureList: [
+          "Custom-domain business email",
+          "AI agents with dedicated inboxes",
+          "Campaigns and prospect follow-up",
+          "Calendar, meetings and document signing",
+          "Guided migration and DNS setup",
+        ],
+        publisher: { "@type": "Organization", name: "Venmail", url: "https://venmail.io" },
       }),
     }} />}
     {(PRICING_PREVIEW || process.env.NEXT_PUBLIC_VENMAIL_NOINDEX === "1") && <meta name="robots" content="noindex, nofollow" key="robots" />}

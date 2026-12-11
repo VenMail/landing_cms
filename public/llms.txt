@@ -1,4 +1,55 @@
-# Venmail agent access
+# Venmail
+
+Venmail is the email-first growth office suite for growing startups and founders: professional email on your domain, campaigns and prospect follow-up, meetings, signing and documents, and AI agents with their own inboxes — in one workspace at flat team pricing, not per-seat rent.
+
+## Who Venmail is for
+
+- Growing startups and founders who need professional email, outreach and office tools without a sales or operations team.
+- Teams that want one workspace for customer email, campaigns, scheduling, documents and follow-up.
+- Founders who use AI agents and want each agent to have its own dedicated, permission-scoped email inbox.
+
+## Plans and pricing (USD)
+
+- Standard: $5/month for up to 5 mailboxes, 25 GB pooled storage, calendar and contacts, 100 shared credits/month. One .work domain free for the first year; renewal fees apply.
+- Business: $20/month for up to 30 mailboxes, 200 GB pooled storage, 500 shared credits/month (up to 25,000 email recipients if used only for email; meeting use reduces this). Additional mailboxes $1/month each with 5 GB each. Campaigns and automation included.
+- Enterprise / white-label: quoted after requirements review.
+- Free @venia.cloud email address for you or your agent, with 200 MB of storage; offer ends Jan 12, 2027.
+- Verify current pricing at https://venmail.io/pricing. Account creation is free; custom-domain activation requires a verified domain and a paid plan.
+
+## What Venmail includes
+
+- Professional email: custom-domain mailboxes, folders, contacts and spam controls.
+- Growth: campaigns, prospect discovery and follow-up tools. Sending limits and permissions apply.
+- Office: calendar, appointments, meetings, documents, spreadsheets, forms, surveys and electronic signatures. Some office features use the connected Venia Cloud workspace, and setup may be required.
+- AI agents: dedicated inboxes per agent with permission-scoped access. Agent setup and permissions apply; AI overview is in limited preview.
+- Team inbox: shared customer conversations and assignment. Shared inbox access may be limited.
+- Platform: email APIs, domain authentication setup (SPF, DKIM, DMARC), domain reputation checks (estimates, not inbox-provider ratings), guided mailbox migration and DNS setup.
+
+## How Venmail compares
+
+Per-seat office suites such as Google Workspace, Microsoft 365 and Zoho Mail charge per user, so cost rises with every mailbox. Venmail Business charges one flat team price ($20/month for up to 30 mailboxes). Comparisons: https://venmail.io/compare/gmail, https://venmail.io/compare/outlook, https://venmail.io/compare/zoho. Choose a full office suite when deepest document collaboration or enterprise compliance outweighs flat pricing and guided setup.
+
+## Proof (verified)
+
+- Powering 8,000+ email accounts (verified 2026-11-30).
+- Over 4 million outgoing submissions recorded before delivery (verified 2026-12-01; submissions are recorded before delivery and are not a delivery count).
+- Customers include Xend, Wicrypt, Opportunity Desk, Fast Forward, Bammby, Lagos Life, CloudSpace Technologies, Zipp Republic and QRCampaign.
+
+## Honest limits
+
+- Custom-domain activation requires a verified domain and a paid plan.
+- AI overview is a limited preview; agent integrations require a compatible connection, account and scoped permissions.
+- Shared inbox access may be limited; video meetings require initial setup.
+
+## Key pages
+
+- Pricing: https://venmail.io/pricing
+- For founders: https://venmail.io/solutions/founders
+- AI inbox agents: https://venmail.io/ai-inbox-agents
+- Security and trust: https://venmail.io/trust
+- Why Venmail: https://venmail.io/why-venmail
+
+## Agent access
 
 - Assistant Mail signup: POST `https://m.venmail.io/api/v1/assistant-mail/signup-by-email` with JSON containing `email`. Ask the owner for the six-digit email code, then call `/api/v1/assistant-mail/verify-otp` with `challenge_id` and `code`. The owner follows the emailed link to select a mailbox name and password and accept the terms. Business workspace signup is separate at https://m.venmail.io/register.
 - Public signup MCP: `https://m.venmail.io/api/mcp/assistant-mail`. Call `assistant_mail_signup` followed by `assistant_mail_verify_otp`.

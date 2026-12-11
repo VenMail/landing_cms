@@ -8,7 +8,7 @@ import WorkspaceExperience from '@/components/home/WorkspaceExperience';
 import CustomerTrustStrip from '@/components/home/CustomerTrustStrip';
 import { customerTrust } from '@/data/customerTrust.mjs';
 import { MailAndMoreHero, MezaExperience, MailAndMoreStory } from '@/components/home/MailAndMoreStory';
-import { TrustStrip, AgentConnectivity, WorkAnywhere, EnterpriseAndPartners } from '@/components/home/HomepageSections';
+import { TrustStrip, ProductOverview, FoundersSection, StartupComparison, AgentConnectivity, WorkAnywhere } from '@/components/home/HomepageSections';
 import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, formatUsd } from '@/config/pricing.mjs';
 
 export default function Home() {
@@ -20,9 +20,18 @@ export default function Home() {
       <MailAndMoreHero locale={locale} />
       <CustomerTrustStrip {...customerTrust} />
       <TrustStrip />
+      <ProductOverview />
+      <FoundersSection />
+      <section id="pricing" lang={copy.lang} className="scroll-mt-24 border-t border-[#dadce0] bg-[#fffaf6] px-4 py-16 sm:px-6 md:py-24"><div className="mx-auto max-w-6xl">
+        <h2 className="text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.pricingHeading}</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">{plans.map(plan => <article key={plan.id} className="rounded-2xl border border-[#eadfd7] bg-white p-6 sm:p-8"><h3 className="text-xl font-semibold">{plan.name}</h3><p className="mt-5 text-4xl font-semibold tracking-[-.03em]">{formatUsd(plan.monthly)}<span className="ml-1 text-base font-normal text-[#66564d]">{copy.perMonth}</span></p><p className="mt-4 text-sm text-[#66564d]">{copy.upTo} {plan.id === 'standard' ? STANDARD_INCLUDED_ACCOUNTS : BUSINESS_INCLUDED_ACCOUNTS} {copy.mailboxes}</p><a href={businessSignupUrl(plan.id)} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#b9441f] px-5 text-sm font-semibold text-[#a63918] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.choose} {plan.name}</a></article>)}</div>
+        <a href="/pricing" className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.compare} ↗</a>
+        <p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.planCondition}</p><p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.pricingNote}</p>
+      </div></section>
       <MezaExperience copy={copy} />
       <WorkspaceExperience demoLabel={copy.demo} dismissLabel={locale === 'hi-IN' ? 'डेमो बंद करें' : locale === 'pt-BR' ? 'Fechar demonstração' : 'Dismiss demo'} />
       <MailAndMoreStory />
+      <StartupComparison />
 
       <section id="opportunities" className="scroll-mt-24 border-t border-[#eadfd7] bg-[#fff8f2] px-4 py-16 sm:px-6 md:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -39,14 +48,7 @@ export default function Home() {
         <h2 className="text-3xl font-semibold tracking-[-.04em] text-[#241b18] sm:text-4xl">{copy.trustHeading}</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[['migrationTitle', 'migrationBody', 'https://m.venmail.io/email-migrations/start'], ['deliveryTitle', 'deliveryBody', '/tools/email-header-analyzer'], ['storageTitle', 'storageBody', '/pricing'], ['supportTitle', 'supportBody', 'mailto:hello@venmail.io']].map(([title, body, href]) => <article key={title} className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h3 className="font-semibold text-[#241b18]">{copy[title]}</h3><p className="mt-3 text-sm leading-6 text-[#66564d]">{copy[body]}</p><a href={href} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.learnMore} ↗</a></article>)}</div>
       </div></section>
-      <EnterpriseAndPartners />
 
-      <section id="pricing" lang={copy.lang} className="scroll-mt-24 border-t border-[#dadce0] bg-[#fffaf6] px-4 py-16 sm:px-6 md:py-24"><div className="mx-auto max-w-6xl">
-        <h2 className="text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.pricingHeading}</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">{plans.map(plan => <article key={plan.id} className="rounded-2xl border border-[#eadfd7] bg-white p-6 sm:p-8"><h3 className="text-xl font-semibold">{plan.name}</h3><p className="mt-5 text-4xl font-semibold tracking-[-.03em]">{formatUsd(plan.monthly)}<span className="ml-1 text-base font-normal text-[#66564d]">{copy.perMonth}</span></p><p className="mt-4 text-sm text-[#66564d]">{copy.upTo} {plan.id === 'standard' ? STANDARD_INCLUDED_ACCOUNTS : BUSINESS_INCLUDED_ACCOUNTS} {copy.mailboxes}</p><a href={businessSignupUrl(plan.id)} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#b9441f] px-5 text-sm font-semibold text-[#a63918] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.choose} {plan.name}</a></article>)}</div>
-        <a href="/pricing" className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.compare} ↗</a>
-        <p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.planCondition}</p><p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.pricingNote}</p>
-      </div></section>
     </main>
     <MailFirstFooter />
   </div>;

@@ -57,3 +57,33 @@ export function EnterpriseAndPartners() {
   return <section className="border-t border-[#eadfd7] px-4 py-16 sm:px-6 md:py-20"><div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-8"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-orange-800">Enterprise &amp; partners</p><h2 className="mt-4 max-w-2xl text-3xl font-semibold leading-tight tracking-[-.04em] text-[#241b18] sm:text-4xl">Business email for organizations that need more control.</h2><p className="mt-4 max-w-2xl text-base leading-7 text-[#66564d]">Discuss migration, administration, storage, support and white-label requirements.</p></div><div className="flex flex-wrap gap-x-6"><a href="/enterprise" className={linkClass}>Explore enterprise email <span aria-hidden="true">↗</span></a><a href="/resources/partner" className={linkClass}>Partner program <span aria-hidden="true">↗</span></a></div></div></section>;
 }
 
+const founderOutcomes = [
+  ['Look professional from day one', 'Custom-domain email, a shared team inbox and calendars — the infrastructure of a bigger company, from your first hire.', '/product/mail', 'Explore business email'],
+  ['Win your first 100 customers', 'Find prospects, send campaigns and follow up from the same inbox — no sales team required.', '/solutions/founders', 'See the founder playbook'],
+  ['Run the business from one workspace', 'Meetings, booking, documents and signatures stay connected to the conversations that start them.', '/#mail-and-more', 'See mail and more'],
+  ['Grow the team — and its agents', 'Add mailboxes at flat team pricing, and give each AI agent its own dedicated, permission-scoped inbox.', '/ai-inbox-agents', 'Explore AI agents'],
+];
+
+export function FoundersSection() {
+  return <section id="founders" lang="en" className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 md:py-24"><div className="mx-auto max-w-6xl"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.16em] text-orange-800">Built for growing startups</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">Your first 100 customers start in your inbox.</h2><p className="mt-5 text-base leading-7 text-[#66564d]">Venmail gives founders the professional email, outreach and office tools of a bigger company — without hiring operations staff or renting software seat by seat.</p></div><div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">{founderOutcomes.map(([title, text, href, action]) => <article key={title} className="border-t border-[#e7d8ce] py-6"><h3 className="text-lg font-semibold text-[#241b18]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#66564d]">{text}</p><a href={href} className={`${linkClass} mt-3`}>{action}<span aria-hidden="true">↗</span></a></article>)}</div></div></section>;
+}
+
+const comparisonRows = [
+  ['Price at 30 mailboxes', '$20/month flat — up to 30 included', 'Per user × 30', 'Per user × 30', 'Per user × 30'],
+  ['Professional email on your domain', 'Included', 'Included', 'Included', 'Included'],
+  ['AI agents with dedicated inboxes', 'Built in, permission-scoped', 'Integrations and add-ons', 'Integrations and add-ons', 'Integrations and add-ons'],
+  ['Campaigns and prospect follow-up', 'Included', 'Separate tools', 'Separate tools', 'Separate tools'],
+  ['Documents, meetings and signing', 'Included (setup may apply)', 'Full office suite', 'Full office suite', 'Full office suite'],
+  ['Migration and DNS setup', 'Guided migration and DNS setup', 'Self-serve or partners', 'Self-serve or partners', 'Self-serve or partners'],
+];
+
+const comparisonFaqs = [
+  ['What is Venmail best for?', 'Growing startups and founders that want professional email plus growth and office tools in one workspace, at a flat team price instead of per-seat rent.'],
+  ['How much does Venmail cost for a 10-person startup?', 'Business is $20/month including up to 30 mailboxes, then $1/month per additional mailbox. Custom-domain activation requires a verified domain and a paid plan.'],
+  ['When should we choose Google Workspace or Microsoft 365 instead?', 'When the deepest office-suite breadth, ecosystem integrations or enterprise compliance requirements outweigh flat pricing and guided setup.'],
+];
+
+export function StartupComparison() {
+  return <section id="comparison" lang="en" className="scroll-mt-24 border-t border-[#eadfd7] bg-[#fffaf6] px-4 py-16 sm:px-6 md:py-24"><div className="mx-auto max-w-6xl"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.16em] text-orange-800">Why growing teams switch</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">Flat team pricing. The suite included.</h2><p className="mt-5 text-base leading-7 text-[#66564d]">Per-seat office suites charge again for every new hire. Venmail is priced for the team you are growing into.</p></div><div className="mt-10 overflow-x-auto"><table className="w-full min-w-[720px] border-collapse text-left text-sm"><caption className="sr-only">Venmail compared with Google Workspace, Microsoft 365 and Zoho Mail</caption><thead><tr className="border-b border-[#e7d8ce]"><th scope="col" className="py-3 pr-4 font-semibold text-[#806d60]">&nbsp;</th>{['Venmail', 'Google Workspace', 'Microsoft 365', 'Zoho Mail'].map(name => <th key={name} scope="col" className="px-4 py-3 font-semibold text-[#241b18]">{name}</th>)}</tr></thead><tbody>{comparisonRows.map(([label, venmail, google, microsoft, zoho]) => <tr key={label} className="border-b border-[#efe3d9]"><th scope="row" className="py-3 pr-4 font-semibold text-[#241b18]">{label}</th><td className="px-4 py-3 font-semibold text-[#a63918]">{venmail}</td><td className="px-4 py-3 text-[#66564d]">{google}</td><td className="px-4 py-3 text-[#66564d]">{microsoft}</td><td className="px-4 py-3 text-[#66564d]">{zoho}</td></tr>)}</tbody></table></div><p className="mt-4 text-xs leading-5 text-[#806d60]">Competitor pricing is per user and rises with each mailbox; verify current plans on official provider pages. Venmail Business is $20/month for up to 30 mailboxes, then $1/month per additional mailbox.</p><div className="mt-12 grid gap-x-8 sm:grid-cols-3">{comparisonFaqs.map(([question, answer]) => <article key={question} className="border-t border-[#e7d8ce] py-6"><h3 className="text-base font-semibold text-[#241b18]">{question}</h3><p className="mt-2 text-sm leading-6 text-[#66564d]">{answer}</p></article>)}</div></div></section>;
+}
+
