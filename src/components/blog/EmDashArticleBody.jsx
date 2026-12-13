@@ -3,6 +3,7 @@ import { useMemo } from "react";
 
 export function articleMediaUrl(value, origin) {
   if (typeof value !== "string" || !value.trim()) return null;
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
   try {
     const url = new URL(value, origin);
     return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : null;

@@ -300,7 +300,7 @@ let numericId = 0;
 
 function makeOpportunity(group, topic) {
   numericId += 1;
-  const [slug, title, primaryKeyword, problem] = topic;
+  const [slug, title, primaryKeyword, problem, image, topicPublishedAt] = topic;
   const metric = measured[slug];
   const guidance = clusterGuidance[group.cluster];
   const readerProfile = readerProfiles[group.cluster];
@@ -347,9 +347,19 @@ function makeOpportunity(group, topic) {
     internalLinks: ["/pricing", "/blog"],
     author: numericId % 2 === 0 ? "Ada from Venmail" : "Claire from Venmail",
     reviewer: "Venmail Email Operations",
-    publishedAt: "2026-08-15",
-    updatedAt: "2026-08-15",
+    ...(image ? { image } : {}),
+    publishedAt: topicPublishedAt ?? "2026-08-15",
+    updatedAt: topicPublishedAt ?? "2026-08-15",
   });
 }
 
-export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities]);
+const aiRepliesFollowUpTopic = [
+  "business-email-ai-replies-follow-up-reminders",
+  "Which business email has AI replies and follow-up reminders?",
+  "business email ai replies follow-up reminders",
+  "Compare Google Workspace, Microsoft 365, Zoho Mail and Venmail on AI-assisted replies, follow-up reminders and price for a small team.",
+  { src: "/blog/business-email-ai-replies-follow-up-reminders/featured.png", alt: "Business email options compared on AI replies, follow-up reminders and price" },
+  "2026-12-13",
+];
+
+export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic)]);

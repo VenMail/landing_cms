@@ -90,6 +90,7 @@ const selectedGuides = [
   "switch-email-provider-keep-same-address",
   "cloudflare-email-hosting-vs-email-routing",
   "wordpress-not-sending-email",
+  "business-email-ai-replies-follow-up-reminders",
 ];
 
 export function buildBlogLlms(articles, { preview = false } = {}) {

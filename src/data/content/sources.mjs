@@ -26,6 +26,16 @@ const entries = [
   ["google-helpful-content", "Google Search Central", "Creating helpful, reliable, people-first content", "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "official-guidance"],
   ["openai-crawlers", "OpenAI", "Overview of OpenAI crawlers", "https://developers.openai.com/api/docs/bots", "official-guidance"],
   ["dmarc-org", "DMARC.org", "DMARC overview", "https://dmarc.org/overview/", "standards-guidance"],
+  ["shipmail-google-workspace-pricing", "Shipmail", "Google Workspace pricing 2026: plans from $7 per user", "https://shipmail.to/blog/google-workspace-pricing", "pricing-guide"],
+  ["google-gmail-ai", "Google", "Gemini in Gmail: How to Use AI for Email", "https://workspace.google.com/products/gmail/ai/", "official-product"],
+  ["zoho-follow-up-reminders", "Zoho Mail", "Email Reminders & Follow ups", "https://www.zoho.com/mail/help/follow-up-emails.html", "official-docs"],
+  ["microsoft-copilot-business-pricing", "Microsoft", "Microsoft Copilot Plans and Pricing for Business", "https://www.microsoft.com/en-us/copilot/pricing/business", "official-product"],
+  ["seo-stuff-copilot-pricing", "SEO-Stuff", "How Much Does Microsoft Copilot Cost?", "https://www.seo-stuff.com/blog/microsoft-copilot-pricing-2026-guide", "pricing-guide"],
+  ["geotoolbox-copilot-pricing", "GeoToolbox", "Microsoft Copilot Pricing in 2026", "https://geotoolbox.ai/blog/copilot-pricing", "pricing-guide"],
+  ["itechguides-copilot-licensing", "iTechGuides", "Microsoft 365 Copilot Business Cost & Licensing", "https://www.itechguides.com/microsoft-365-copilot-business-cost-and-licensing-explained/", "pricing-guide"],
+  ["quidget-ai-email-tools", "Quidget", "7 AI Email Customer Support Tools Teams Trust in 2026", "https://quidget.ai/blog/ai-automation/best-ai-email-customer-support-tools-trusted-by-teams/", "pricing-guide"],
+  ["copilot-experts-pricing", "Copilot Experts", "Microsoft Copilot Pricing Explained", "https://copilot-experts.com/microsoft-copilot-pricing-guide/", "pricing-guide"],
+  ["aibusinessweekly-copilot-pricing", "AI Business Weekly", "Copilot Pricing 2026", "https://aibusinessweekly.net/p/copilot-pricing", "pricing-guide"],
 ];
 
 export const sources = Object.freeze([...entries.map(([id, publisher, title, url, kind]) => Object.freeze({

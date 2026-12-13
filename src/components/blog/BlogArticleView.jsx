@@ -7,14 +7,33 @@ function jsonLd(data) {
   return { __html: JSON.stringify(data).replaceAll("<", "\\u003c") };
 }
 
+function articleFaqs(article) {
+  if (article.portableText || !Array.isArray(article.body)) return [];
+  const start = article.body.findIndex((block) => block.type === "heading" && block.text === "Frequently asked questions");
+  if (start === -1) return [];
+  const faqs = [];
+  for (let index = start + 1; index < article.body.length; index += 1) {
+    const block = article.body[index];
+    const answer = article.body[index + 1];
+    if (block.type === "heading" && block.level === 3 && answer?.type === "paragraph") {
+      faqs.push({ question: block.text, answer: answer.text });
+      index += 1;
+    }
+  }
+  return faqs;
+}
+
 export function blogArticleHead({ article }) {
   const featuredImage = articleMediaUrl(article.image?.src, article.mediaOrigin);
   const socialImage = articleMediaUrl(article.socialImage, article.mediaOrigin) || featuredImage;
+  const faqs = articleFaqs(article);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.metaDescription,
+    inLanguage: "en",
+    ...(article.sources?.length && { citation: article.sources.map((source) => source.url) }),
     datePublished: article.publishedAt,
     ...(!article.portableText && { dateModified: article.updatedAt }),
     mainEntityOfPage: article.canonicalUrl,
@@ -51,6 +70,7 @@ export function blogArticleHead({ article }) {
       {article.noIndex && <meta name="robots" key="article-robots" content="noindex" />}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(articleJsonLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbJsonLd)} />
+      {faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "en", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) })} />}
     </>
   );
 }

@@ -89,6 +89,22 @@ export default function ContentBlocks({ blocks, sources }) {
             </div>
           );
         }
+        if (block.type === "figure") {
+          return (
+            <figure key={key}>
+              <img src={block.src} alt={block.alt} loading="lazy" className="w-full rounded-2xl" />
+              {block.caption && <figcaption className="mt-3 text-sm text-gray-500">{block.caption}</figcaption>}
+            </figure>
+          );
+        }
+        if (block.type === "quote") {
+          return (
+            <blockquote key={key} className="border-l-4 border-primary-600 pl-5 text-slate-800">
+              <p className="italic">“{block.text}”</p>
+              <SourceLinks sourceIds={block.sourceIds} sourcesById={sourcesById} />
+            </blockquote>
+          );
+        }
         return null;
       })}
     </div>

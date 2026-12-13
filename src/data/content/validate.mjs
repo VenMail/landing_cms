@@ -56,7 +56,7 @@ export function validateCatalog(catalog = getAllOpportunities()) {
     for (const id of item.evidenceSourceIds ?? []) if (!sourcesById[id]) errors.push(`${item.slug}: unknown source ${id}.`);
     for (const block of item.body ?? []) {
       for (const id of block.sourceIds ?? []) if (!item.evidenceSourceIds.includes(id)) errors.push(`${item.slug}: unresolved inline source ${id}.`);
-      if (!["heading", "paragraph", "callout", "list", "steps", "checklist", "table", "code"].includes(block.type)) errors.push(`${item.slug}: unsupported block ${block.type}.`);
+      if (!["heading", "paragraph", "callout", "list", "steps", "checklist", "table", "code", "figure", "quote"].includes(block.type)) errors.push(`${item.slug}: unsupported block ${block.type}.`);
     }
     if ((item.sources ?? []).length < 2) errors.push(`${item.slug}: needs two resolvable sources.`);
     if (!Array.isArray(item.alternatives) || item.alternatives.length < 1) errors.push(`${item.slug}: needs honest alternatives.`);
