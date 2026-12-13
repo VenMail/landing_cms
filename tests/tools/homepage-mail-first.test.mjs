@@ -62,7 +62,7 @@ test('hero uses Mail and more headline with humans and AI agents subline', async
   assert.match(localizedHero, /font-semibold/);
 });
 
-test('hero free-email link targets agents and offers a copyable agent prompt', async () => {
+test('free email offer lives in the idle banner with a copyable agent prompt, not the hero', async () => {
   assert.equal(homeLocale.en.personalSignup, 'Get a free email for your agent @venia.cloud (offer ends Jan 12, 2027)');
   assert.equal(homeLocale['en-IN'].personalSignup, homeLocale.en.personalSignup);
   assert.match(homeLocale['hi-IN'].personalSignup, /@venia\.cloud/);
@@ -72,13 +72,16 @@ test('hero free-email link targets agents and offers a copyable agent prompt', a
     assert.ok(homeLocale[key]?.agentPromptCopied, `${key}.agentPromptCopied`);
   }
   const localizedHero = await readSource('../../src/components/home/LocalizedHero.jsx');
-  assert.match(localizedHero, /from 'lucide-react'/);
-  assert.match(localizedHero, /<Copy/);
-  assert.match(localizedHero, /navigator\.clipboard\.writeText/);
-  assert.match(localizedHero, /llms\.txt/);
-  assert.match(localizedHero, /six-digit code/);
-  assert.match(localizedHero, /signupUrl\('assistant'\)/);
-  assert.match(localizedHero, /aria-label=\{promptCopied \? copy\.agentPromptCopied : copy\.copyAgentPrompt\}/);
+  assert.doesNotMatch(localizedHero, /personalSignup/);
+  assert.doesNotMatch(localizedHero, /copyAgentPrompt/);
+  const promptModule = await readSource('../../src/components/home/agentPrompt.mjs');
+  assert.match(promptModule, /navigator\.clipboard\.writeText/);
+  assert.match(promptModule, /llms\.txt/);
+  assert.match(promptModule, /six-digit code/);
+  const banner = await readSource('../../src/components/home/IdleOfferBanner.jsx');
+  assert.match(banner, /from '\.\/agentPrompt\.mjs'/);
+  assert.match(banner, /<Copy/);
+  assert.match(banner, /aria-label=\{promptCopied \? copiedLabel : copyLabel\}/);
 });
 
 test('free email offer appears as an idle-triggered dismissible top banner', async () => {

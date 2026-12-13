@@ -16,7 +16,7 @@ export default function Home() {
   const { locale, setLocale, copy } = useLocale();
   const plans = PLANS.filter(plan => ['standard', 'business'].includes(plan.id));
   return <div className="marketing-home bg-white text-[#202124]">
-    <IdleOfferBanner text={copy.personalSignup} href={signupUrl('assistant')} dismissLabel={copy.dismissOffer} lang={copy.lang} />
+    <IdleOfferBanner text={copy.personalSignup} href={signupUrl('assistant')} dismissLabel={copy.dismissOffer} copyLabel={copy.copyAgentPrompt} copiedLabel={copy.agentPromptCopied} lang={copy.lang} />
     <MailFirstHeader />
     <main id="main-content">
       <MailAndMoreHero locale={locale} />
