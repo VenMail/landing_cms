@@ -81,6 +81,22 @@ test('hero free-email link targets agents and offers a copyable agent prompt', a
   assert.match(localizedHero, /aria-label=\{promptCopied \? copy\.agentPromptCopied : copy\.copyAgentPrompt\}/);
 });
 
+test('free email offer appears as an idle-triggered dismissible top banner', async () => {
+  assert.equal(homeLocale.en.dismissOffer, 'Dismiss offer');
+  assert.ok(homeLocale['hi-IN'].dismissOffer);
+  assert.ok(homeLocale['pt-BR'].dismissOffer);
+  const banner = await readSource('../../src/components/home/IdleOfferBanner.jsx');
+  assert.match(banner, /12000/);
+  assert.match(banner, /pointermove/);
+  assert.match(banner, /keydown/);
+  assert.match(banner, /sessionStorage/);
+  assert.match(banner, /aria-label=\{dismissLabel\}/);
+  assert.match(banner, /prefers-reduced-motion/);
+  const homepage = await readSource('../../src/pages/index.jsx');
+  assert.match(homepage, /<IdleOfferBanner/);
+  assert.match(homepage, /signupUrl\('assistant'\)/);
+});
+
 test('hero names growth-focused founders with verified proof tied to pricing config', async () => {
   assert.equal(homeLocale.en.audienceLabel, 'For growth-focused founders');
   assert.equal(homeLocale['en-IN'].audienceLabel, homeLocale.en.audienceLabel);

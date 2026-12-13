@@ -9,12 +9,14 @@ import CustomerTrustStrip from '@/components/home/CustomerTrustStrip';
 import { customerTrust } from '@/data/customerTrust.mjs';
 import { MailAndMoreHero, MezaExperience, MailAndMoreStory } from '@/components/home/MailAndMoreStory';
 import { TrustStrip, SuiteGlance, StartupComparison, AgentConnectivity, WorkAnywhere } from '@/components/home/HomepageSections';
-import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, formatUsd } from '@/config/pricing.mjs';
+import IdleOfferBanner from '@/components/home/IdleOfferBanner';
+import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, formatUsd, signupUrl } from '@/config/pricing.mjs';
 
 export default function Home() {
   const { locale, setLocale, copy } = useLocale();
   const plans = PLANS.filter(plan => ['standard', 'business'].includes(plan.id));
   return <div className="marketing-home bg-white text-[#202124]">
+    <IdleOfferBanner text={copy.personalSignup} href={signupUrl('assistant')} dismissLabel={copy.dismissOffer} lang={copy.lang} />
     <MailFirstHeader />
     <main id="main-content">
       <MailAndMoreHero locale={locale} />
