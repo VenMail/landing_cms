@@ -48,6 +48,7 @@ const entries = [
   ["aws-ses-pricing", "Amazon Web Services", "Amazon SES pricing", "https://aws.amazon.com/ses/pricing/", "official-product"],
   ["aws-ses-pricing-plans-announcement", "Amazon Web Services", "Introducing Amazon SES pricing plans", "https://aws.amazon.com/blogs/messaging-and-targeting/introducing-amazon-simple-email-service-ses-pricing-plans/", "official-docs"],
   ["sendy-pricing", "Sendy", "Sendy pricing and license", "https://sendy.co/", "official-product"],
+  ["aws-ses-dedicated-ip-warming", "Amazon Web Services", "Warming up dedicated IP addresses (standard)", "https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip-warming.html", "official-docs"],
   ["zoho-campaigns-pricing", "Zoho", "Zoho Campaigns pricing plans", "https://www.zoho.com/campaigns/pricing.html", "official-product"],
   ["aimarketer-zoho-campaigns-pricing", "AiMarketer", "Zoho Campaigns Pricing and Cost by Plan and Contact Count", "https://aimarketer.com/blog/zoho-campaigns-pricing", "pricing-guide"],
 ];

@@ -14,6 +14,8 @@ test("VenMail vs SES and Zoho campaign sending article is published in Compariso
   assert.equal(article.image?.src, "/blog/venmail-vs-amazon-ses-zoho-campaign-sending/featured.png");
   const text = JSON.stringify(article.body);
   assert.match(text, /Sendy/);
+  assert.match(text, /dedicated IP/);
+  assert.match(text, /warm-up|warms/);
   assert.match(text, /ten times the subscriber base/);
   assert.match(text, /20,000 subscribers/);
   assert.match(text, /Frequently asked questions/);
