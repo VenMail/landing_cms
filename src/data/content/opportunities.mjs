@@ -357,7 +357,7 @@ const ownDomainSharedInboxAssignmentTopic = [
   "own-domain-email-shared-inbox-assignment",
   "Which email platform lets me use my own domain and also gives my support team a shared inbox to assign conversations?",
   "email platform own domain shared inbox assign conversations",
-  "Compare Google Workspace, Microsoft 365, Zoho Mail, Fastmail and Venmail on custom-domain support email, shared inbox assignment and price for a five-person support team.",
+  "Compare Google Workspace, Microsoft 365, Missive, Fastmail and Venmail on custom-domain support email, shared inbox assignment and price for a five-person support team.",
   { src: "/blog/own-domain-email-shared-inbox-assignment/featured.png", alt: "Email platforms compared on your own domain, a shared support inbox and conversation assignment" },
   "2026-12-20",
 ];

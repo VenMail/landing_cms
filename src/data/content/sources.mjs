@@ -40,7 +40,10 @@ const entries = [
   ["google-workspace-plan-pricing-help", "Google", "Compare Flexible and Annual/Fixed-Term payment plans", "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans", "official-docs"],
   ["microsoft-shared-mailboxes", "Microsoft", "About shared mailboxes in Microsoft 365", "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes", "official-docs"],
   ["microsoft-business-basic-pricing", "Microsoft", "Microsoft 365 Business Basic", "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic", "official-product"],
-  ["zoho-shared-mailbox-actions", "Zoho", "Shared Mailbox Actions", "https://www.zoho.com/mail/help/shared-mailbox-actions.html", "official-docs"],
+  ["missive-pricing", "Missive", "Pricing", "https://missiveapp.com/pricing", "official-product"],
+  ["missive-triage-assignment", "Missive", "Triage and assignment", "https://missiveapp.com/docs/core-features/triage-and-assignment", "official-docs"],
+  ["missive-email-accounts", "Missive", "Email accounts", "https://missiveapp.com/docs/core-features/connected-accounts/email-accounts", "official-docs"],
+  ["missive-accounts-faq", "Missive", "Connected Accounts FAQ", "https://missiveapp.com/docs/core-features/connected-accounts/faq", "official-docs"],
   ["fastmail-sharing-mail", "Fastmail", "Sharing mail", "https://www.fastmail.com/help/articles/360060590733/", "official-docs"],
 ];
 

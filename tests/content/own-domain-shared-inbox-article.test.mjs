@@ -14,8 +14,10 @@ test("own-domain shared inbox assignment article is published in Comparisons", (
   assert.equal(article.image?.src, "/blog/own-domain-email-shared-inbox-assignment/featured.png");
   const text = JSON.stringify(article.body);
   assert.match(text, /Collaborative Inbox/);
-  assert.match(text, /Shared Mailbox/);
+  assert.match(text, /Missive/);
+  assert.match(text, /team inbox/);
   assert.match(text, /not assigned|Unassigned/);
+  assert.doesNotMatch(text, /Zoho/);
   assert.match(text, /Frequently asked questions/);
   for (const block of article.body) {
     for (const id of block.sourceIds ?? []) assert.ok(sourcesById[id], `${id} resolves`);
