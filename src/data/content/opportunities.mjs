@@ -362,6 +362,15 @@ const ownDomainSharedInboxAssignmentTopic = [
   "2026-12-20",
 ];
 
+const venmailVsSesZohoCampaignsTopic = [
+  "venmail-vs-amazon-ses-zoho-campaign-sending",
+  "How does VenMail compare with Amazon SES and Zoho Mail for campaign sending?",
+  "venmail vs amazon ses zoho campaign sending pricing",
+  "Compare VenMail, Amazon SES with Sendy, and Zoho Campaigns for campaign sending to lists over 20,000 subscribers, with monthly costs at 20k, 40k and 100k subscribers.",
+  { src: "/blog/venmail-vs-amazon-ses-zoho-campaign-sending/featured.png", alt: "VenMail compared with Amazon SES and Zoho for campaign sending at large list sizes" },
+  "2026-12-20",
+];
+
 const aiRepliesFollowUpTopic = [
   "business-email-ai-replies-follow-up-reminders",
   "Which business email has AI replies and follow-up reminders?",
@@ -371,4 +380,4 @@ const aiRepliesFollowUpTopic = [
   "2026-12-13",
 ];
 
-export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic)]);
+export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), venmailVsSesZohoCampaignsTopic)]);

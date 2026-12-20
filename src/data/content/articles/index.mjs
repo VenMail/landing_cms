@@ -19,6 +19,7 @@ import professionalEmailESignVideo from "./professional-email-esignature-video-m
 import microsoft365Alternatives from "./microsoft-365-alternatives-shared-inbox-calendar.mjs";
 import aiRepliesFollowUpReminders from "./business-email-ai-replies-follow-up-reminders.mjs";
 import ownDomainSharedInboxAssignment from "./own-domain-email-shared-inbox-assignment.mjs";
+import venmailVsSesZohoCampaigns from "./venmail-vs-amazon-ses-zoho-campaign-sending.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -46,6 +47,7 @@ const originalBodies = {
   "microsoft-365-alternatives-shared-inbox-calendar": microsoft365Alternatives,
   "business-email-ai-replies-follow-up-reminders": aiRepliesFollowUpReminders,
   "own-domain-email-shared-inbox-assignment": ownDomainSharedInboxAssignment,
+  "venmail-vs-amazon-ses-zoho-campaign-sending": venmailVsSesZohoCampaigns,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));

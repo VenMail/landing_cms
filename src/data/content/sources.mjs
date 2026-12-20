@@ -45,6 +45,11 @@ const entries = [
   ["missive-email-accounts", "Missive", "Email accounts", "https://missiveapp.com/docs/core-features/connected-accounts/email-accounts", "official-docs"],
   ["missive-accounts-faq", "Missive", "Connected Accounts FAQ", "https://missiveapp.com/docs/core-features/connected-accounts/faq", "official-docs"],
   ["fastmail-sharing-mail", "Fastmail", "Sharing mail", "https://www.fastmail.com/help/articles/360060590733/", "official-docs"],
+  ["aws-ses-pricing", "Amazon Web Services", "Amazon SES pricing", "https://aws.amazon.com/ses/pricing/", "official-product"],
+  ["aws-ses-pricing-plans-announcement", "Amazon Web Services", "Introducing Amazon SES pricing plans", "https://aws.amazon.com/blogs/messaging-and-targeting/introducing-amazon-simple-email-service-ses-pricing-plans/", "official-docs"],
+  ["sendy-pricing", "Sendy", "Sendy pricing and license", "https://sendy.co/", "official-product"],
+  ["zoho-campaigns-pricing", "Zoho", "Zoho Campaigns pricing plans", "https://www.zoho.com/campaigns/pricing.html", "official-product"],
+  ["aimarketer-zoho-campaigns-pricing", "AiMarketer", "Zoho Campaigns Pricing and Cost by Plan and Contact Count", "https://aimarketer.com/blog/zoho-campaigns-pricing", "pricing-guide"],
 ];
 
 export const sources = Object.freeze([...entries.map(([id, publisher, title, url, kind]) => Object.freeze({
