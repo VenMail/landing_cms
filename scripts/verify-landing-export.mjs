@@ -76,7 +76,7 @@ for (const route of ['/ai-inbox-agents', '/product/meeting', 'https://venia.clou
 }
 assert.ok(homepage.includes('Powering 8,000+ email accounts'), 'homepage: verified account metric rendered');
 assert.ok(!/Trusted by 8,000\+ users/i.test(homepage), 'homepage: verified accounts are not described as unique users');
-assert.ok(!/Customer inquiry|Server accepted|simulated only|Policy missing/i.test(homepage), 'homepage: simulated product and delivery states absent');
+assert.ok(!/Customer inquiry|Server accepted|simulated only|Policy missing|No email (?:will be|was) sent|Example data|Sample support inbox|Example only\. No request|@[\w.-]+\.example\b|Synthetic example|demonstration values/i.test(homepage), 'homepage: simulated product and delivery states and demo narration absent');
 for (const plan of ['standard', 'business']) {
   assert.ok(pricing.includes(`type=business&amp;plan=${plan}`), `${plan}: signup intent rendered`);
 }

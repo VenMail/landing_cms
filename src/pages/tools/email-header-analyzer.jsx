@@ -80,7 +80,6 @@ export default function EmailHeaderAnalyzer() {
             <button onClick={reset} className="rounded-xl px-3 py-3 font-semibold text-slate-600 underline underline-offset-4">Clear</button>
           </div>
           {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-          {isSample && <p className="mt-4 text-sm text-slate-600">Synthetic example. These are demonstration values, not a real email delivery.</p>}
           <details className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-600"><summary className="cursor-pointer font-semibold">Privacy and optional usage measurement</summary><p className="mt-3 leading-6">The analyzer runs in this tab. Your pasted text is never included in analytics or sent to Venmail. The site uses its normal page analytics. Optional tool events contain only the action name and whether you used the sample.</p><label className="mt-3 flex items-start gap-3 leading-6"><input type="checkbox" className="mt-1" checked={countActions} onChange={e => setCountActions(e.target.checked)} />Count my tool actions in site analytics (optional).</label></details>
         </div>
         <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">

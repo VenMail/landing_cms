@@ -26,7 +26,7 @@ export function MezaExperience({ copy }) {
   return <section id="meza-experience" lang={copy.lang} className="scroll-mt-24 bg-white px-4 py-16 sm:px-6 md:py-24">
     <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div><p className="text-xs font-semibold uppercase tracking-[.16em] text-orange-800">{copy.mezaLabel}</p><h2 className="mt-4 text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.mezaHeading}</h2><p className="mt-5 text-base leading-7 text-[#66564d]">{copy.mezaDescription}</p><ul className="mt-7 space-y-3 border-t border-[#eadfd7] pt-5 text-sm text-[#66564d]"><li>{copy.mezaDomain}</li><li>{copy.mezaDelivery}</li><li>{copy.mezaFollowup}</li></ul><a href="/product/mail" className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.mezaExplore} ↗</a></div>
-      <div><p className="mb-2 text-sm text-[#76665c]">Example data</p><WorkflowReplay /></div>
+      <div><WorkflowReplay /></div>
     </div>
   </section>;
 }

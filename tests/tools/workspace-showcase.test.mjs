@@ -22,7 +22,8 @@ test('the shared inbox example is mounted at the team inbox section with custome
   assert.match(art, /Recent cases/);
   assert.match(art, /Rated \{item\.rating\.score\}\/5/);
   assert.match(art, /UserRound/);
-  assert.match(art, /Sample support inbox/);
+  assert.match(art, /Support inbox/);
+  assert.doesNotMatch(art, /Sample support inbox/);
   assert.doesNotMatch(art, />Example (?:data|summary|invitation|workflow)|Example (?:responses|conversation) ·/);
 });
 

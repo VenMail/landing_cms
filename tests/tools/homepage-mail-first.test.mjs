@@ -43,7 +43,7 @@ test('the hero is concise and the Meza demonstration follows trust', async () =>
   assert.equal(homeLocale.en.mezaHeading, 'Email, AI and your work.');
   assert.match(await readSource('../../src/pages/index.jsx'), /<MezaExperience copy=\{copy\}/);
   assert.match(experience, /<WorkflowReplay \/>/);
-  assert.match(experience, /Example data/);
+  assert.doesNotMatch(experience, /Example data/);
   assert.doesNotMatch(experience, /data-classic-inbox-showcase/);
 });
 

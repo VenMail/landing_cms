@@ -44,12 +44,11 @@ test('replay exposes mailbox controls and reduced-motion handling', async () => 
 });
 
 
-test('reply and follow-up disclose that no email is sent before and after the action', async () => {
+test('reply and follow-up present the real send flow without demo narration', async () => {
   const replay = await readSource('../../src/components/home/WorkflowReplay.jsx');
   assert.match(replay, /Edit reply/);
-  assert.match(replay, /No email will be sent\./);
-  assert.match(replay, /No email was sent\./);
-  assert.match(replay, /aria-describedby=\{sendNote\}/);
+  assert.match(replay, /Message sent\./);
+  assert.doesNotMatch(replay, /No email (?:will be|was) sent\.|aria-describedby=\{sendNote\}/);
   assert.doesNotMatch(replay, /Illustration only|Example only|Example sent|> Example data</);
   assert.match(replay, /Restart workflow replay/);
 });
@@ -61,7 +60,8 @@ test('message reader and reply demo preserve editable reviewed example flow', as
   assert.match(replay, /<textarea[\s\S]*?onChange=/);
   assert.match(replay, /Review reply/);
   assert.match(replay, /Send reply/);
-  assert.match(replay, /No email was sent/);
+  assert.match(replay, /Message sent\./);
+  assert.doesNotMatch(replay, /No email (?:will be|was) sent/);
   assert.match(replay, /focus-visible/);
   assert.match(replay, /prefers-reduced-motion/);
 });

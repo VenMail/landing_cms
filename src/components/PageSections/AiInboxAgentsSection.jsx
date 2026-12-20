@@ -60,7 +60,7 @@ const AiInboxAgentsSection = () => (
           height={1303}
           loading="lazy"
           sizes="(max-width: 492px) calc(150vw - 48px), 690px"
-          alt="Example Telegram conversation: an agent collects and confirms terms for e@venmail.io, then offers a draft for preview and sending for signature"
+          alt="Telegram conversation: an agent collects and confirms terms for e@venmail.io, then offers a draft for preview and sending for signature"
           className="absolute left-1/2 top-1/2 block h-auto w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2"
         />
         </div>

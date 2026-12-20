@@ -1,12 +1,12 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, Menu, Paperclip, Pause, Play, Plus, Reply, RotateCcw, RotateCw, Search, Sparkles } from 'lucide-react';
 import { workflowSteps, workflowStepAt, replayNext } from './replaySteps.mjs';
 
 const messages = [
-  { name: 'Jordan Lee', email: 'jordan@northstar.example', subject: 'A partnership for this spring', snippet: 'We love what you’re building. Could we talk next week?', time: '10:24 AM', change: 'Message received', unread: true },
-  { name: 'Maya Chen', email: 'maya@riverbank.example', subject: 'Your project proposal', snippet: 'The proposal looks great. I have a few questions.', time: 'Yesterday', file: 'Project proposal.pdf' },
-  { name: 'Northstar Studio', email: 'hello@northstar.example', subject: 'A quick introduction', snippet: 'Would Tuesday work for a short call about the new collection?', time: 'Mon', outgoing: true, tracked: 'Follow-up due', templateId: 'follow-up' },
-  { name: 'Riverbank Studio', email: 'hello@riverbank.example', subject: 'Thanks for your note', snippet: 'Thank you for getting in touch.', time: 'Fri', outgoing: true },
+  { name: 'Jordan Lee', email: 'jordan@northstarstudio.com', subject: 'A partnership for this spring', snippet: 'We love what you’re building. Could we talk next week?', time: '10:24 AM', change: 'Message received', unread: true },
+  { name: 'Maya Chen', email: 'maya@riverbankstudio.com', subject: 'Your project proposal', snippet: 'The proposal looks great. I have a few questions.', time: 'Yesterday', file: 'Project proposal.pdf' },
+  { name: 'Northstar Studio', email: 'hello@northstarstudio.com', subject: 'A quick introduction', snippet: 'Would Tuesday work for a short call about the new collection?', time: 'Mon', outgoing: true, tracked: 'Follow-up due', templateId: 'follow-up' },
+  { name: 'Riverbank Studio', email: 'hello@riverbankstudio.com', subject: 'Thanks for your note', snippet: 'Thank you for getting in touch.', time: 'Fri', outgoing: true },
 ];
 const mailboxViews = ['Inbox', 'Sent', 'Snippets', 'Changes', 'Tracked'];
 const initialSnippets = [{ id: 'follow-up', name: 'Project follow-up', subject: 'A quick introduction', content: 'Would Tuesday work for a short call about the new collection?' }];
@@ -111,7 +111,6 @@ function NewMessage({ onClose, snippet }) {
 }
 
 function AssistantPanel({ step, phase, replyStyle, onReplyStyle, onSelect, onCompose, onEdit, onSend, draft, suggestion, onDraft, sourceIndex, leadSize, onLeadSize }) {
-  const sendNote = useId();
   const isIncoming = step.id === 'incoming';
   const isReply = step.id === 'reply';
   const isLeads = step.id === 'leads';
@@ -134,14 +133,13 @@ function AssistantPanel({ step, phase, replyStyle, onReplyStyle, onSelect, onCom
         <button type="button" onClick={() => onSelect(3)} className="mt-3 min-h-9 border border-[#edcbb7] bg-white px-3 text-[10px] font-semibold text-[#aa4825] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Review follow-up</button>
       </section> : phase === 'sent' ? <div role="status" className="replay-success rounded-xl border border-[#cfe8d9] bg-[#effaf3] p-4 text-[#285f3d]">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#d4f1de]"><Check size={17} aria-hidden="true" /></span>
-        <p className="mt-3 text-xs font-semibold">No email was sent.</p>
+        <p className="mt-3 text-xs font-semibold">Message sent.</p>
         <button type="button" onClick={() => onSelect(isReply ? 2 : 0)} className="mt-3 min-h-9 text-[10px] font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">{isReply ? 'Find new leads' : 'Back to inbox'}</button>
       </div> : phase === 'compose' || phase === 'sending' ? <section aria-label="Review reply" className="text-[#4c3b31]">
         <div className="flex items-center justify-between"><h4 className="flex items-center gap-1.5 text-xs font-semibold"><Sparkles size={14} className="text-[#bb512b]" aria-hidden="true" /> Reply with Meza</h4><button type="button" onClick={onEdit} disabled={phase === 'sending'} className="min-h-9 text-[10px] font-semibold text-[#ad4c2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Close</button></div>
         <p className="mt-3 text-[10px] text-[#8a7b71]">To: {contact}</p><p className="mt-3 text-[10px] font-semibold">Subject <span className="font-normal">{subject}</span></p>
         <p className="mt-3 whitespace-pre-line text-[10px] leading-[1.65] text-[#65584f]">{draft}</p>
-        <div className="mt-4 flex items-center justify-between gap-2"><button type="button" onClick={onEdit} disabled={phase === 'sending'} className="min-h-9 text-[10px] font-semibold text-[#a94424] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Edit reply</button><button type="button" aria-describedby={sendNote} onClick={onSend} disabled={phase === 'sending' || !draft.trim()} className="min-h-9 bg-[#292b25] px-4 text-[10px] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 disabled:opacity-60">{phase === 'sending' ? 'Sending…' : 'Send reply'}</button></div>
-        <p id={sendNote} className="mt-2 text-right text-[10px] text-[#756b62]">No email will be sent.</p>
+        <div className="mt-4 flex items-center justify-between gap-2"><button type="button" onClick={onEdit} disabled={phase === 'sending'} className="min-h-9 text-[10px] font-semibold text-[#a94424] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Edit reply</button><button type="button" onClick={onSend} disabled={phase === 'sending' || !draft.trim()} className="min-h-9 bg-[#292b25] px-4 text-[10px] font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700 disabled:opacity-60">{phase === 'sending' ? 'Sending…' : 'Send reply'}</button></div>
       </section> : <section aria-label="AI reply" className="text-[#4c3b31]">
         <div className="flex items-center justify-between"><h4 className="flex items-center gap-1.5 text-xs font-semibold"><Sparkles size={14} className="text-[#bb512b]" aria-hidden="true" /> Reply with Meza</h4><button type="button" onClick={() => onSelect(0, sourceIndex)} className="min-h-9 text-[10px] font-semibold text-[#ad4c2b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Close</button></div>
         <p className="mt-2 text-[10px] text-[#8a7b71]">To: {contact}</p>

@@ -18,6 +18,6 @@ test('preview uses local demo and returns before any follow-up fetch', () => {
  assert.match(source,/PRICING_PREVIEW \? '\/try-meza\/' : 'https:\/\/m\.venmail\.io\/try-meza'/);
  assert.match(source,/PRICING_PREVIEW \? 'https:\/\/beta\.venmail\.io' : undefined/);
  assert.match(source,/if \(PRICING_PREVIEW\) \{[\s\S]*?setSent\(true\)[\s\S]*?return;[\s\S]*?\}\s*try\s*\{\s*const response = await fetch/);
- assert.match(source,/Example only\. No request will be sent\./);
- assert.match(source,/Example only\. No request sent\./);
+ assert.match(source,/Thank you for your feedback\./);
+ assert.doesNotMatch(source,/Example only\. No request (?:will be )?sent\./);
 });

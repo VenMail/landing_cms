@@ -4,8 +4,8 @@ import { queueCases, supportCases, updateCase } from './sharedInboxCases.mjs';
 import s from './SharedInboxScene.module.css';
 
 const team = [
-  { name: 'Maya Chen', email: 'maya@riverbank.example', initials: 'MC' },
-  { name: 'Noah Brown', email: 'noah@riverbank.example', initials: 'NB' },
+  { name: 'Maya Chen', email: 'maya@riverbankstudio.com', initials: 'MC' },
+  { name: 'Noah Brown', email: 'noah@riverbankstudio.com', initials: 'NB' },
 ];
 const ownerFilters = [['all', 'Mine and unclaimed'], ['unclaimed', 'Unclaimed'], ['mine', 'Mine']];
 
@@ -13,7 +13,7 @@ function Directory({ open, onSelect, id }) {
   return <aside id={id} aria-label="Shared inbox directory" className={s.directory} data-open={open}>
     <h4>Shared inboxes</h4>
     <button type="button" className={s.activeInbox} aria-current="true" onClick={onSelect}>
-      <span className={s.initials} aria-hidden="true">SU</span><span><strong>Support</strong><small>support@riverbank.example</small></span>
+      <span className={s.initials} aria-hidden="true">SU</span><span><strong>Support</strong><small>support@riverbankstudio.com</small></span>
     </button>
     <h4 className={s.teamHeading}><Users size={14} aria-hidden="true" />Team</h4>
     {team.map(person => <div className={s.member} key={person.email}>
@@ -34,7 +34,7 @@ function Thread({ item, cases, onOpen, onBack, headingRef }) {
     <button type="button" className={s.back} onClick={onBack}><ArrowLeft size={15} />Back to inbox</button>
     <header className={s.threadHead}>
       <div className={s.line}><h3 tabIndex={-1} ref={headingRef}>{item.subject}</h3><span className={s.status}>{item.status}</span></div>
-      <div className={s.sender}><span className={s.avatar}><UserRound size={19} aria-hidden="true" /></span><span><strong>Jordan Lee</strong><small>jordan@northstar.example</small></span></div>
+      <div className={s.sender}><span className={s.avatar}><UserRound size={19} aria-hidden="true" /></span><span><strong>Jordan Lee</strong><small>jordan@northstarstudio.com</small></span></div>
       <div className={s.meta}><button type="button" aria-controls={historyId} aria-expanded={history} onClick={() => setHistory(opened => !opened)}>
         <Clock3 size={13} aria-hidden="true" />{open} open · {cases.length - open} closed<ChevronDown size={13} aria-hidden="true" />
       </button><span>{latest ? <>Last rating {latest.score}/5 · {date}</> : 'No ratings yet'}</span></div>
@@ -92,8 +92,8 @@ export function SharedInboxScene() {
     setConversationOpen(false); setDirectoryOpen(false); setMessage(''); setSession(value => value + 1);
   }
   return <figure aria-label="Shared inbox workspace" className={s.frame}>
-    <figcaption><span><Inbox size={16} aria-hidden="true" />Sample support inbox</span>
-      <button type="button" aria-label="Restart shared inbox demo" onClick={restart}><RotateCcw size={15} aria-hidden="true" /></button>
+    <figcaption><span><Inbox size={16} aria-hidden="true" />Support inbox</span>
+      <button type="button" aria-label="Restart shared inbox" onClick={restart}><RotateCcw size={15} aria-hidden="true" /></button>
     </figcaption>
     <div className={s.workspace} data-conversation-open={conversationOpen}>
       <button type="button" className={s.directoryToggle} aria-expanded={directoryOpen} aria-controls={directoryId} onClick={() => setDirectoryOpen(open => !open)}>
@@ -101,7 +101,7 @@ export function SharedInboxScene() {
       </button>
       <Directory open={directoryOpen} id={directoryId} onSelect={backToInbox} />
       <section className={s.queue} aria-label="Support inbox">
-        <header><h3 ref={queueRef} tabIndex={-1}>Support</h3><small>support@riverbank.example</small></header>
+        <header><h3 ref={queueRef} tabIndex={-1}>Support</h3><small>support@riverbankstudio.com</small></header>
         <div className={s.tabs} role="group" aria-label="Inbox views">{['Team triage', 'All conversations'].map((label, index) =>
           <button type="button" key={label} aria-pressed={triage === (index === 0)} onClick={() => { setTriage(index === 0); setMessage(''); }}>{label}</button>)}</div>
         {triage && <div className={s.filters} role="group" aria-label="Queue owner">{ownerFilters.map(([key, label]) =>

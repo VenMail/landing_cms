@@ -1,13 +1,13 @@
 export const MAX_HEADER_LENGTH = 262144;
-export const SAMPLE_HEADERS = `From: Example shop <orders@example.org>
-To: Sample reader <reader@example.net>
-Subject: Synthetic order confirmation (not a real delivery)
-Authentication-Results: mx.example.net;
- spf=pass smtp.mailfrom=example.org;
- dkim=pass header.d=example.org;
- dmarc=pass header.from=example.org
-Received: from relay.example.org by mx.example.net; Fri, 04 Sep 2026 10:00:02 +0000
-Received: from shop.example.org by relay.example.org; Fri, 04 Sep 2026 10:00:00 +0000`;
+export const SAMPLE_HEADERS = `From: Harbor & Pine <orders@harborandpine.com>
+To: Alex Morgan <alex@northfieldbooks.com>
+Subject: Order confirmation
+Authentication-Results: mx.harborandpine.com;
+ spf=pass smtp.mailfrom=harborandpine.com;
+ dkim=pass header.d=harborandpine.com;
+ dmarc=pass header.from=harborandpine.com
+Received: from relay.harborandpine.com by mx.harborandpine.com; Fri, 04 Sep 2026 10:00:02 +0000
+Received: from shop.harborandpine.com by relay.harborandpine.com; Fri, 04 Sep 2026 10:00:00 +0000`;
 
 const METHODS = ['spf', 'dkim', 'dmarc'];
 const STATUS = new Set(['pass', 'fail', 'softfail', 'neutral', 'none', 'temperror', 'permerror', 'policy']);
