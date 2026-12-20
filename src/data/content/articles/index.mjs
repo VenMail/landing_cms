@@ -18,6 +18,7 @@ import customDomainSharedInbox from "./custom-domain-email-shared-inbox.mjs";
 import professionalEmailESignVideo from "./professional-email-esignature-video-meetings.mjs";
 import microsoft365Alternatives from "./microsoft-365-alternatives-shared-inbox-calendar.mjs";
 import aiRepliesFollowUpReminders from "./business-email-ai-replies-follow-up-reminders.mjs";
+import ownDomainSharedInboxAssignment from "./own-domain-email-shared-inbox-assignment.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -44,6 +45,7 @@ const originalBodies = {
   "professional-email-esignature-video-meetings": professionalEmailESignVideo,
   "microsoft-365-alternatives-shared-inbox-calendar": microsoft365Alternatives,
   "business-email-ai-replies-follow-up-reminders": aiRepliesFollowUpReminders,
+  "own-domain-email-shared-inbox-assignment": ownDomainSharedInboxAssignment,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));

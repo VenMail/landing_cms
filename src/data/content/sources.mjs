@@ -36,6 +36,12 @@ const entries = [
   ["quidget-ai-email-tools", "Quidget", "7 AI Email Customer Support Tools Teams Trust in 2026", "https://quidget.ai/blog/ai-automation/best-ai-email-customer-support-tools-trusted-by-teams/", "pricing-guide"],
   ["copilot-experts-pricing", "Copilot Experts", "Microsoft Copilot Pricing Explained", "https://copilot-experts.com/microsoft-copilot-pricing-guide/", "pricing-guide"],
   ["aibusinessweekly-copilot-pricing", "AI Business Weekly", "Copilot Pricing 2026", "https://aibusinessweekly.net/p/copilot-pricing", "pricing-guide"],
+  ["google-collaborative-inbox", "Google", "Use a group as a Collaborative Inbox", "https://support.google.com/a/users/answer/167430", "official-docs"],
+  ["google-workspace-plan-pricing-help", "Google", "Compare Flexible and Annual/Fixed-Term payment plans", "https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans", "official-docs"],
+  ["microsoft-shared-mailboxes", "Microsoft", "About shared mailboxes in Microsoft 365", "https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes", "official-docs"],
+  ["microsoft-business-basic-pricing", "Microsoft", "Microsoft 365 Business Basic", "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic", "official-product"],
+  ["zoho-shared-mailbox-actions", "Zoho", "Shared Mailbox Actions", "https://www.zoho.com/mail/help/shared-mailbox-actions.html", "official-docs"],
+  ["fastmail-sharing-mail", "Fastmail", "Sharing mail", "https://www.fastmail.com/help/articles/360060590733/", "official-docs"],
 ];
 
 export const sources = Object.freeze([...entries.map(([id, publisher, title, url, kind]) => Object.freeze({
