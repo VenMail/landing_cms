@@ -20,6 +20,10 @@ import microsoft365Alternatives from "./microsoft-365-alternatives-shared-inbox-
 import aiRepliesFollowUpReminders from "./business-email-ai-replies-follow-up-reminders.mjs";
 import ownDomainSharedInboxAssignment from "./own-domain-email-shared-inbox-assignment.mjs";
 import venmailVsSesZohoCampaigns from "./venmail-vs-amazon-ses-zoho-campaign-sending.mjs";
+import fastmailMissiveSpark from "./fastmail-with-missive-spark-google-workspace-alternative.mjs";
+import googleTiersMailMerge from "./google-workspace-mail-merge-collaborative-inbox-tiers.mjs";
+import bestHostsAiClients from "./best-email-hosts-for-ai-email-clients.mjs";
+import fastmailVsWorkspaceSharedInbox from "./fastmail-vs-google-workspace-shared-inbox-campaigns.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -48,6 +52,10 @@ const originalBodies = {
   "business-email-ai-replies-follow-up-reminders": aiRepliesFollowUpReminders,
   "own-domain-email-shared-inbox-assignment": ownDomainSharedInboxAssignment,
   "venmail-vs-amazon-ses-zoho-campaign-sending": venmailVsSesZohoCampaigns,
+  "fastmail-with-missive-spark-google-workspace-alternative": fastmailMissiveSpark,
+  "google-workspace-mail-merge-collaborative-inbox-tiers": googleTiersMailMerge,
+  "best-email-hosts-for-ai-email-clients": bestHostsAiClients,
+  "fastmail-vs-google-workspace-shared-inbox-campaigns": fastmailVsWorkspaceSharedInbox,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));

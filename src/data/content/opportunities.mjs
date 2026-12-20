@@ -371,6 +371,42 @@ const venmailVsSesZohoCampaignsTopic = [
   "2026-12-20",
 ];
 
+const fastmailMissiveSparkTopic = [
+  "fastmail-with-missive-spark-google-workspace-alternative",
+  "How does pairing Fastmail with Missive or Spark Mail work as a complete Google Workspace alternative?",
+  "fastmail missive spark google workspace alternative",
+  "What a Fastmail plus Missive or Spark Mail stack includes and costs for five people, and which parts of Google Workspace it does not replace.",
+  { src: "/blog/fastmail-with-missive-spark-google-workspace-alternative/featured.png", alt: "Fastmail paired with Missive or Spark Mail compared with Google Workspace" },
+  "2026-12-20",
+];
+
+const googleTiersMailMergeTopic = [
+  "google-workspace-mail-merge-collaborative-inbox-tiers",
+  "Which Google Workspace pricing tiers include Gmail Mail Merge and Google Groups Collaborative Inbox?",
+  "google workspace mail merge collaborative inbox tiers",
+  "Which Google Workspace Business tiers include Gmail Mail Merge and Groups Collaborative Inbox, at what price, and with what sending limits.",
+  { src: "/blog/google-workspace-mail-merge-collaborative-inbox-tiers/featured.png", alt: "Google Workspace tiers compared for Mail Merge and Collaborative Inbox" },
+  "2026-12-20",
+];
+
+const bestHostsAiClientsTopic = [
+  "best-email-hosts-for-ai-email-clients",
+  "What are the best business email hosting providers to pair with standalone AI email clients?",
+  "best business email hosting providers ai email clients",
+  "Fastmail, Zoho Mail, Proton Mail and VenMail compared as hosts to pair with standalone AI email clients such as Missive, Spark and Superhuman.",
+  { src: "/blog/best-email-hosts-for-ai-email-clients/featured.png", alt: "Business email hosts compared for pairing with standalone AI email clients" },
+  "2026-12-20",
+];
+
+const fastmailVsWorkspaceSharedInboxTopic = [
+  "fastmail-vs-google-workspace-shared-inbox-campaigns",
+  "Is Fastmail or Google Workspace better for a team that needs a shared inbox and campaigns to customers?",
+  "fastmail vs google workspace shared inbox campaigns",
+  "Fastmail and Google Workspace compared for a team that needs a shared support inbox with assignment and campaigns to customers.",
+  { src: "/blog/fastmail-vs-google-workspace-shared-inbox-campaigns/featured.png", alt: "Fastmail and Google Workspace compared for shared inbox and customer campaigns" },
+  "2026-12-20",
+];
+
 const aiRepliesFollowUpTopic = [
   "business-email-ai-replies-follow-up-reminders",
   "Which business email has AI replies and follow-up reminders?",
@@ -380,4 +416,4 @@ const aiRepliesFollowUpTopic = [
   "2026-12-13",
 ];
 
-export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), venmailVsSesZohoCampaignsTopic)]);
+export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), venmailVsSesZohoCampaignsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailMissiveSparkTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), googleTiersMailMergeTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), bestHostsAiClientsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailVsWorkspaceSharedInboxTopic)]);

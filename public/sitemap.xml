@@ -166,6 +166,9 @@
     <loc>https://venmail.io/blog/page/4</loc>
   </url>
   <url>
+    <loc>https://venmail.io/blog/page/5</loc>
+  </url>
+  <url>
     <loc>https://venmail.io/blog/cloudflare-email-hosting-vs-email-routing</loc>
     <lastmod>2026-08-15</lastmod>
   </url>
@@ -539,6 +542,22 @@
   </url>
   <url>
     <loc>https://venmail.io/blog/venmail-vs-amazon-ses-zoho-campaign-sending</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://venmail.io/blog/fastmail-with-missive-spark-google-workspace-alternative</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://venmail.io/blog/google-workspace-mail-merge-collaborative-inbox-tiers</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://venmail.io/blog/best-email-hosts-for-ai-email-clients</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://venmail.io/blog/fastmail-vs-google-workspace-shared-inbox-campaigns</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

@@ -51,6 +51,18 @@ const entries = [
   ["aws-ses-dedicated-ip-warming", "Amazon Web Services", "Warming up dedicated IP addresses (standard)", "https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip-warming.html", "official-docs"],
   ["zoho-campaigns-pricing", "Zoho", "Zoho Campaigns pricing plans", "https://www.zoho.com/campaigns/pricing.html", "official-product"],
   ["aimarketer-zoho-campaigns-pricing", "AiMarketer", "Zoho Campaigns Pricing and Cost by Plan and Contact Count", "https://aimarketer.com/blog/zoho-campaigns-pricing", "pricing-guide"],
+  ["google-gmail-mail-merge", "Google", "Send personalized emails with mail merge", "https://support.google.com/mail/answer/12921167", "official-docs"],
+  ["google-workspace-gmail-features-compare", "Google", "Compare Gmail features across Google Workspace editions", "https://knowledge.workspace.google.com/admin/gmail/compare-gmail-features-across-google-workspace-editions", "official-docs"],
+  ["google-groups-admin-faq", "Google", "Groups administrator FAQ", "https://knowledge.workspace.google.com/admin/groups/groups-administrator-faq", "official-docs"],
+  ["spark-pricing", "Spark", "Spark pricing plans", "https://sparkmailapp.com/pricing", "official-product"],
+  ["spark-connect-account", "Spark", "Connect to Your Email Account in Spark", "https://sparkmailapp.com/help/add-manage-accounts/connect-to-your-email-account-in-spark", "official-docs"],
+  ["superhuman-supported-accounts", "Superhuman", "Troubleshooting Login Issues", "https://help.superhuman.com/hc/en-us/articles/44999410406029-Troubleshooting-Login-Issues", "official-docs"],
+  ["superhuman-pricing", "Superhuman", "Superhuman Mail pricing", "https://superhuman.com/mail/pricing", "official-product"],
+  ["fastmail-account-limits", "Fastmail", "Account limits", "https://fastmail.help/hc/en-us/articles/1500000277382-Account-limits", "official-docs"],
+  ["proton-bridge-clients", "Proton", "Email clients supported by Proton Mail Bridge", "https://proton.me/support/clients-supported-bridge", "official-docs"],
+  ["proton-business-pricing", "Proton", "Business email plans and pricing", "https://proton.me/business/mail/pricing", "official-product"],
+  ["zoho-shared-mailbox-actions", "Zoho", "Shared Mailbox Actions", "https://www.zoho.com/mail/help/shared-mailbox-actions.html", "official-docs"],
+  ["missive-imap", "Missive", "IMAP", "https://missiveapp.com/docs/core-features/connected-accounts/email-accounts/imap", "official-docs"],
 ];
 
 export const sources = Object.freeze([...entries.map(([id, publisher, title, url, kind]) => Object.freeze({
