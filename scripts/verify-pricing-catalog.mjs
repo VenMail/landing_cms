@@ -15,7 +15,7 @@ assert.equal(response.ok, true, `Production pricing verification failed: HTTP ${
 const data = await response.json();
 assert.equal(data.success, true, 'Production pricing response is invalid');
 assert.equal(data.offer_version, 'bundled_v1', 'Production bundled pricing is not enabled');
-for (const [name, version, included, credits] of [['standard', 'standard_v4', 5, 100], ['business', 'business_v5', 30, 500]]) {
+for (const [name, version, included, credits] of [['standard', 'standard_v5', 5, 100], ['business', 'business_v6', 30, 500]]) {
   const server = data.plans?.[name];
   const local = PLANS.find(plan => plan.id === name);
   const estimate = getPlanEstimates(included)[name];

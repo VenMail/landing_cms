@@ -67,6 +67,7 @@ for (const text of [
   'Plans start at $1 per mailbox',
   'Growing past 30 mailboxes?',
   '$169.00',
+  'per extra 20,000 subscribers',
   'mailboxes included',
   'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.',
   '/professional-address-art.webp',
@@ -86,6 +87,8 @@ assert.ok(pricing.includes('/request-quote'), 'enterprise quote request rendered
 assert.ok(!pricing.includes('plan=enterprise'), 'enterprise remains quote-only');
 assert.ok(pricing.includes('type=personal'), 'personal mailbox remains separate');
 assert.ok(pricing.includes('Up to 30 mailboxes'), 'Business mailbox allowance rendered');
+assert.ok(pricing.includes('$160.00'), 'bulk campaign standard price rendered');
+assert.ok(pricing.includes('$128.00'), 'bulk campaign discounted price rendered');
 assert.ok(pricing.includes('500 shared monthly credits'), 'Business monthly email allowance rendered');
 assert.ok(!/unlimited email accounts/i.test(pricing), 'pricing does not claim unlimited email accounts');
 assert.ok(!pricing.includes('AI Rewrite'), 'retired rewrite offer absent');

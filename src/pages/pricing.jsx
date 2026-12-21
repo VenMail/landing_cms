@@ -3,6 +3,7 @@ import FAQs from '@/components/PageSections/FAQs';
 import PricingPlans, { FreeMailboxOffer } from '@/components/PageSections/PricingPlans';
 import PricingExitOffer from '@/components/PricingExitOffer';
 import PlanCalculator from '@/components/PlanCalculator';
+import BulkCampaignPricing from '@/components/PageSections/BulkCampaignPricing';
 import LocalizedPricing, { PricingLanguage, usePricingLocale } from '@/components/LocalizedPricing';
 import { useEffect } from 'react';
 import { signupWithAttribution } from '@/config/pricingLocales.mjs';
@@ -32,6 +33,7 @@ export default function Pricing() {
         </div>
         <PlanCalculator />
         <PricingPlans comparison />
+        <BulkCampaignPricing />
         <FreeMailboxOffer />
       </div>
     </section>

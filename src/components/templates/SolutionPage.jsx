@@ -1,4 +1,5 @@
 import CustomLayout from "@/components/layout/CustomLayout";
+import BulkCampaignPricing from "@/components/PageSections/BulkCampaignPricing";
 import { PLANS } from "@/config/pricing.mjs";
 
 const ICON_MAP = {
@@ -232,7 +233,7 @@ export default function SolutionPage({ solution }) {
               </p>
               <div className="mb-8 space-y-3 text-sm text-gray-700">
                 <p>Standard · ${standard.monthly}/month · 5 users included · 25 GB pooled storage</p>
-                <p>Business · ${business.monthly}/month · 30 users included · $1/month per additional user</p>
+                <p>Business · ${business.monthly}/month · 30 mailboxes included · $1/month per additional mailbox, less 10% per block of 50 additional</p>
               </div>
               <a href="/pricing" className={`inline-flex items-center font-medium ${colors.link}`}>
                 Compare pricing plans &rarr;
@@ -241,6 +242,8 @@ export default function SolutionPage({ solution }) {
           </div>
         </div>
       </section>
+
+      {solution.slug === "marketing" && <BulkCampaignPricing />}
 
       {/* CTA */}
       <section className="bg-slate-900 py-16 px-4">

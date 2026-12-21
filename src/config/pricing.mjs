@@ -60,6 +60,27 @@ export function additionalMailboxMonthlyCost(additionalCount) {
   return Math.round(total * 100) / 100;
 }
 
+export const CAMPAIGN_INCLUDED_SUBSCRIBERS = 20000;
+export const CAMPAIGN_BLOCK_SUBSCRIBERS = 20000;
+export const CAMPAIGN_BLOCK_MONTHLY_USD = 10;
+export const CAMPAIGN_SEND_CAP_MULTIPLIER = 10;
+export const BULK_CAMPAIGN_DISCOUNT_PERCENT = 20;
+export const BULK_CAMPAIGN_DISCOUNT_MONTHS = 12;
+
+export function campaignMonthlyCost(subscribers) {
+  const subs = Math.max(0, Math.trunc(Number(subscribers) || 0));
+  const extraBlocks = Math.max(0, Math.ceil((subs - CAMPAIGN_INCLUDED_SUBSCRIBERS) / CAMPAIGN_BLOCK_SUBSCRIBERS));
+  return BUSINESS_MONTHLY_USD + extraBlocks * CAMPAIGN_BLOCK_MONTHLY_USD;
+}
+
+export function campaignSendCap(subscribers) {
+  return Math.max(0, Math.trunc(Number(subscribers) || 0)) * CAMPAIGN_SEND_CAP_MULTIPLIER;
+}
+
+export const BULK_300K_SUBSCRIBERS = 300000;
+export const BULK_300K_STANDARD_MONTHLY_USD = campaignMonthlyCost(BULK_300K_SUBSCRIBERS);
+export const BULK_300K_DISCOUNTED_MONTHLY_USD = Math.round(BULK_300K_STANDARD_MONTHLY_USD * (1 - BULK_CAMPAIGN_DISCOUNT_PERCENT / 100));
+
 export function getPlanEstimates(accountCount) {
   const accounts = Math.max(1, Math.trunc(Number(accountCount) || 1));
   const businessAmount = BUSINESS_MONTHLY_USD + additionalMailboxMonthlyCost(accounts - BUSINESS_INCLUDED_ACCOUNTS);

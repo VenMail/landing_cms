@@ -3,6 +3,7 @@ import { useState, useRef } from "react";
 import ProductHero from "@/components/PageSections/ProductHero";
 import FeatureCard from "@/components/PageSections/FeatureCard";
 import ProductLayout from "@/components/layout/ProductLayout";
+import BulkCampaignPricing from "@/components/PageSections/BulkCampaignPricing";
 import { 
   EyeIcon, 
   ShieldCheckIcon, 
@@ -152,6 +153,7 @@ export default function EmailAutomation() {
           </div>
         </div>
       </section>
+      <BulkCampaignPricing />
     </ProductLayout>
   );
 }
