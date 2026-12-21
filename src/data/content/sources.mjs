@@ -63,6 +63,9 @@ const entries = [
   ["proton-business-pricing", "Proton", "Business email plans and pricing", "https://proton.me/business/mail/pricing", "official-product"],
   ["zoho-shared-mailbox-actions", "Zoho", "Shared Mailbox Actions", "https://www.zoho.com/mail/help/shared-mailbox-actions.html", "official-docs"],
   ["missive-imap", "Missive", "IMAP", "https://missiveapp.com/docs/core-features/connected-accounts/email-accounts/imap", "official-docs"],
+  ["zoho-mail-migration", "Zoho", "Migration to Zoho Mail from other email servers", "https://www.zoho.com/mail/help/adminconsole/migration.html", "official-docs"],
+  ["google-imap-import", "Google", "About importing email with the data import tool", "https://knowledge.workspace.google.com/admin/migrate/about-importing-email-with-the-data-import-tool", "official-docs"],
+  ["google-gwmmme-migrated-data", "Google", "What's migrated with GWMME?", "https://knowledge.workspace.google.com/admin/migrate/whats-migrated-with-gwmme", "official-docs"],
 ];
 
 export const sources = Object.freeze([...entries.map(([id, publisher, title, url, kind]) => Object.freeze({

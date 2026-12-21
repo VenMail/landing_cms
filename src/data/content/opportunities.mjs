@@ -407,6 +407,15 @@ const fastmailVsWorkspaceSharedInboxTopic = [
   "2026-12-20",
 ];
 
+const migrateToVenmailTopic = [
+  "migrate-from-google-zoho-superhuman-missive-to-venmail",
+  "How do I migrate from Google Workspace, Zoho, Superhuman or Missive to VenMail?",
+  "migrate google workspace zoho superhuman missive to venmail",
+  "Step-by-step migration paths from Google Workspace, Zoho Mail, Superhuman and Missive to VenMail, including what moves automatically, what to recreate, and how to cut DNS over without losing mail.",
+  { src: "/blog/migrate-from-google-zoho-superhuman-missive-to-venmail/featured.png", alt: "Migration paths from Google Workspace, Zoho, Superhuman and Missive to VenMail" },
+  "2026-12-21",
+];
+
 const aiRepliesFollowUpTopic = [
   "business-email-ai-replies-follow-up-reminders",
   "Which business email has AI replies and follow-up reminders?",
@@ -416,4 +425,4 @@ const aiRepliesFollowUpTopic = [
   "2026-12-13",
 ];
 
-export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), venmailVsSesZohoCampaignsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailMissiveSparkTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), googleTiersMailMergeTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), bestHostsAiClientsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailVsWorkspaceSharedInboxTopic)]);
+export const opportunities = Object.freeze([...clusters.flatMap((group) => group.topics.map((topic) => makeOpportunity(group, topic))), ...utilityOpportunities, makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), aiRepliesFollowUpTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), ownDomainSharedInboxAssignmentTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), venmailVsSesZohoCampaignsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailMissiveSparkTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), googleTiersMailMergeTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), bestHostsAiClientsTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider alternatives"), fastmailVsWorkspaceSharedInboxTopic), makeOpportunity(clusters.find((group) => group.cluster === "Provider migration operations"), migrateToVenmailTopic)]);

@@ -6,6 +6,14 @@
     <description>Practical guides for business email, free tools, marketing, developer workflows and migration.</description>
     <language>en</language>
     <item>
+      <title>How do I migrate from Google Workspace, Zoho, Superhuman or Missive to VenMail?</title>
+      <link>https://venmail.io/blog/migrate-from-google-zoho-superhuman-missive-to-venmail</link>
+      <guid isPermaLink="true">https://venmail.io/blog/migrate-from-google-zoho-superhuman-missive-to-venmail</guid>
+      <description>Step-by-step migration paths from Google Workspace, Zoho Mail, Superhuman and Missive to VenMail, including what moves automatically, what to recreate, and how to cut DNS over without losing mail.</description>
+      <category>Email migration</category>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Which email platform lets me use my own domain and also gives my support team a shared inbox to assign conversations?</title>
       <link>https://venmail.io/blog/own-domain-email-shared-inbox-assignment</link>
       <guid isPermaLink="true">https://venmail.io/blog/own-domain-email-shared-inbox-assignment</guid>

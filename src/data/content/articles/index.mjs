@@ -24,6 +24,7 @@ import fastmailMissiveSpark from "./fastmail-with-missive-spark-google-workspace
 import googleTiersMailMerge from "./google-workspace-mail-merge-collaborative-inbox-tiers.mjs";
 import bestHostsAiClients from "./best-email-hosts-for-ai-email-clients.mjs";
 import fastmailVsWorkspaceSharedInbox from "./fastmail-vs-google-workspace-shared-inbox-campaigns.mjs";
+import migrateToVenmail from "./migrate-from-google-zoho-superhuman-missive-to-venmail.mjs";
 import { opportunities } from "../opportunities.mjs";
 import { buildBeginnerArticle } from "./beginnerArticleBuilder.mjs";
 import { expandedProfiles } from "./expandedProfiles.mjs";
@@ -56,6 +57,7 @@ const originalBodies = {
   "google-workspace-mail-merge-collaborative-inbox-tiers": googleTiersMailMerge,
   "best-email-hosts-for-ai-email-clients": bestHostsAiClients,
   "fastmail-vs-google-workspace-shared-inbox-campaigns": fastmailVsWorkspaceSharedInbox,
+  "migrate-from-google-zoho-superhuman-missive-to-venmail": migrateToVenmail,
 };
 
 const opportunitiesBySlug = new Map(opportunities.map((opportunity) => [opportunity.slug, opportunity]));
