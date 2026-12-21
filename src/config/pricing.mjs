@@ -64,8 +64,8 @@ export const CAMPAIGN_INCLUDED_SUBSCRIBERS = 20000;
 export const CAMPAIGN_BLOCK_SUBSCRIBERS = 20000;
 export const CAMPAIGN_BLOCK_MONTHLY_USD = 10;
 export const CAMPAIGN_SEND_CAP_MULTIPLIER = 10;
-export const BULK_CAMPAIGN_DISCOUNT_PERCENT = 20;
-export const BULK_CAMPAIGN_DISCOUNT_MONTHS = 12;
+export const BULK_CAMPAIGN_DISCOUNT_PERCENT = 50;
+export const BULK_CAMPAIGN_DISCOUNT_MONTHS = 3;
 
 export function campaignMonthlyCost(subscribers) {
   const subs = Math.max(0, Math.trunc(Number(subscribers) || 0));
