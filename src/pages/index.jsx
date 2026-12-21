@@ -10,7 +10,7 @@ import { customerTrust } from '@/data/customerTrust.mjs';
 import { MailAndMoreHero, MezaExperience, MailAndMoreStory } from '@/components/home/MailAndMoreStory';
 import { TrustStrip, SuiteGlance, StartupComparison, AgentConnectivity, WorkAnywhere } from '@/components/home/HomepageSections';
 import IdleOfferBanner from '@/components/home/IdleOfferBanner';
-import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, formatUsd, signupUrl } from '@/config/pricing.mjs';
+import { PLANS, STANDARD_INCLUDED_ACCOUNTS, BUSINESS_INCLUDED_ACCOUNTS, businessSignupUrl, formatUsd, getPlanEstimates, signupUrl } from '@/config/pricing.mjs';
 
 export default function Home() {
   const { locale, setLocale, copy } = useLocale();
@@ -27,6 +27,12 @@ export default function Home() {
         <h2 className="text-4xl font-semibold tracking-[-.045em] text-[#241b18] sm:text-5xl">{copy.pricingHeading}</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-[#66564d]">{copy.pricingSubheading}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">{plans.map(plan => <article key={plan.id} className="rounded-2xl border border-[#eadfd7] bg-white p-6 sm:p-8"><h3 className="text-xl font-semibold">{plan.name}</h3><p className="mt-5 text-4xl font-semibold tracking-[-.03em]">{formatUsd(plan.monthly)}<span className="ml-1 text-base font-normal text-[#66564d]">{copy.perMonth}</span></p><p className="mt-4 text-sm text-[#66564d]">{plan.id === 'standard' ? STANDARD_INCLUDED_ACCOUNTS : BUSINESS_INCLUDED_ACCOUNTS} {copy.mailboxesIncluded}</p><a href={businessSignupUrl(plan.id)} className="mt-6 inline-flex min-h-11 items-center rounded-full border border-[#b9441f] px-5 text-sm font-semibold text-[#a63918] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.choose} {plan.name}</a></article>)}</div>
+        <div className="mt-10 border-t border-[#eadfd7] pt-8">
+          <h3 className="text-2xl font-semibold tracking-[-.03em] text-[#241b18]">{copy.growthHeading}</h3>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-[#66564d]">{copy.growthFormula}</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">{[50, 100, 200].map(mailboxes => { const estimate = getPlanEstimates(mailboxes).business; const additional = mailboxes - BUSINESS_INCLUDED_ACCOUNTS; return <article key={mailboxes} className="rounded-2xl border border-[#eadfd7] bg-white p-6"><h4 className="text-xl font-semibold">{mailboxes} {copy.mailboxesIncluded}</h4><p className="mt-4 text-3xl font-semibold tracking-[-.03em]">{formatUsd(estimate.amount)}<span className="ml-1 text-base font-normal text-[#66564d]">{copy.perMonth}</span></p><p className="mt-3 text-sm leading-6 text-[#66564d]">{BUSINESS_INCLUDED_ACCOUNTS} {copy.growthIncluded} · {additional} {copy.growthAdditional}<br />{formatUsd(estimate.amount / mailboxes)} {copy.growthPerMailbox} · {estimate.storageGb.toLocaleString()} {copy.growthPooled}</p><a href={businessSignupUrl('business')} className="mt-5 inline-flex min-h-11 items-center rounded-full border border-[#b9441f] px-5 text-sm font-semibold text-[#a63918] hover:bg-orange-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700">{copy.choose} Business</a></article>; })}</div>
+          <p className="mt-5 text-sm leading-6 text-[#76665c]">{copy.growthEnterprise}. <a href="/enterprise" className="font-semibold text-orange-800 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-700">Enterprise ↗</a></p>
+        </div>
         <a href="/pricing" className="mt-7 inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">{copy.compare} ↗</a>
         <p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.planCondition}</p><p className="mt-3 text-sm leading-6 text-[#76665c]">{copy.pricingNote}</p>
       </div></section>

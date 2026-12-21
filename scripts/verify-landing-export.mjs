@@ -65,6 +65,8 @@ for (const text of [
   'Connect Telegram to read and draft there too.',
   'More possibilities. Less cost.',
   'Plans start at $1 per mailbox',
+  'Growing past 30 mailboxes?',
+  '$169.00',
   'mailboxes included',
   'Account creation is free. Custom-domain activation requires a verified domain and a paid plan.',
   '/professional-address-art.webp',

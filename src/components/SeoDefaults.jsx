@@ -43,7 +43,7 @@ export default function SeoDefaults() {
         operatingSystem: "Web",
         offers: [
           { "@type": "Offer", price: "5", priceCurrency: "USD", description: "Standard plan, $5/month for up to 5 mailboxes" },
-          { "@type": "Offer", price: "20", priceCurrency: "USD", description: "Business plan, $20/month for up to 30 mailboxes, then $1/month per additional mailbox" },
+          { "@type": "Offer", price: "20", priceCurrency: "USD", description: "Business plan, $20/month for up to 30 mailboxes, then $1/month per additional mailbox, less 10% per block of 50 additional mailboxes" },
         ],
         featureList: [
           "Custom-domain business email",

@@ -58,7 +58,7 @@ export default function PricingPlans({ comparison = false }) {
         <thead><tr><th scope="col" className="p-4">Plan</th><th scope="col" className="p-4">Email accounts</th><th scope="col" className="p-4">Storage</th><th scope="col" className="p-4">Monthly price</th><th scope="col" className="p-4">Next step</th></tr></thead>
         <tbody>{PLANS.map(plan => <tr key={plan.id} className="border-t">
           <th scope="row" className="p-4">{plan.name}</th>
-          <td className="p-4">{plan.id === 'standard' ? 'Up to 5 mailboxes; $1/month per additional mailbox' : plan.id === 'business' ? 'Up to 30 mailboxes; $1/month per additional mailbox' : 'Tailored'}</td>
+          <td className="p-4">{plan.id === 'standard' ? 'Up to 5 mailboxes; $1/month per additional mailbox, less 10% per block of 50 additional' : plan.id === 'business' ? 'Up to 30 mailboxes; $1/month per additional mailbox, less 10% per block of 50 additional' : 'Tailored'}</td>
           <td className="p-4">{plan.id === 'business' ? '200 GB pooled; 5 GB per additional mailbox' : plan.id === 'standard' ? '25 GB pooled; 5 GB per additional mailbox' : 'Tailored'}</td>
           <td className="p-4">{plan.checkout === 'quote' ? 'Quote' : `${formatUsd(getOffer(plan.id).amount)}/month${isNigeria ? ` / ${formatNgn(getOffer(plan.id).amount * USD_TO_NGN)}/month` : ''}`}</td>
           <td className="p-4"><a className="underline" href={plan.checkout === 'quote' ? '/request-quote' : businessSignupUrl(plan.id)}>{plan.checkout === 'quote' ? 'Request a quote' : plan.id === 'business' ? 'Choose monthly Business' : `Choose ${plan.name}`}</a></td>

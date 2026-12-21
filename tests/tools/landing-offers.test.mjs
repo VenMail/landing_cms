@@ -61,7 +61,7 @@ test('recommended monthly pricing uses Standard and Business with extra seats', 
   assert.deepEqual(getRecommendedOffer(10), { plan: 'standard', accounts: 10, amount: 10 });
   assert.deepEqual(getRecommendedOffer(30), { plan: 'business', accounts: 30, amount: 20 });
   assert.deepEqual(getRecommendedOffer(31), { plan: 'business', accounts: 31, amount: 21 });
-  assert.deepEqual(getRecommendedOffer(200), { plan: 'business', accounts: 200, amount: 190 });
+  assert.deepEqual(getRecommendedOffer(200), { plan: 'business', accounts: 200, amount: 169 });
 });
 
 test('localized Naira prices use the approved fixed exchange rate', async () => {
@@ -161,7 +161,7 @@ test('customer-visible pricing states the bounded Business account allowance', a
   assert.doesNotMatch(copy, /unlimited (?:email |student and staff |staff and volunteer |employee |firm-wide )?accounts|unlimited team|unlimited (?:cloud|recording) storage/i);
   assert.doesNotMatch(copy, /storage[- ]based pricing|pay for what you use, not how many people|pay about the same for (?:the )?same storage|per-seat pricing limits email access/i);
   assert.match(copy, /Up to 30 mailboxes/);
-  assert.match(copy, /\$1\/month and 5 GB per additional mailbox/);
+  assert.match(copy, /\$1\/month per additional mailbox, less 10% per block of 50 additional, 5 GB each/);
 });
 
 test('cost calculators render quote-only recommendations without formatting a missing amount', async () => {
