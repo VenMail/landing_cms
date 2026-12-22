@@ -10,7 +10,7 @@ import LocalizedHero from './LocalizedHero';
 
 const stories = [
   { number: '01', icon: FileSignature, title: 'Sign and meet.', detail: 'Sign documents and meet for up to two hours.', note: 'Video meetings require initial setup.', href: '/product/meeting', action: 'Explore meetings', secondaryHref: 'https://m.venmail.io/signing', secondaryAction: 'Sign a document' },
-  { number: '02', icon: Table2, title: 'Documents, spreadsheets & surveys.', detail: 'Draft documents, work together on spreadsheets and create surveys.', note: 'Start a document or survey from Meza when Venia Cloud is connected. Form payments require payment setup.', href: 'https://venia.cloud', action: 'Explore Venia Cloud', external: true },
+  { number: '02', icon: Table2, title: 'Documents, spreadsheets & surveys.', detail: 'Draft documents, work together on spreadsheets and create surveys.', note: 'Start from Meza when Venia Cloud is connected. Form payments need payment setup.', href: 'https://venia.cloud', action: 'Explore Venia Cloud', external: true },
 ];
 
 export function MailAndMoreHero({ locale }) {

@@ -29,5 +29,6 @@ test('homepage pricing section shows worked examples past 30 mailboxes in every 
     assert.ok(homeLocale[key].growthTalk, `${key}.growthTalk`);
   }
   assert.match(homeLocale.en.growthFormula, /dropping 10% for every block of 50 additional mailboxes/);
-  assert.match(homeLocale.en.growthFormula, /\$40\/month at 50 mailboxes, \$88 at 100, and \$169 at 200/);
+  assert.match(homeLocale.en.growthFormula, /\$40\/month at 50 mailboxes, \$88 at 100/);
+  assert.equal(homeLocale.en.growthMoreHeading, 'Need more than 100 mailboxes?');
 });
