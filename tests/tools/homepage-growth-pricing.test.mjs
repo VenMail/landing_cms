@@ -16,13 +16,17 @@ test('Business pricing examples at 50, 100 and 200 mailboxes follow the $20 plus
 test('homepage pricing section shows worked examples past 30 mailboxes in every locale', async () => {
   const page = await readFile(new URL('../../src/pages/index.jsx', import.meta.url), 'utf8');
   assert.match(page, /getPlanEstimates/);
-  assert.match(page, /\[50, 100, 200\]/);
+  assert.match(page, /\[50, 100\]/);
+  assert.match(page, /growthMoreHeading/);
+  assert.match(page, /growthTalk/);
   assert.match(page, /copy\.growthHeading/);
   assert.match(page, /copy\.growthFormula/);
   for (const key of Object.keys(homeLocale)) {
     assert.ok(homeLocale[key].growthHeading, `${key}.growthHeading`);
     assert.ok(homeLocale[key].growthFormula, `${key}.growthFormula`);
     assert.ok(homeLocale[key].growthEnterprise, `${key}.growthEnterprise`);
+    assert.ok(homeLocale[key].growthMoreHeading, `${key}.growthMoreHeading`);
+    assert.ok(homeLocale[key].growthTalk, `${key}.growthTalk`);
   }
   assert.match(homeLocale.en.growthFormula, /dropping 10% for every block of 50 additional mailboxes/);
   assert.match(homeLocale.en.growthFormula, /\$40\/month at 50 mailboxes, \$88 at 100, and \$169 at 200/);

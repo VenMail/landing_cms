@@ -9,7 +9,7 @@ const readSource = path => readFile(new URL(path, import.meta.url), 'utf8');
 
 test('the homepage follows the agreed experience-led flow', async () => {
   const homepage = await readSource('../../src/pages/index.jsx');
-  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<SuiteGlance />', 'id="pricing"', '<MezaExperience ', '<MailAndMoreStory />', '<StartupComparison />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />'];
+  const names = ['<MailAndMoreHero ', '<CustomerTrustStrip', '<TrustStrip />', '<SuiteGlance />', 'id="pricing"', '<MezaExperience ', 'id="team-inbox"', '<MailAndMoreStory />', '<StartupComparison />', 'id="opportunities"', '<AgentConnectivity />', '<WorkAnywhere />'];
   let cursor = -1;
   for (const name of names) {
     const position = homepage.indexOf(name);
